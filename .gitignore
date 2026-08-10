@@ -1,2 +1,10 @@
 node_modules/
 .DS_Store
+
+# Android (baby-announcement-app)
+baby-announcement-app/.gradle/
+baby-announcement-app/local.properties
+baby-announcement-app/**/build/
+baby-announcement-app/.idea/
+baby-announcement-app/**/*.iml
+baby-announcement-app/captures/
