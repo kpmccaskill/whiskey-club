@@ -13,7 +13,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#15100a; --surface:#1f170d; --surface2:#2a2012; --line:#3a2c1a; --line2:#4f3c22;
@@ -21,11 +21,11 @@
   --gA:#f2c14e; --gB:#8fc46c; --gC:#cbb894; --gD:#d9874a; --gF:#e0605a;
   --slab:"Zilla Slab",Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
-  --r:12px; --nav-h:64px;
+  --r:14px; --nav-h:64px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
 html{background:var(--bg)}
-body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.45;min-height:100dvh;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px);-webkit-font-smoothing:antialiased}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.45;min-height:100dvh;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 20px);-webkit-font-smoothing:antialiased}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer;background:none;border:none}
 :focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px;border-radius:6px}
@@ -38,11 +38,10 @@ button{cursor:pointer;background:none;border:none}
 .brand{flex:1;min-width:0}
 .brand h1{font-family:var(--slab);font-weight:700;font-size:1.12rem;color:var(--gold-hi);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .brand p{font-size:.74rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.me-btn{height:36px;padding:0 4px;border-radius:99px;border:1px solid var(--line2);display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--mid);flex-shrink:0}
-.me-btn .av{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1a1000;display:grid;place-items:center;font-size:.72rem;font-weight:800}
-.me-btn #meName{display:none;padding-right:6px}
-@media(min-width:430px){.me-btn #meName{display:inline}}
+.me-btn{height:36px;padding:0 4px;border-radius:99px;border:1px solid var(--line2);display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--mid);flex-shrink:0;position:relative}
+.me-btn .av{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1a1000;display:grid;place-items:center;font-size:.78rem;font-weight:800}
 .me-btn.anon .av{background:var(--surface2);color:var(--dim)}
+.me-btn .crown{position:absolute;top:-5px;right:-3px;font-size:.6rem;background:var(--gF);color:#fff;border-radius:4px;padding:0 3px;font-weight:800;letter-spacing:.04em}
 .icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mid);border:1px solid var(--line);flex-shrink:0}
 .icon-btn svg{width:20px;height:20px}
 
@@ -58,8 +57,8 @@ button{cursor:pointer;background:none;border:none}
 .search input{width:100%;height:42px;padding:0 12px 0 34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:16px}
 .search input::placeholder{color:var(--dim)}
 .filter-btn{height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--mid);font-size:.86rem;font-weight:600;display:flex;align-items:center;gap:6px}
-.filter-btn .n[hidden]{display:none}
 .filter-btn .n{background:var(--gold);color:#1a1000;border-radius:99px;font-size:.7rem;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+.filter-btn .n[hidden]{display:none}
 .filters{display:none;grid-template-columns:1fr 1fr;gap:8px;padding:0 0 8px}
 .filters.open{display:grid}
 .filters label{font-size:.72rem;color:var(--dim);display:flex;flex-direction:column;gap:4px}
@@ -67,31 +66,38 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .result-line{font-size:.8rem;color:var(--dim);padding:4px 0 10px;display:flex;justify-content:space-between;gap:8px}
 .link-btn{color:var(--gold-hi);font-weight:600;font-size:.8rem}
 
-/* the signature: letter grades as barrel stamps */
 .stamp{font-family:var(--slab);font-weight:700;width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;font-size:1.3rem;border-radius:8px;border:2px solid currentColor;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3px currentColor;transform:rotate(-3deg);line-height:1}
-.stamp.sm{width:34px;height:34px;font-size:1rem;border-width:1.5px;box-shadow:inset 0 0 0 2px var(--surface2),inset 0 0 0 2.5px currentColor}
+.stamp.sm{width:34px;height:34px;font-size:1rem;border-width:1.5px;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 2.5px currentColor}
 .stamp.none{color:var(--line2)}
 .gA{color:var(--gA)} .gB{color:var(--gB)} .gC{color:var(--gC)} .gD{color:var(--gD)} .gF{color:var(--gF)}
 .bA{background:var(--gA)} .bB{background:var(--gB)} .bC{background:var(--gC)} .bD{background:var(--gD)} .bF{background:var(--gF)}
 
-.list{display:flex;flex-direction:column;gap:8px}
-.row{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
-.row.open{border-color:var(--line2)}
-.row-main{width:100%;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 10px;text-align:left}
+/* cards: the quote leads */
+.list{display:flex;flex-direction:column;gap:10px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card.open{border-color:var(--line2)}
+.card-main{width:100%;text-align:left;display:block}
+.q{padding:18px 18px 4px;position:relative}
+.q-text{font-family:var(--slab);font-style:italic;font-weight:500;font-size:1.22rem;line-height:1.3;color:var(--text);text-wrap:pretty}
+.q-text::before{content:"\201C";color:var(--gold)}
+.q-text::after{content:"\201D";color:var(--gold);margin-left:1px}
+.q-by{margin-top:8px;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
+.q-more{font-size:.7rem;color:var(--dim);font-weight:600;letter-spacing:.04em;margin-left:8px;text-transform:none}
+.foot{display:flex;align-items:center;gap:12px;padding:12px 14px 14px 10px}
+.has-q .foot{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
 .rank{width:22px;flex-shrink:0;text-align:right;font-size:.78rem;color:var(--dim);font-variant-numeric:tabular-nums}
-.row-body{flex:1;min-width:0}
-.row-name{display:block;font-weight:650;font-size:.98rem;line-height:1.25}
-.row-meta{display:block;font-size:.78rem;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.row-side{text-align:right;flex-shrink:0}
-.row-num{display:block;font-family:var(--slab);font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums}
-.row-sub{display:block;font-size:.68rem;color:var(--dim)}
+.body{flex:1;min-width:0}
+.name{display:block;font-weight:650;font-size:.98rem;line-height:1.25}
+.meta{display:block;font-size:.78rem;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side{text-align:right;flex-shrink:0}
+.num{display:block;font-family:var(--slab);font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.sub{display:block;font-size:.68rem;color:var(--dim)}
 .flag{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
 .flag-div{color:var(--gD);background:rgba(217,135,74,.14)}
-.flag-todo{color:var(--gold-hi);background:rgba(211,154,50,.16)}
 .flag-un{color:var(--dim);background:var(--surface2)}
 
 .detail{display:none;border-top:1px solid var(--line);background:var(--surface2);padding:14px 14px 12px}
-.row.open .detail{display:block}
+.card.open .detail{display:block}
 .scores{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
 .sc{text-align:center}
 .sc-name{font-size:.68rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -100,16 +106,54 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .bar{height:4px;background:var(--bg);border-radius:2px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:2px}
 .sc-num{font-size:.68rem;color:var(--dim);margin-top:3px;font-variant-numeric:tabular-nums}
-.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--mid);margin-bottom:10px}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--mid);margin-bottom:12px}
 .facts b{font-weight:700}
 .facts a{color:var(--gold-hi)}
-.quote{font-family:var(--slab);font-weight:500;font-size:.95rem;color:var(--mid);border-left:2px solid var(--gold);padding:2px 0 2px 10px;margin-bottom:12px;white-space:pre-line}
+.qlist{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.qi{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:10px 12px}
+.qi-t{flex:1;font-family:var(--slab);font-style:italic;font-size:.98rem;line-height:1.35;color:var(--mid)}
+.qi-t small{display:block;font-family:var(--sans);font-style:normal;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-top:4px}
+.qi.feat{outline:1px solid var(--gold)}
+.qi-acts{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
+.mini{font-size:.7rem;font-weight:700;color:var(--gold-hi);padding:2px 0;text-align:right}
+.mini.danger{color:var(--gF)}
 .edited{font-size:.72rem;color:var(--dim);margin:-4px 0 10px}
-.actions{display:flex;gap:8px}
+.lock-note{font-size:.78rem;color:var(--dim);display:flex;align-items:center;gap:6px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
 .btn{height:42px;padding:0 16px;border-radius:10px;font-weight:700;font-size:.88rem;border:1px solid var(--line2);color:var(--mid);background:var(--surface)}
 .btn-gold{background:var(--gold);border-color:var(--gold);color:#1a1000}
 .btn-danger{color:#f0a0a0;border-color:#7a2a2a;background:#3a1414}
 .btn-wide{flex:1}
+
+/* tonight */
+.tn-head{padding:18px 2px 14px}
+.tn-kicker{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gF);display:flex;align-items:center;gap:6px}
+.tn-kicker.closed{color:var(--dim)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gF);box-shadow:0 0 0 3px rgba(224,96,90,.2)}
+.tn-title{font-family:var(--slab);font-weight:700;font-size:2.1rem;line-height:1.05;color:var(--gold-hi);margin-top:4px}
+.tn-sub{font-size:.86rem;color:var(--mid);margin-top:6px}
+.tn-admin{display:flex;gap:8px;margin-top:14px}
+.tb{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);margin-bottom:12px;overflow:hidden}
+.tb-top{display:flex;gap:12px;align-items:center;padding:14px 14px 10px}
+.tb-name{font-family:var(--slab);font-weight:700;font-size:1.25rem;line-height:1.15}
+.tb-meta{font-size:.78rem;color:var(--dim);margin-top:2px}
+.tb-sec{padding:0 14px 12px}
+.tb-label{font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-bottom:6px;display:flex;justify-content:space-between}
+.gstrip{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.gstrip::-webkit-scrollbar{display:none}
+.gchip{min-width:0;height:42px;border-radius:10px;border:1px solid var(--line2);background:var(--surface2);font-family:var(--slab);font-weight:700;font-size:1rem}
+.gchip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1000}
+.who{display:flex;gap:6px;flex-wrap:wrap}
+.who span{font-size:.74rem;padding:4px 9px;border-radius:99px;background:var(--surface2);color:var(--dim);display:flex;align-items:center;gap:5px}
+.who span.done{color:var(--text)}
+.who span b{font-family:var(--slab)}
+.tb-q{border-top:1px solid var(--line);padding:12px 14px}
+.add-q{width:100%;height:42px;border-radius:10px;border:1px dashed var(--line2);color:var(--gold-hi);font-weight:700;font-size:.86rem}
+.blurred{filter:blur(5px);user-select:none}
+.empty{text-align:center;padding:48px 16px;color:var(--dim)}
+.empty b{display:block;color:var(--mid);font-size:1rem;margin-bottom:6px}
+.start{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-top:6px}
+.start h3{font-family:var(--slab);font-size:1.1rem;color:var(--gold-hi);margin-bottom:10px}
 
 .session{margin-bottom:22px}
 .session-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:4px 2px 8px}
@@ -120,8 +164,8 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .board{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 12px;margin-bottom:22px}
 .board-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
 .board-row:last-child{border-bottom:none}
-.board-row .who{flex:1;font-weight:600}
-.board-row .who small{display:block;font-weight:400;color:var(--dim);font-size:.75rem}
+.board-row .who2{flex:1;font-weight:600}
+.board-row .who2 small{display:block;font-weight:400;color:var(--dim);font-size:.75rem}
 .boy{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
 .boy.mine{border-color:var(--gold)}
 .boy-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
@@ -135,14 +179,14 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .stat-v .g{font-family:var(--slab);font-weight:700;margin-right:4px}
 .beef{font-size:.85rem;color:var(--mid);margin-bottom:12px}
 .beef b{color:var(--text)}
+.boy-quote{font-family:var(--slab);font-style:italic;color:var(--mid);font-size:.95rem;margin-bottom:12px;border-left:2px solid var(--gold);padding-left:10px}
 
 .nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(21,16,10,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
 .nav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
-.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.7rem;font-weight:600;color:var(--dim)}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.7rem;font-weight:600;color:var(--dim);position:relative}
 .nav button svg{width:22px;height:22px}
 .nav button[aria-current="page"]{color:var(--gold-hi)}
-.nav .plus{width:34px;height:34px;border-radius:10px;background:var(--gold);color:#1a1000;display:grid;place-items:center}
-.nav .plus svg{width:20px;height:20px}
+.nav .live{position:absolute;top:10px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--gF)}
 
 .sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
 .sheet-bg.open{display:flex}
@@ -150,18 +194,15 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 @media(min-width:640px){.sheet-bg{align-items:center}.sheet{border-radius:16px}}
 .grab{width:38px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 14px}
 .sheet h2{font-family:var(--slab);font-weight:700;font-size:1.3rem;color:var(--gold-hi)}
-.sheet .sub{font-size:.82rem;color:var(--dim);margin:2px 0 14px}
+.sheet .sub2{font-size:.82rem;color:var(--dim);margin:2px 0 14px}
 .field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:.76rem;color:var(--dim);font-weight:600}
 .field input,.field textarea{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);font-size:16px;font-weight:400;color:var(--text)}
-.field textarea{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
+.field textarea{height:auto;min-height:80px;padding:10px 12px;resize:vertical;font-family:var(--slab);font-size:1.05rem}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .grade-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .grade-row{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px}
 .grade-row span{font-weight:600;color:var(--mid);font-size:.9rem}
-.grade-row.mine{background:rgba(211,154,50,.1);border:1px solid rgba(211,154,50,.4);border-radius:10px;padding:6px 6px 6px 10px}
-.grade-row.mine span{color:var(--gold-hi)}
 .live-avg{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.85rem;color:var(--mid)}
-.sheet .actions{margin-top:6px}
 .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .who-grid button{height:56px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2);font-family:var(--slab);font-weight:700;font-size:1.1rem}
 .who-grid button[aria-pressed="true"]{background:var(--gold);color:#1a1000;border-color:var(--gold)}
@@ -174,8 +215,7 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .err{color:var(--gF);font-size:.82rem;min-height:1.2em;margin-bottom:8px}
 .toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);background:var(--surface2);border:1px solid var(--line2);color:var(--text);padding:9px 16px;border-radius:99px;font-size:.84rem;font-weight:600;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
 .toast.show{opacity:1}
-.empty{text-align:center;padding:48px 16px;color:var(--dim)}
-.empty b{display:block;color:var(--mid);font-size:1rem;margin-bottom:6px}
+.role-pill{display:inline-block;font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 8px;border-radius:6px;background:var(--surface2);color:var(--mid);margin-left:6px}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
@@ -195,7 +235,7 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
         <text x="100" y="133" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#1a0a00" text-anchor="middle">WB</text>
       </svg>
       <div class="brand"><h1>Good Friday Whiskey Boys</h1><p id="tagline">Pouring…</p></div>
-      <button class="me-btn anon" id="meBtn" aria-label="Choose who you are"><span class="av" id="meAv">?</span><span id="meName">Who?</span></button>
+      <button class="me-btn anon" id="meBtn" aria-label="Choose who you are"><span class="av" id="meAv">?</span></button>
       <button class="icon-btn" id="menuBtn" aria-label="Menu and grading guide">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -205,7 +245,8 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 </header>
 
 <main class="wrap">
-  <section class="view" id="view-rank">
+  <section class="view" id="view-tonight" hidden><div id="tonight"></div></section>
+  <section class="view" id="view-rank" hidden>
     <div class="tools">
       <label class="search"><span class="sr">Search</span>
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
@@ -234,10 +275,10 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 
 <nav class="nav" aria-label="Main">
   <div class="nav-in">
+    <button data-view="tonight"><span class="live" id="liveDot" hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3zM12 15v6M8 21h8"/></svg>Tonight</button>
     <button data-view="rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Rankings</button>
     <button data-view="sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>Sessions</button>
     <button data-view="boys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>The Boys</button>
-    <button id="addBtn"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Add bottle</button>
   </div>
 </nav>
 
@@ -245,15 +286,27 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 <div class="sheet-bg" id="whoSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="whoTitle">
   <div class="grab"></div>
   <h2 id="whoTitle">Who's drinking?</h2>
-  <p class="sub">Pick your name. The app opens to your rankings and puts your row first when you grade. You can switch anytime from the top corner.</p>
+  <p class="sub2">Pick your name. You'll grade your own row on Tonight, and the app opens to your rankings. Switch anytime from the top corner.</p>
   <div class="who-grid" id="whoGrid"></div>
   <div class="actions"><button class="btn btn-wide" id="whoSkip">Just looking</button></div>
 </div></div>
 
-<!-- add / edit -->
+<!-- add quote -->
+<div class="sheet-bg" id="quoteSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="quoteTitle">
+  <div class="grab"></div>
+  <h2 id="quoteTitle">Add a quote</h2><p class="sub2" id="quoteSub"></p>
+  <input type="hidden" id="qId">
+  <label class="field">What was said<textarea id="qText" placeholder="Tastes like mouthwash. Feels like mouthwash."></textarea></label>
+  <label class="field">Who said it<select id="qWho"></select></label>
+  <label class="field" id="qOtherWrap" hidden>Name<input id="qOther" placeholder="Sarah"></label>
+  <div class="err" id="quoteErr"></div>
+  <div class="actions"><button class="btn btn-wide" data-close>Cancel</button><button class="btn btn-gold btn-wide" id="quoteSave">Add quote</button></div>
+</div></div>
+
+<!-- admin: add / edit bottle -->
 <div class="sheet-bg" id="editSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
   <div class="grab"></div>
-  <h2 id="editTitle">Add a bottle</h2><p class="sub">Who brought it, when, and what it cost. Grades come next.</p>
+  <h2 id="editTitle">Add a bottle</h2><p class="sub2" id="editSub">The guys grade it and add quotes on Tonight.</p>
   <input type="hidden" id="eId">
   <label class="field">Whiskey name<input id="eName" placeholder="Redbreast 12" autocomplete="off"></label>
   <div class="two">
@@ -270,19 +323,22 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
     <label class="field">Proof<input id="eProof" inputmode="decimal" placeholder="100"></label>
   </div>
   <label class="field">Link (optional)<input id="eLink" type="url" placeholder="https://"></label>
+  <label class="field" id="eLegacyWrap" hidden>Original quote notes<textarea id="eLegacy" style="font-family:var(--sans);font-size:.9rem"></textarea></label>
   <div class="err" id="editErr"></div>
-  <div class="actions"><button class="btn btn-wide" data-close>Cancel</button><button class="btn btn-gold btn-wide" id="editSave">Save and grade it</button></div>
-  <div class="actions" id="deleteRow" style="margin-top:10px" hidden><button class="btn btn-danger btn-wide" id="deleteBtn">Delete this bottle</button></div>
+  <div class="actions"><button class="btn btn-wide" data-close>Cancel</button><button class="btn btn-gold btn-wide" id="editSave">Add bottle</button></div>
+  <div class="actions" id="adminExtra" style="margin-top:10px" hidden>
+    <button class="btn btn-wide" id="fixGradesBtn">Fix grades</button>
+    <button class="btn btn-danger btn-wide" id="deleteBtn">Delete bottle</button>
+  </div>
 </div></div>
 
-<!-- grade -->
+<!-- admin: fix grades -->
 <div class="sheet-bg" id="gradeSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gradeTitle">
   <div class="grab"></div>
-  <h2 id="gradeTitle">Grade it</h2><p class="sub" id="gradeSub"></p>
+  <h2 id="gradeTitle">Fix grades</h2><p class="sub2" id="gradeSub"></p>
   <input type="hidden" id="gId">
   <div class="grade-rows" id="gradeRows"></div>
   <div class="live-avg"><span class="stamp sm none" id="liveStamp">–</span><span id="liveText">No grades yet</span></div>
-  <label class="field">Best line of the night (optional)<textarea id="gQuote" placeholder="&quot;Tastes like mouthwash. Feels like mouthwash&quot; - Jon"></textarea></label>
   <div class="err" id="gradeErr"></div>
   <div class="actions"><button class="btn btn-wide" data-close>Cancel</button><button class="btn btn-gold btn-wide" id="gradeSave">Save grades</button></div>
 </div></div>
@@ -290,7 +346,7 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 <!-- password -->
 <div class="sheet-bg" id="pwSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
   <div class="grab"></div>
-  <h2 id="pwTitle">Members only</h2><p class="sub">Enter the club password to add or grade bottles. You only need it once on this phone.</p>
+  <h2 id="pwTitle">Club password</h2><p class="sub2">Enter it once on this phone to grade and add quotes.</p>
   <label class="field">Password<input id="pwInput" type="password" autocomplete="current-password"></label>
   <div class="err" id="pwErr"></div>
   <div class="actions"><button class="btn btn-wide" data-close>Cancel</button><button class="btn btn-gold btn-wide" id="pwGo">Unlock</button></div>
@@ -299,16 +355,17 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 <!-- menu -->
 <div class="sheet-bg" id="menuSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
   <div class="grab"></div>
-  <h2 id="menuTitle">How grading works</h2>
-  <p class="explain">Everyone gives a letter grade. Each letter maps to a score out of 10, and the group grade is the average of whoever was there that night.</p>
+  <h2 id="menuTitle">How it works</h2>
+  <p class="explain">McK opens a session and adds the night's bottles. Everyone grades their own row and adds quotes on Tonight. You can change your grade until McK closes the session. After that it's locked.</p>
+  <p class="explain">Each letter maps to a score out of 10. The group grade is the average of whoever graded.</p>
   <div class="scale" id="scale"></div>
-  <p class="explain"><b style="color:var(--gD)">Divisive</b> means the highest and lowest grade on a bottle sit 6+ points apart. Somebody's wrong.</p>
-  <p class="explain"><b style="color:var(--gold-hi)">Your grade</b> shows on bottles you haven't graded yet, once you've picked your name.</p>
-  <p class="explain">To add this to your home screen, open the share menu and tap Add to Home Screen.</p>
+  <p class="explain"><b style="color:var(--gD)">Divisive</b> means the top and bottom grades on a bottle sit 6+ points apart.</p>
+  <p class="explain">To put this on your home screen, open the share menu and tap Add to Home Screen.</p>
   <div class="menu-list" style="margin-top:14px">
+    <button id="roleBtn">Signed in as <small id="roleText">guest</small></button>
     <button id="exportBtn">Export a backup <small>JSON file</small></button>
-    <button id="importBtn">Import a backup <small>Replaces everything</small></button>
-    <button id="lockBtn">Lock this phone <small>Forget the password</small></button>
+    <button id="importBtn" hidden>Import a backup <small>Admin only. Replaces everything</small></button>
+    <button id="lockBtn">Sign out on this phone <small>Forget the password</small></button>
   </div>
   <input type="file" id="importFile" accept=".json,application/json" hidden>
   <div class="actions" style="margin-top:14px"><button class="btn btn-wide" data-close>Done</button></div>
@@ -327,7 +384,6 @@ const MEMBERS=[
   {key:'Con', label:'Connor',  gk:'gradeCon', sk:'scoreCon'},
 ];
 const DIVISIVE=6;
-
 function scoreToLetter(s){
   const t=[[9.5,'A+'],[8.8,'A'],[8.0,'A-'],[7.2,'B+'],[6.5,'B'],[5.7,'B-'],[4.9,'C+'],[4.1,'C'],[3.3,'C-'],[2.5,'D+'],[1.8,'D'],[0.9,'D-']];
   for(const[v,g] of t) if(s>=v) return g;
@@ -337,15 +393,12 @@ const gcls=g=>g?'g'+g[0]:'none';
 const bcls=s=>s==null?'':'b'+scoreToLetter(s)[0];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-function decode(s){ // some stored text was saved double-escaped (&quot;)
-  let v=String(s??''); for(let i=0;i<3&&/&(quot|amp|#39|lt|gt);/.test(v);i++)
-    v=v.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
-  return v;
-}
+function decode(s){let v=String(s??'');for(let i=0;i<3&&/&(quot|amp|#39|lt|gt);/.test(v);i++)v=v.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');return v;}
 const num=v=>(v===null||v===undefined||v==='')?null:(Number.isFinite(+v)?+v:null);
 const fmt=n=>n==null?'–':n.toFixed(1);
 const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
+const member=k=>MEMBERS.find(m=>m.key===k);
 function normMember(m){
   const lc=(m||'').toLowerCase();
   if(lc==='kbone'||lc==='kev'||lc==='mattison') return 'Kbone';
@@ -357,111 +410,156 @@ function normMember(m){
 }
 let toastT;
 function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
-const member=k=>MEMBERS.find(m=>m.key===k);
 
-// ── who you are (name only, no account) ─────────────────────────────────────
-let ME=store.get('gfwc_me_key')||'';
-if(ME&&!member(ME)) ME='';
+// ── quotes: old free-text notes are parsed for display only, never rewritten ─
+const stripQ=s=>s.trim().replace(/^["“”']+|["“”']+$/g,'').trim();
+function legacyQuotes(raw){
+  const s=decode(raw).trim(); if(!s) return [];
+  const out=[], re=/["“]([^"”]+)["”]\s*[-–_]+\s*([^,"“]+?)(?=\s*,|\s*["“]|\s*$)/g; let m;
+  while((m=re.exec(s))) out.push({text:m[1].trim(),saidBy:m[2].replace(/["'“”]+$/,'').trim()});
+  if(out.length) return out;
+  const mm=s.match(/^(.*?)\s+[-–]\s+([A-Za-z][\w .&,]{0,40})$/);
+  return [mm?{text:stripQ(mm[1]),saidBy:mm[2].trim()}:{text:stripQ(s),saidBy:''}];
+}
+function quotesOf(d){
+  const L=legacyQuotes(d.quotes).map((q,i)=>({...q,key:'L'+i,legacy:true}));
+  const N=(Array.isArray(d.quoteList)?d.quoteList:[]).map(q=>({...q,key:'Q'+q.id}));
+  return [...L,...N].filter(q=>q.text);
+}
+function featuredOf(d){const all=d._quotes; return all.find(q=>q.key===d.featured)||all[0]||null;}
+
+// ── identity, auth ─────────────────────────────────────────────────────────
+let ME=store.get('gfwc_me_key')||''; if(ME&&!member(ME)) ME='';
 const me=()=>member(ME);
-
-// ── data ────────────────────────────────────────────────────────────────────
-let DATA=[];
-function prep(d){
-  const scores=MEMBERS.map(m=>num(d[m.sk])).filter(v=>v!=null);
-  const avg=num(d.scoreAvg)||(scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null);
-  return {...d, quotes:decode(d.quotes), whiskey:decode(d.whiskey), _by:normMember(d.member),
-    _avg:scores.length?avg:null, _grade:scores.length?(d.gradeAvg||scoreToLetter(avg)):'',
-    _n:scores.length, _spread:scores.length>=3?Math.max(...scores)-Math.min(...scores):0,
-    _when:(+d.year||0)*10+(parseInt(String(d.quarter||'Q0').slice(1))||0)};
-}
-async function load(){
-  const res=await fetch('/api/data',{cache:'no-store'});
-  if(!res.ok) throw new Error('The server answered '+res.status+'.');
-  const d=await res.json();
-  DATA=(d.entries||[]).map(prep);
-}
-function raw(d){const o={}; for(const k in d) if(!k.startsWith('_')) o[k]=d[k]; return o;}
-
-// ── password + writes ───────────────────────────────────────────────────────
-let pending=null;
 const key=()=>store.get('gfwc_key');
+const role=()=>key()?(store.get('gfwc_role')||'member'):'';
+const isAdmin=()=>role()==='admin';
+let pending=null;
 function requireAuth(fn){ if(key()){fn();return;} pending=fn; $('pwErr').textContent=''; $('pwInput').value=''; open('pwSheet'); setTimeout(()=>$('pwInput').focus(),60); }
+function requireMe(fn){ if(me()){fn();return;} openWho(fn); }
 async function unlock(){
   const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:$('pwInput').value})}).catch(()=>null);
   if(!r||!r.ok){$('pwErr').textContent=r?'That\'s not it.':'Can\'t reach the server.';return;}
-  store.set('gfwc_key',$('pwInput').value); close('pwSheet'); const f=pending; pending=null; f&&f();
+  const j=await r.json(); store.set('gfwc_key',$('pwInput').value); store.set('gfwc_role',j.role);
+  close('pwSheet'); render(); if(j.role==='admin') toast('Admin mode on');
+  const f=pending; pending=null; f&&f();
 }
 async function api(method,path,body){
   const r=await fetch(path,{method,headers:{'Content-Type':'application/json','x-club-key':key()||''},body:body?JSON.stringify(body):undefined});
-  if(r.status===401){store.del('gfwc_key');throw new Error('The password changed. Unlock again.');}
+  if(r.status===401){store.del('gfwc_key');store.del('gfwc_role');render();throw new Error('The password changed. Unlock again.');}
   const j=await r.json().catch(()=>({}));
   if(!r.ok) throw new Error(j.error||('Save failed ('+r.status+').'));
   return j;
 }
-async function saveEntry(entry){
-  entry.updatedBy=me()?me().label:'';
-  const j=await api('PUT','/api/entries/'+entry.id,raw(entry));
-  const p=prep(j.entry), i=DATA.findIndex(e=>e.id===p.id);
-  if(i>=0) DATA[i]=p; else DATA.push(p);
+
+// ── data ───────────────────────────────────────────────────────────────────
+let DATA=[], SESSION={open:false};
+function prep(d){
+  const scores=MEMBERS.map(m=>num(d[m.sk])).filter(v=>v!=null);
+  const avg=num(d.scoreAvg)||(scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null);
+  const p={...d, whiskey:decode(d.whiskey), _by:normMember(d.member),
+    _avg:scores.length?avg:null, _grade:scores.length?(d.gradeAvg||scoreToLetter(avg)):'',
+    _n:scores.length, _spread:scores.length>=3?Math.max(...scores)-Math.min(...scores):0,
+    _when:(+d.year||0)*10+(parseInt(String(d.quarter||'Q0').slice(1))||0)};
+  p._quotes=quotesOf(p); p._feat=featuredOf(p);
   return p;
 }
+async function load(){
+  const res=await fetch('/api/data',{cache:'no-store'});
+  if(!res.ok) throw new Error('The server answered '+res.status+'.');
+  const d=await res.json(); DATA=(d.entries||[]).map(prep); SESSION=d.session||{open:false};
+}
+function upsert(e){const p=prep(e),i=DATA.findIndex(x=>x.id===p.id); if(i>=0)DATA[i]=p; else DATA.push(p); return p;}
+const inSession=d=>SESSION.open&&String(d.year)===String(SESSION.year)&&d.quarter===SESSION.quarter;
+const canGrade=d=>isAdmin()||inSession(d);
 
-// ── UI state ────────────────────────────────────────────────────────────────
+// ── UI state ───────────────────────────────────────────────────────────────
 const UI={view:'rank',rankBy:ME,q:'',type:'',year:'',by:'',sort:'best',open:new Set()};
-try{Object.assign(UI,JSON.parse(store.get('gfwc_ui2')||'{}'),{open:new Set()})}catch(e){}
-const saveUI=()=>store.set('gfwc_ui2',JSON.stringify({...UI,open:undefined}));
+try{Object.assign(UI,JSON.parse(store.get('gfwc_ui3')||'{}'),{open:new Set()})}catch(e){}
+const saveUI=()=>store.set('gfwc_ui3',JSON.stringify({...UI,open:undefined}));
 
-// ── rows ────────────────────────────────────────────────────────────────────
-function rowHTML(d,rank,ctx){
-  const m=member(UI.rankBy), my=me();
-  const g=m?(d[m.gk]||''):d._grade;
-  const isOpen=UI.open.has(ctx+d.id);
+// ── card (rankings + sessions) ─────────────────────────────────────────────
+function cardHTML(d,rank,ctx){
+  const m=member(UI.rankBy), g=m?(d[m.gk]||''):d._grade, k=ctx+d.id, isOpen=UI.open.has(k), f=d._feat;
   const meta=[d.type,`${d.quarter} ${d.year}`,d._by?'by '+d._by:''].filter(Boolean).map(esc).join(' · ');
-  const todo=my&&d._n&&!d[my.gk]&&d._when>=latestWhen();
-  const flags=(d._spread>=DIVISIVE?'<span class="flag flag-div">Divisive</span>':'')
-    +(!d._n?'<span class="flag flag-un">Ungraded</span>':'')
-    +(todo?'<span class="flag flag-todo">Your grade?</span>':'');
-  const side=m
-    ?`<span class="row-num ${gcls(d._grade)}">${esc(d._grade||'–')}</span><span class="row-sub">group</span>`
-    :`<span class="row-num ${gcls(d._grade)}">${fmt(d._avg)}</span><span class="row-sub">of 10</span>`;
-  return `<article class="row${isOpen?' open':''}">
-    <button class="row-main" data-toggle="${esc(ctx+d.id)}" aria-expanded="${isOpen}">
-      <span class="rank">${rank??''}</span>
-      <span class="stamp ${gcls(g)}">${esc(g||'–')}</span>
-      <span class="row-body"><span class="row-name">${esc(d.whiskey)}${flags}</span><span class="row-meta">${meta}</span></span>
-      <span class="row-side">${side}</span>
+  const flags=(d._spread>=DIVISIVE?'<span class="flag flag-div">Divisive</span>':'')+(!d._n?'<span class="flag flag-un">Ungraded</span>':'');
+  const side=m?`<span class="num ${gcls(d._grade)}">${esc(d._grade||'–')}</span><span class="sub">group</span>`
+              :`<span class="num ${gcls(d._grade)}">${fmt(d._avg)}</span><span class="sub">of 10</span>`;
+  const more=d._quotes.length>1?`<span class="q-more">+${d._quotes.length-1} more</span>`:'';
+  return `<article class="card${isOpen?' open':''}${f?' has-q':''}">
+    <button class="card-main" data-toggle="${esc(k)}" aria-expanded="${isOpen}">
+      ${f?`<div class="q"><div class="q-text">${esc(stripQ(f.text))}</div><div class="q-by">${esc(f.saidBy||'Unattributed')}${more}</div></div>`:''}
+      <div class="foot"><span class="rank">${rank??''}</span><span class="stamp ${f?'sm ':''}${gcls(g)}">${esc(g||'–')}</span>
+        <span class="body"><span class="name">${esc(d.whiskey)}${flags}</span><span class="meta">${meta}</span></span>
+        <span class="side">${side}</span></div>
     </button>
     ${isOpen?detailHTML(d):''}
   </article>`;
 }
+function quoteListHTML(d){
+  if(!d._quotes.length) return '';
+  const f=d._feat;
+  return `<div class="qlist">${d._quotes.map(q=>`<div class="qi${f&&q.key===f.key&&d._quotes.length>1?' feat':''}">
+    <div class="qi-t">${esc(stripQ(q.text))}<small>${esc(q.saidBy||'Unattributed')}${q.addedBy&&q.addedBy!==q.saidBy?` · added by ${esc(q.addedBy)}`:''}</small></div>
+    ${isAdmin()?`<div class="qi-acts">${d._quotes.length>1&&!(f&&q.key===f.key)?`<button class="mini" data-feature="${esc(d.id)}|${esc(q.key)}">Feature</button>`:''}${q.legacy?'':`<button class="mini danger" data-delq="${esc(d.id)}|${esc(q.id)}">Remove</button>`}</div>`:''}
+  </div>`).join('')}</div>`;
+}
 function detailHTML(d){
-  const scores=MEMBERS.map(m=>{
-    const g=d[m.gk]||'', s=num(d[m.sk]);
+  const scores=MEMBERS.map(m=>{const g=d[m.gk]||'',s=num(d[m.sk]);
     return `<div class="sc${(UI.rankBy||ME)===m.key?' me':''}"><div class="sc-name">${m.label}</div>
       <div class="sc-grade ${g?gcls(g):''}" style="${g?'':'color:var(--line2)'}">${esc(g||'–')}</div>
       <div class="bar"><i class="${bcls(s)}" style="width:${s==null?0:Math.max(4,s*10)}%"></i></div>
-      <div class="sc-num">${fmt(s)}</div></div>`;
-  }).join('');
+      <div class="sc-num">${fmt(s)}</div></div>`;}).join('');
   const price=parseFloat(d.price)?'$'+Math.round(parseFloat(d.price)):'';
   const proof=parseFloat(d.proof)?parseFloat(d.proof)+' proof':'';
-  const facts=[
-    `Group <b class="${gcls(d._grade)}">${esc(d._grade||'–')}</b> · ${fmt(d._avg)} of 10`,
-    price, proof,
+  const facts=[`Group <b class="${gcls(d._grade)}">${esc(d._grade||'–')}</b> · ${fmt(d._avg)} of 10`,price,proof,
     d._spread>=DIVISIVE?`${fmt(d._spread)}-point split`:'',
-    /^https?:\/\//.test(d.link||'')?`<a href="${esc(d.link)}" target="_blank" rel="noopener">Bottle page</a>`:''
-  ].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
-  const edited=d.updatedAt?`<p class="edited">Last edited${d.updatedBy?' by '+esc(d.updatedBy):''} ${new Date(d.updatedAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</p>`:'';
-  return `<div class="detail">
-    <div class="scores">${scores}</div>
-    <div class="facts">${facts}</div>
-    ${d.quotes&&d.quotes.trim()?`<div class="quote">${esc(d.quotes)}</div>`:''}
-    ${edited}
-    <div class="actions"><button class="btn btn-gold btn-wide" data-grade="${esc(d.id)}">${d._n?'Change grades':'Grade it'}</button><button class="btn" data-edit="${esc(d.id)}">Edit</button></div>
-  </div>`;
+    /^https?:\/\//.test(d.link||'')?`<a href="${esc(d.link)}" target="_blank" rel="noopener">Bottle page</a>`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+  const edited=d.updatedAt?`<p class="edited">Last updated${d.updatedBy?' by '+esc(d.updatedBy):''} ${new Date(d.updatedAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</p>`:'';
+  const acts=isAdmin()
+    ?`<div class="actions"><button class="btn btn-wide" data-addq="${esc(d.id)}">Add a quote</button><button class="btn btn-gold" data-edit="${esc(d.id)}">Edit</button></div>`
+    :inSession(d)?`<div class="actions"><button class="btn btn-gold btn-wide" data-view-go="tonight">Grade it on Tonight</button></div>`
+    :`<p class="lock-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Session closed. Grades are locked.</p>`;
+  return `<div class="detail"><div class="scores">${scores}</div><div class="facts">${facts}</div>${quoteListHTML(d)}${edited}${acts}</div>`;
 }
-let _latest=0; const latestWhen=()=>_latest;
 
-// ── rankings ────────────────────────────────────────────────────────────────
+// ── tonight ────────────────────────────────────────────────────────────────
+function tonightBottle(d){
+  const my=me(), mine=my?d[my.gk]||'':'', reveal=!!mine||isAdmin();
+  const strip=my?`<div class="gstrip" role="group" aria-label="Your grade for ${esc(d.whiskey)}">${GRADES.map(g=>`<button class="gchip" data-grade-set="${esc(d.id)}|${g}" aria-pressed="${g===mine}">${g}</button>`).join('')}</div>`
+    :`<button class="add-q" data-who>Pick your name to grade</button>`;
+  const who=MEMBERS.map(m=>{const g=d[m.gk];return `<span class="${g?'done':''}">${esc(m.label)}${g?(reveal?` <b class="${gcls(g)}">${esc(g)}</b>`:' ✓'):''}</span>`;}).join('');
+  return `<article class="tb">
+    <div class="tb-top"><span class="stamp ${reveal?gcls(d._grade):'none'}"${reveal?'':' title="Grade it to see the group"'}>${reveal?esc(d._grade||'–'):'?'}</span>
+      <div style="flex:1;min-width:0"><div class="tb-name">${esc(d.whiskey)}</div><div class="tb-meta">${esc([d.type,d._by?'brought by '+d._by:''].filter(Boolean).join(' · '))}</div></div>
+      ${isAdmin()?`<button class="btn" data-edit="${esc(d.id)}">Edit</button>`:''}</div>
+    <div class="tb-sec"><div class="tb-label"><span>${my?'Your grade':'Grades'}</span>${mine?`<button class="mini" data-grade-set="${esc(d.id)}|">Clear mine</button>`:''}</div>${strip}</div>
+    <div class="tb-sec"><div class="tb-label"><span>${d._n} of 5 in${reveal?'':' · grade to see the group'}</span></div><div class="who">${who}</div></div>
+    <div class="tb-q">${quoteListHTML(d)}<button class="add-q" data-addq="${esc(d.id)}">+ Add a quote</button></div>
+  </article>`;
+}
+function renderTonight(){
+  const el=$('tonight');
+  if(!SESSION.open){
+    const last=DATA.reduce((a,d)=>d._when>(a?a._when:0)?d:a,null);
+    el.innerHTML=`<div class="tn-head"><div class="tn-kicker closed">No session open</div><div class="tn-title">Not tonight.</div>
+      <div class="tn-sub">When McK opens the next session, the night's bottles show up here for grading.${last?` Last session was ${esc(last.quarter+' '+last.year)}.`:''}</div></div>
+      ${isAdmin()?`<div class="start"><h3>Start a session</h3><div class="two"><label class="field">Year<input id="sYear" type="number" inputmode="numeric" value="${new Date().getFullYear()}"></label>
+        <label class="field">Quarter<select id="sQ">${['Q1','Q2','Q3','Q4'].map(q=>`<option${q==='Q'+Math.ceil((new Date().getMonth()+1)/3)?' selected':''}>${q}</option>`).join('')}</select></label></div>
+        <div class="err" id="sErr"></div><button class="btn btn-gold" style="width:100%" id="startBtn">Open the session</button></div>`
+      :`<div class="actions"><button class="btn btn-wide" data-view-go="sessions">See past sessions</button></div>`}`;
+    return;
+  }
+  const list=DATA.filter(inSession).sort((a,b)=>String(a.id).localeCompare(String(b.id)));
+  const graded=me()?list.filter(d=>d[me().gk]).length:0;
+  el.innerHTML=`<div class="tn-head"><div class="tn-kicker"><span class="dot"></span>Session open</div>
+      <div class="tn-title">${esc(SESSION.quarter+' '+SESSION.year)}</div>
+      <div class="tn-sub">${plural(list.length,'bottle')}${me()&&list.length?` · you've graded ${graded}`:''}. Grades can change until McK closes the night.</div>
+      ${isAdmin()?`<div class="tn-admin"><button class="btn btn-gold btn-wide" id="addBottleBtn">Add a bottle</button><button class="btn btn-wide" id="closeBtn">Close the session</button></div>`:''}</div>
+    ${list.length?list.map(tonightBottle).join(''):`<div class="empty"><b>No bottles yet.</b>${isAdmin()?'Add the first one.':'McK is pouring. Check back in a minute.'}</div>`}`;
+}
+
+// ── rankings / sessions / boys ─────────────────────────────────────────────
 function filtered(){
   const m=member(UI.rankBy), q=UI.q.toLowerCase().trim();
   const items=DATA.filter(d=>{
@@ -469,70 +567,51 @@ function filtered(){
     if(UI.type&&d.type!==UI.type) return false;
     if(UI.year&&String(d.year)!==UI.year) return false;
     if(UI.by&&d._by!==UI.by) return false;
-    if(q&&![d.whiskey,d._by,d.type,d.quotes,`${d.quarter} ${d.year}`].join(' ').toLowerCase().includes(q)) return false;
+    if(q&&![d.whiskey,d._by,d.type,d._quotes.map(x=>x.text+' '+x.saidBy).join(' '),`${d.quarter} ${d.year}`].join(' ').toLowerCase().includes(q)) return false;
     return true;
   });
-  const val=d=>m?num(d[m.sk]):d._avg;
-  const tie=(a,b)=>(b._avg??-1)-(a._avg??-1);
-  const sorts={
-    best:(a,b)=>(val(b)??-1)-(val(a)??-1)||tie(a,b),
-    worst:(a,b)=>(val(a)??99)-(val(b)??99)||-tie(a,b),
-    newest:(a,b)=>b._when-a._when||tie(a,b),
-    oldest:(a,b)=>a._when-b._when||tie(a,b),
-    divisive:(a,b)=>b._spread-a._spread||tie(a,b),
-    'price-hi':(a,b)=>(parseFloat(b.price)||-1)-(parseFloat(a.price)||-1),
-    'price-lo':(a,b)=>(parseFloat(a.price)||1e9)-(parseFloat(b.price)||1e9),
-    name:(a,b)=>a.whiskey.localeCompare(b.whiskey),
-  };
+  const val=d=>m?num(d[m.sk]):d._avg, tie=(a,b)=>(b._avg??-1)-(a._avg??-1);
+  const sorts={best:(a,b)=>(val(b)??-1)-(val(a)??-1)||tie(a,b),worst:(a,b)=>(val(a)??99)-(val(b)??99)||-tie(a,b),
+    newest:(a,b)=>b._when-a._when||tie(a,b),oldest:(a,b)=>a._when-b._when||tie(a,b),divisive:(a,b)=>b._spread-a._spread||tie(a,b),
+    'price-hi':(a,b)=>(parseFloat(b.price)||-1)-(parseFloat(a.price)||-1),'price-lo':(a,b)=>(parseFloat(a.price)||1e9)-(parseFloat(b.price)||1e9),
+    name:(a,b)=>a.whiskey.localeCompare(b.whiskey)};
   return items.sort(sorts[UI.sort]||sorts.best);
 }
 function renderRank(){
   const items=filtered(), m=member(UI.rankBy);
   const nF=[UI.type,UI.year,UI.by].filter(Boolean).length+(UI.sort!=='best'?1:0);
-  $('filterN').hidden=!nF; $('filterN').textContent=nF;
-  $('clearBtn').hidden=!(nF||UI.q);
+  $('filterN').hidden=!nF; $('filterN').textContent=nF; $('clearBtn').hidden=!(nF||UI.q);
   const showRank=UI.sort==='best'||UI.sort==='worst';
-  const who=m?(m.key===ME?'your grades':`${m.label}'s grades`):'the group average';
-  $('resultText').textContent=`${plural(items.length,'bottle')} · ranked by ${who}`;
-  $('rankList').innerHTML=items.length
-    ?items.map((d,i)=>rowHTML(d,showRank?i+1:null,'r')).join('')
+  $('resultText').textContent=`${plural(items.length,'bottle')} · ranked by ${m?(m.key===ME?'your grades':`${m.label}'s grades`):'the group average'}`;
+  $('rankList').innerHTML=items.length?items.map((d,i)=>cardHTML(d,showRank?i+1:null,'r')).join('')
     :`<div class="empty"><b>Nothing matches that.</b>${m?`${esc(m.label)} may not have graded it. `:''}Try clearing the search or filters.</div>`;
 }
-
-// ── sessions ────────────────────────────────────────────────────────────────
 function renderSessions(){
-  const groups={};
-  DATA.forEach(d=>{(groups[d._when]=groups[d._when]||[]).push(d)});
-  const keys=Object.keys(groups).map(Number).sort((a,b)=>b-a);
-  const m=member(UI.rankBy);
-  const v=d=>m?num(d[m.sk]):d._avg;
-  $('sessionList').innerHTML=keys.map(k=>{
+  const groups={}; DATA.forEach(d=>{(groups[d._when]=groups[d._when]||[]).push(d)});
+  const m=member(UI.rankBy), v=d=>m?num(d[m.sk]):d._avg;
+  $('sessionList').innerHTML=Object.keys(groups).map(Number).sort((a,b)=>b-a).map(k=>{
     const list=groups[k].sort((a,b)=>(v(b)??-1)-(v(a)??-1)||(b._avg??-1)-(a._avg??-1));
     const top=[...list].sort((a,b)=>(b._avg??-1)-(a._avg??-1)).find(d=>d._n);
-    return `<section class="session"><div class="session-head"><h2>${esc(list[0].quarter+' '+list[0].year)}</h2>
+    const live=inSession(list[0]);
+    return `<section class="session"><div class="session-head"><h2>${esc(list[0].quarter+' '+list[0].year)}${live?' <span class="role-pill" style="color:var(--gF)">Live</span>':''}</h2>
       <span>${plural(list.length,'bottle')}${top?`<br>Group's top pour: ${esc(top.whiskey)}`:''}</span></div>
-      <div class="list">${list.map((d,i)=>rowHTML(d,i+1,'s')).join('')}</div></section>`;
-  }).join('')||'<div class="empty"><b>No sessions yet.</b>Add the first bottle.</div>';
+      <div class="list">${list.map((d,i)=>cardHTML(d,i+1,'s')).join('')}</div></section>`;
+  }).join('')||'<div class="empty"><b>No sessions yet.</b></div>';
 }
-
-// ── the boys ────────────────────────────────────────────────────────────────
 function boyStats(m){
-  const rated=DATA.filter(d=>num(d[m.sk])!=null);
-  const mine=rated.map(d=>num(d[m.sk]));
+  const rated=DATA.filter(d=>num(d[m.sk])!=null), mine=rated.map(d=>num(d[m.sk]));
   const avgGiven=mine.length?mine.reduce((a,b)=>a+b,0)/mine.length:null;
   let bias=0,nb=0,beef=null;
-  rated.forEach(d=>{
-    const others=MEMBERS.filter(o=>o!==m).map(o=>num(d[o.sk])).filter(v=>v!=null);
-    if(!others.length) return;
-    const om=others.reduce((a,b)=>a+b,0)/others.length, diff=num(d[m.sk])-om;
-    bias+=diff; nb++;
-    if(!beef||Math.abs(diff)>Math.abs(beef.diff)) beef={d,diff,om};
-  });
+  rated.forEach(d=>{const o=MEMBERS.filter(x=>x!==m).map(x=>num(d[x.sk])).filter(v=>v!=null); if(!o.length) return;
+    const om=o.reduce((a,b)=>a+b,0)/o.length, diff=num(d[m.sk])-om; bias+=diff; nb++;
+    if(!beef||Math.abs(diff)>Math.abs(beef.diff)) beef={d,diff,om};});
   bias=nb?bias/nb:0;
   const byScore=[...rated].sort((a,b)=>num(b[m.sk])-num(a[m.sk])||(b._avg??0)-(a._avg??0));
   const brought=DATA.filter(d=>d._by===m.label&&d._avg!=null);
   const broughtAvg=brought.length?brought.reduce((a,d)=>a+d._avg,0)/brought.length:null;
-  return {m,rated,avgGiven,bias,beef,fav:byScore[0],worst:byScore[byScore.length-1],brought,broughtAvg};
+  const names=[m.label,m.key,m.label==='Kbone'?'Kev':'',m.label==='Kbone'?'Kevin':'',m.label==='Topher'?'Toph':'',m.label==='Jonathan'?'Jon':''].filter(Boolean).map(s=>s.toLowerCase());
+  const said=DATA.flatMap(d=>d._quotes.filter(q=>names.some(n=>(q.saidBy||'').toLowerCase().split(/[\s,+/&]+/).includes(n))));
+  return {m,rated,avgGiven,bias,beef,fav:byScore[0],worst:byScore[byScore.length-1],brought,broughtAvg,said};
 }
 function renderBoys(){
   const stats=MEMBERS.map(boyStats);
@@ -540,49 +619,35 @@ function renderBoys(){
   const lean=b=>b>=0.6?'Runs hot':b<=-0.6?'Runs cold':'Down the middle';
   const pick=(d,m)=>d?`<span class="g ${gcls(d[m.gk])}">${esc(d[m.gk])}</span>${esc(d.whiskey)}`:'–';
   const ordered=[...stats].sort((a,b)=>(b.m.key===ME)-(a.m.key===ME));
-  $('boysList').innerHTML=`
-    <h2 class="section-title">Who brings the best bottles</h2>
-    <div class="board">${board.map((s,i)=>{const L=scoreToLetter(s.broughtAvg);return `<div class="board-row">
-      <span class="rank">${i+1}</span><span class="stamp sm ${gcls(L)}">${L}</span>
-      <span class="who">${esc(s.m.label)}<small>${plural(s.brought.length,'bottle')} brought · group avg ${fmt(s.broughtAvg)}</small></span></div>`}).join('')}</div>
+  $('boysList').innerHTML=`<h2 class="section-title">Who brings the best bottles</h2>
+    <div class="board">${board.map((s,i)=>{const L=scoreToLetter(s.broughtAvg);return `<div class="board-row"><span class="rank">${i+1}</span><span class="stamp sm ${gcls(L)}">${L}</span>
+      <span class="who2">${esc(s.m.label)}<small>${plural(s.brought.length,'bottle')} brought · group avg ${fmt(s.broughtAvg)}</small></span></div>`}).join('')}</div>
     <h2 class="section-title">The palates</h2>
-    ${ordered.map(s=>{
-      const m=s.m, b=s.beef, L=s.avgGiven==null?'':scoreToLetter(s.avgGiven);
+    ${ordered.map(s=>{const m=s.m,b=s.beef,L=s.avgGiven==null?'':scoreToLetter(s.avgGiven);
       const beefTxt=b&&Math.abs(b.diff)>=1.5?`Biggest beef: gave <b>${esc(b.d.whiskey)}</b> ${/^[AF]/.test(b.d[m.gk])?'an':'a'} <b class="${gcls(b.d[m.gk])}">${esc(b.d[m.gk])}</b> when everyone else averaged <b class="${gcls(scoreToLetter(b.om))}">${scoreToLetter(b.om)}</b>.`:'';
-      return `<article class="boy${m.key===ME?' mine':''}">
-        <div class="boy-head"><span class="stamp ${gcls(L)}">${L||'–'}</span>
-          <div><h3>${esc(m.label)}${m.key===ME?' <span style="font-size:.8rem;color:var(--gold-hi)">(you)</span>':''}</h3><p>Average grade given · ${plural(s.rated.length,'bottle')}</p></div>
-          <span class="lean">${lean(s.bias)}</span></div>
-        <div class="boy-stats">
-          <div class="stat"><div class="stat-k">Favorite</div><div class="stat-v">${pick(s.fav,m)}</div></div>
-          <div class="stat"><div class="stat-k">Least favorite</div><div class="stat-v">${pick(s.worst,m)}</div></div>
-        </div>
+      const sig=s.said.length?s.said[Math.floor(Math.random()*s.said.length)]:null;
+      return `<article class="boy${m.key===ME?' mine':''}"><div class="boy-head"><span class="stamp ${gcls(L)}">${L||'–'}</span>
+        <div><h3>${esc(m.label)}${m.key===ME?' <span style="font-size:.8rem;color:var(--gold-hi)">(you)</span>':''}</h3><p>Average grade given · ${plural(s.rated.length,'bottle')}</p></div><span class="lean">${lean(s.bias)}</span></div>
+        ${sig?`<p class="boy-quote">${esc(stripQ(sig.text))}</p>`:''}
+        <div class="boy-stats"><div class="stat"><div class="stat-k">Favorite</div><div class="stat-v">${pick(s.fav,m)}</div></div><div class="stat"><div class="stat-k">Least favorite</div><div class="stat-v">${pick(s.worst,m)}</div></div></div>
         ${beefTxt?`<p class="beef">${beefTxt}</p>`:''}
-        <button class="btn" style="width:100%" data-rankby="${m.key}">See ${m.key===ME?'your':esc(m.label)+'\'s'} full rankings</button>
-      </article>`;
-    }).join('')}`;
+        <button class="btn" style="width:100%" data-rankby="${m.key}">See ${m.key===ME?'your':esc(m.label)+'\'s'} full rankings</button></article>`;}).join('')}`;
 }
 
-// ── chrome ──────────────────────────────────────────────────────────────────
-function renderChrome(){
+// ── chrome ─────────────────────────────────────────────────────────────────
+function render(){
   const opts=[{key:'',label:'Group'},...MEMBERS];
-  $('rankChips').innerHTML='<span class="chip-label">Ranked by</span>'+opts.map(o=>
-    `<button class="chip" data-rankby="${o.key}" aria-pressed="${UI.rankBy===o.key}">${o.key&&o.key===ME?'You':esc(o.label)}</button>`).join('');
-  $('rankChips').style.display=UI.view==='boys'?'none':'flex';
+  $('rankChips').innerHTML='<span class="chip-label">Ranked by</span>'+opts.map(o=>`<button class="chip" data-rankby="${o.key}" aria-pressed="${UI.rankBy===o.key}">${o.key&&o.key===ME?'You':esc(o.label)}</button>`).join('');
+  $('rankChips').style.display=(UI.view==='rank'||UI.view==='sessions')?'flex':'none';
   document.querySelectorAll('.nav [data-view]').forEach(b=>b.dataset.view===UI.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='view-'+UI.view);
-  const my=me();
-  $('meBtn').classList.toggle('anon',!my);
-  $('meAv').textContent=my?my.label[0]:'?';
-  $('meName').textContent=my?my.label:'Who?';
-  if(DATA.length){
-    const l=DATA.reduce((a,d)=>d._when>a._when?d:a,DATA[0]);
-    $('tagline').textContent=`${plural(DATA.length,'bottle')} · last session ${l.quarter} ${l.year}`;
-  }
-}
-function render(){
-  _latest=DATA.reduce((a,d)=>Math.max(a,d._when),0);
-  renderChrome();
+  $('liveDot').hidden=!SESSION.open;
+  const my=me(); $('meBtn').classList.toggle('anon',!my); $('meAv').textContent=my?my.label[0]:'?';
+  $('meBtn').querySelector('.crown')?.remove(); if(isAdmin()) $('meBtn').insertAdjacentHTML('beforeend','<span class="crown">ADMIN</span>');
+  $('roleText').textContent=isAdmin()?'admin':role()?'club member':'guest';
+  $('importBtn').hidden=!isAdmin();
+  $('tagline').textContent=SESSION.open?`Live now: ${SESSION.quarter} ${SESSION.year}`:`${plural(DATA.length,'bottle')} graded`;
+  if(UI.view==='tonight') renderTonight();
   if(UI.view==='rank') renderRank();
   if(UI.view==='sessions') renderSessions();
   if(UI.view==='boys') renderBoys();
@@ -600,47 +665,61 @@ function fillSelects(){
   $('fType').value=UI.type; $('fYear').value=UI.year; $('fBy').value=UI.by; $('fSort').value=UI.sort; $('q').value=UI.q;
 }
 
-// ── sheets ──────────────────────────────────────────────────────────────────
+// ── sheets ─────────────────────────────────────────────────────────────────
 function open(id){$(id).classList.add('open');document.body.style.overflow='hidden';}
 function close(id){$(id).classList.remove('open');if(!document.querySelector('.sheet-bg.open'))document.body.style.overflow='';}
 document.querySelectorAll('.sheet-bg').forEach(bg=>bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-close]'))close(bg.id)}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet-bg.open').forEach(b=>close(b.id))});
 
-function openWho(){
-  $('whoGrid').innerHTML=MEMBERS.map(m=>`<button data-me="${m.key}" aria-pressed="${m.key===ME}">${m.label}</button>`).join('');
-  open('whoSheet');
-}
+let afterWho=null;
+function openWho(fn){afterWho=fn||null; $('whoGrid').innerHTML=MEMBERS.map(m=>`<button data-me="${m.key}" aria-pressed="${m.key===ME}">${m.label}</button>`).join(''); open('whoSheet');}
 function setMe(k){
-  const changed=k!==ME;
-  ME=k; k?store.set('gfwc_me_key',k):store.del('gfwc_me_key');
-  store.set('gfwc_asked','1');
-  if(changed) UI.rankBy=k;
-  close('whoSheet'); render();
-  if(k) toast(`Hey ${member(k).label}. Showing your rankings.`);
+  const changed=k!==ME; ME=k; k?store.set('gfwc_me_key',k):store.del('gfwc_me_key'); store.set('gfwc_asked','1');
+  if(changed) UI.rankBy=k; close('whoSheet'); render(); if(k) toast(`Hey ${member(k).label}.`);
+  const f=afterWho; afterWho=null; if(k&&f) f();
+}
+
+async function setGrade(id,g){
+  const d=DATA.find(e=>e.id===id); if(!d||!me()) return;
+  const prev=d[me().gk]||''; const val=g===prev?'':g;
+  try{ const j=await api('POST',`/api/entries/${encodeURIComponent(id)}/grade`,{member:ME,grade:val}); upsert(j.entry); render(); toast(val?`${val} saved`:'Grade cleared'); }
+  catch(e){ toast(e.message); await load().catch(()=>{}); render(); }
+}
+
+function openQuote(id){
+  const d=DATA.find(e=>e.id===id); if(!d) return;
+  $('qId').value=id; $('quoteSub').textContent=d.whiskey; $('qText').value=''; $('qOther').value=''; $('quoteErr').textContent='';
+  $('qWho').innerHTML=MEMBERS.map(m=>`<option value="${m.label}"${m.key===ME?' selected':''}>${m.label}</option>`).join('')+'<option value="__other">Someone else</option><option value="">Not sure</option>';
+  $('qOtherWrap').hidden=true; open('quoteSheet'); setTimeout(()=>$('qText').focus(),60);
+}
+async function submitQuote(){
+  const id=$('qId').value, text=$('qText').value.trim(); if(!text){$('quoteErr').textContent='Type what was said.';return;}
+  const who=$('qWho').value==='__other'?$('qOther').value.trim():$('qWho').value;
+  $('quoteSave').disabled=true;
+  try{ const j=await api('POST',`/api/entries/${encodeURIComponent(id)}/quotes`,{text,saidBy:who,addedBy:me()?me().label:''}); upsert(j.entry); close('quoteSheet'); render(); toast('Quote added'); }
+  catch(e){ $('quoteErr').textContent=e.message; }
+  finally{ $('quoteSave').disabled=false; }
 }
 
 function openEdit(id){
-  const d=id?DATA.find(e=>e.id===id):null;
+  const d=id?DATA.find(e=>e.id===id):null, now=new Date();
   $('editTitle').textContent=d?'Edit bottle':'Add a bottle';
-  $('eId').value=d?d.id:'';
-  $('eName').value=d?d.whiskey:''; $('eBy').value=d?(d._by||'McK'):(me()?me().label:'McK');
+  $('editSub').textContent=d?'Only the admin can change these.':'The guys grade it and add quotes on Tonight.';
+  $('eId').value=d?d.id:''; $('eName').value=d?d.whiskey:''; $('eBy').value=d?(d._by||'McK'):(me()?me().label:'McK');
   $('eType').value=d?d.type:''; $('ePrice').value=d?d.price:''; $('eProof').value=d?d.proof:''; $('eLink').value=d?d.link:'';
-  const now=new Date();
-  $('eYear').value=d?d.year:now.getFullYear(); $('eQ').value=d?d.quarter:'Q'+Math.ceil((now.getMonth()+1)/3);
-  $('deleteRow').hidden=!d; $('editErr').textContent='';
-  $('editSave').textContent=d?'Save changes':'Save and grade it';
+  $('eYear').value=d?d.year:(SESSION.open?SESSION.year:now.getFullYear()); $('eQ').value=d?d.quarter:(SESSION.open?SESSION.quarter:'Q'+Math.ceil((now.getMonth()+1)/3));
+  $('eLegacyWrap').hidden=!(d&&d.quotes); $('eLegacy').value=d?decode(d.quotes||''):'';
+  $('adminExtra').hidden=!d; $('editErr').textContent=''; $('editSave').textContent=d?'Save changes':'Add bottle';
   open('editSheet'); if(!d) setTimeout(()=>$('eName').focus(),60);
 }
 async function submitEdit(){
-  const name=$('eName').value.trim();
-  if(!name){$('editErr').textContent='Give it a name.';$('eName').focus();return;}
-  const id=$('eId').value, ex=id?DATA.find(e=>e.id===id):null;
-  const entry={...(ex?raw(ex):{gradeJon:'',gradeKev:'',gradeToph:'',gradeMcK:'',gradeCon:'',gradeAvg:'',scoreJon:null,scoreKev:null,scoreToph:null,scoreMcK:null,scoreCon:null,scoreAvg:0,quotes:''}),
-    id:id||'c'+Date.now(), whiskey:name, member:$('eBy').value, type:$('eType').value.trim(),
-    year:parseInt($('eYear').value)||new Date().getFullYear(), quarter:$('eQ').value,
-    price:$('ePrice').value.trim(), proof:$('eProof').value.trim(), link:$('eLink').value.trim()};
+  const name=$('eName').value.trim(); if(!name){$('editErr').textContent='Give it a name.';$('eName').focus();return;}
+  const id=$('eId').value, isNew=!id;
+  const body={whiskey:name,member:$('eBy').value,type:$('eType').value.trim(),year:$('eYear').value,quarter:$('eQ').value,
+    price:$('ePrice').value.trim(),proof:$('eProof').value.trim(),link:$('eLink').value.trim(),updatedBy:me()?me().label:''};
+  if(!$('eLegacyWrap').hidden) body.quotes=$('eLegacy').value;
   $('editSave').disabled=true;
-  try{ const p=await saveEntry(entry); close('editSheet'); fillSelects(); render(); toast(ex?'Saved':'Added '+p.whiskey); if(!ex) openGrade(p.id); }
+  try{ const j=await api('PUT','/api/entries/'+(id||'c'+Date.now()),body); const p=upsert(j.entry); close('editSheet'); fillSelects(); render(); toast(isNew?'Added '+p.whiskey:'Saved'); }
   catch(e){ $('editErr').textContent=e.message; }
   finally{ $('editSave').disabled=false; }
 }
@@ -650,45 +729,41 @@ async function deleteCurrent(){
   try{ await api('DELETE','/api/entries/'+encodeURIComponent(id)); DATA=DATA.filter(e=>e.id!==id); close('editSheet'); render(); toast('Deleted'); }
   catch(e){ $('editErr').textContent=e.message; }
 }
-function openGrade(id){
+function openFix(id){
   const d=DATA.find(e=>e.id===id); if(!d) return;
-  $('gId').value=id; $('gradeTitle').textContent=d.whiskey;
-  $('gradeSub').textContent=`${d.quarter} ${d.year} · brought by ${d._by}. Leave anyone who wasn't there blank.`;
-  $('gQuote').value=d.quotes||''; $('gradeErr').textContent='';
-  const order=[...MEMBERS].sort((a,b)=>(b.key===ME)-(a.key===ME));
-  $('gradeRows').innerHTML=order.map(m=>`<label class="grade-row${m.key===ME?' mine':''}"><span>${m.key===ME?'You ('+m.label+')':m.label}</span>
-    <select data-g="${m.key}">${['',...GRADES].map(g=>`<option value="${g}"${g===(d[m.gk]||'')?' selected':''}>${g||'No grade'}</option>`).join('')}</select></label>`).join('');
-  updateLive(); open('gradeSheet');
+  $('gId').value=id; $('gradeTitle').textContent='Fix grades'; $('gradeSub').textContent=d.whiskey; $('gradeErr').textContent='';
+  $('gradeRows').innerHTML=MEMBERS.map(m=>`<label class="grade-row"><span>${m.label}</span><select data-g="${m.key}">${['',...GRADES].map(g=>`<option value="${g}"${g===(d[m.gk]||'')?' selected':''}>${g||'No grade'}</option>`).join('')}</select></label>`).join('');
+  updateLive(); close('editSheet'); open('gradeSheet');
 }
-function currentGrades(){const o={}; MEMBERS.forEach(m=>{o[m.key]=document.querySelector(`[data-g="${m.key}"]`).value}); return o;}
 function updateLive(){
-  const gs=Object.values(currentGrades()).filter(Boolean);
-  const avg=gs.length?gs.reduce((a,g)=>a+GRADE_SCORE[g],0)/gs.length:null;
-  const L=avg==null?'':scoreToLetter(avg);
+  const gs=[...document.querySelectorAll('[data-g]')].map(s=>s.value).filter(Boolean);
+  const avg=gs.length?gs.reduce((a,g)=>a+GRADE_SCORE[g],0)/gs.length:null, L=avg==null?'':scoreToLetter(avg);
   $('liveStamp').className='stamp sm '+gcls(L); $('liveStamp').textContent=L||'–';
   $('liveText').textContent=avg==null?'No grades yet':`Group grade ${L} · ${fmt(avg)} of 10 from ${plural(gs.length,'vote')}`;
 }
-async function submitGrades(){
+async function submitFix(){
   const id=$('gId').value, d=DATA.find(e=>e.id===id); if(!d) return;
-  const gs=currentGrades(), entry=raw(d), vals=[];
-  MEMBERS.forEach(m=>{const g=gs[m.key]; entry[m.gk]=g; entry[m.sk]=g?GRADE_SCORE[g]:null; if(g) vals.push(GRADE_SCORE[g]);});
-  const avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
-  entry.scoreAvg=avg; entry.gradeAvg=vals.length?scoreToLetter(avg):''; entry.quotes=$('gQuote').value.trim();
-  $('gradeSave').disabled=true;
-  try{ await saveEntry(entry); close('gradeSheet'); render(); toast('Grades saved'); }
+  const body={whiskey:d.whiskey,updatedBy:me()?me().label:''};
+  document.querySelectorAll('[data-g]').forEach(s=>{body['grade'+s.dataset.g]=s.value;});
+  try{ const j=await api('PUT','/api/entries/'+encodeURIComponent(id),body); upsert(j.entry); close('gradeSheet'); render(); toast('Grades saved'); }
   catch(e){ $('gradeErr').textContent=e.message; }
-  finally{ $('gradeSave').disabled=false; }
+}
+async function setSession(openIt){
+  try{
+    if(openIt){ const j=await api('POST','/api/session',{open:true,year:$('sYear').value,quarter:$('sQ').value}); SESSION=j.session; toast(`${SESSION.quarter} ${SESSION.year} is open`); }
+    else{ if(!confirm(`Close ${SESSION.quarter} ${SESSION.year}? Grades and quotes lock for everyone but you.`)) return;
+      const j=await api('POST','/api/session',{open:false}); SESSION=j.session; toast('Session closed. Grades are locked.'); }
+    render();
+  }catch(e){ toast(e.message); }
 }
 
-// ── backup ──────────────────────────────────────────────────────────────────
 function exportData(){
-  const blob=new Blob([JSON.stringify({version:2,exported:new Date().toISOString(),entries:DATA.map(raw)},null,2)],{type:'application/json'});
+  const blob=new Blob([JSON.stringify({version:3,exported:new Date().toISOString(),session:SESSION,entries:DATA.map(d=>{const o={};for(const k in d) if(!k.startsWith('_')) o[k]=d[k];return o;})},null,2)],{type:'application/json'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='gfwb-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
 }
 function importData(file){
   const r=new FileReader();
-  r.onload=async ev=>{try{
-    const j=JSON.parse(ev.target.result), entries=j.entries||j;
+  r.onload=async ev=>{try{const j=JSON.parse(ev.target.result), entries=j.entries||j;
     if(!Array.isArray(entries)) throw new Error('That file isn\'t a club backup.');
     if(!confirm(`Replace all ${DATA.length} bottles with the ${entries.length} in this file?`)) return;
     await api('POST','/api/data',{entries}); await load(); fillSelects(); render(); toast(`Imported ${plural(entries.length,'bottle')}`); close('menuSheet');
@@ -696,44 +771,55 @@ function importData(file){
   r.readAsText(file);
 }
 
-// ── events ──────────────────────────────────────────────────────────────────
+// ── events ─────────────────────────────────────────────────────────────────
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-toggle],[data-rankby],[data-grade],[data-edit],[data-view],[data-me]'); if(!t) return;
-  if(t.dataset.me){setMe(t.dataset.me); return;}
+  const t=e.target.closest('[data-toggle],[data-rankby],[data-edit],[data-view],[data-view-go],[data-me],[data-grade-set],[data-addq],[data-who],[data-feature],[data-delq],#addBottleBtn,#closeBtn,#startBtn'); if(!t) return;
+  if(t.id==='addBottleBtn') return requireAuth(()=>isAdmin()?openEdit(null):toast('Only the admin can add bottles'));
+  if(t.id==='closeBtn') return setSession(false);
+  if(t.id==='startBtn') return setSession(true);
+  if(t.dataset.me!==undefined) return setMe(t.dataset.me);
+  if(t.dataset.who!==undefined) return openWho();
+  if(t.dataset.gradeSet!==undefined){const[id,g]=t.dataset.gradeSet.split('|'); return requireMe(()=>requireAuth(()=>setGrade(id,g)));}
+  if(t.dataset.addq) return requireAuth(()=>openQuote(t.dataset.addq));
+  if(t.dataset.feature){const[id,k]=t.dataset.feature.split('|'); api('POST',`/api/entries/${encodeURIComponent(id)}/featured`,{featured:k}).then(j=>{upsert(j.entry);render();toast('Featured');}).catch(er=>toast(er.message)); return;}
+  if(t.dataset.delq){const[id,q]=t.dataset.delq.split('|'); if(!confirm('Remove this quote?')) return; api('DELETE',`/api/entries/${encodeURIComponent(id)}/quotes/${encodeURIComponent(q)}`).then(j=>{upsert(j.entry);render();toast('Quote removed');}).catch(er=>toast(er.message)); return;}
   if(t.dataset.toggle){const k=t.dataset.toggle; UI.open.has(k)?UI.open.delete(k):UI.open.add(k); render(); return;}
   if(t.dataset.rankby!==undefined){UI.rankBy=t.dataset.rankby; if(UI.view==='boys')UI.view='rank'; UI.open.clear(); render(); window.scrollTo({top:0}); return;}
-  if(t.dataset.grade){requireAuth(()=>openGrade(t.dataset.grade)); return;}
-  if(t.dataset.edit){requireAuth(()=>openEdit(t.dataset.edit)); return;}
-  if(t.dataset.view){UI.view=t.dataset.view; UI.open.clear(); render(); window.scrollTo({top:0});}
+  if(t.dataset.edit) return requireAuth(()=>isAdmin()?openEdit(t.dataset.edit):toast('Only the admin can edit bottles'));
+  const v=t.dataset.view||t.dataset.viewGo; if(v){UI.view=v; UI.open.clear(); render(); window.scrollTo({top:0});}
 });
 $('q').addEventListener('input',e=>{UI.q=e.target.value; renderRank(); saveUI();});
 [['fType','type'],['fYear','year'],['fBy','by'],['fSort','sort']].forEach(([id,k])=>$(id).addEventListener('change',e=>{UI[k]=e.target.value; render();}));
 $('filterBtn').addEventListener('click',()=>{const o=$('filters').classList.toggle('open'); $('filterBtn').setAttribute('aria-expanded',o);});
 $('clearBtn').addEventListener('click',()=>{Object.assign(UI,{q:'',type:'',year:'',by:'',sort:'best'}); fillSelects(); render();});
-$('addBtn').addEventListener('click',()=>requireAuth(()=>openEdit(null)));
 $('editSave').addEventListener('click',submitEdit);
 $('deleteBtn').addEventListener('click',deleteCurrent);
+$('fixGradesBtn').addEventListener('click',()=>openFix($('eId').value));
 $('gradeRows').addEventListener('change',updateLive);
-$('gradeSave').addEventListener('click',submitGrades);
+$('gradeSave').addEventListener('click',submitFix);
+$('quoteSave').addEventListener('click',submitQuote);
+$('qWho').addEventListener('change',()=>{$('qOtherWrap').hidden=$('qWho').value!=='__other';});
 $('pwGo').addEventListener('click',unlock);
 $('pwInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
-$('meBtn').addEventListener('click',openWho);
+$('meBtn').addEventListener('click',()=>openWho());
 $('whoSkip').addEventListener('click',()=>setMe(''));
 $('menuBtn').addEventListener('click',()=>open('menuSheet'));
+$('roleBtn').addEventListener('click',()=>{close('menuSheet'); if(!key()) requireAuth(()=>{});});
 $('exportBtn').addEventListener('click',exportData);
-$('importBtn').addEventListener('click',()=>requireAuth(()=>$('importFile').click()));
+$('importBtn').addEventListener('click',()=>$('importFile').click());
 $('importFile').addEventListener('change',e=>{if(e.target.files[0])importData(e.target.files[0]); e.target.value='';});
-$('lockBtn').addEventListener('click',()=>{store.del('gfwc_key'); toast('Locked. Password needed to edit.'); close('menuSheet');});
+$('lockBtn').addEventListener('click',()=>{store.del('gfwc_key');store.del('gfwc_role'); render(); toast('Signed out on this phone'); close('menuSheet');});
 $('scale').innerHTML=GRADES.map(g=>`<div><b class="${gcls(g)}">${g}</b><span>${GRADE_SCORE[g].toFixed(1)}</span></div>`).join('');
 
-// ── boot ────────────────────────────────────────────────────────────────────
 (async function boot(){
   $('rankList').innerHTML='<div class="empty">Pouring…</div>';
   try{
-    await load(); fillSelects(); render();
+    await load(); fillSelects();
+    if(SESSION.open) UI.view='tonight'; else if(UI.view==='tonight') UI.view='rank';
+    render();
     if(!store.get('gfwc_asked')) openWho();
   }catch(e){
-    $('tagline').textContent='Offline';
+    $('tagline').textContent='Offline'; UI.view='rank'; render();
     $('rankList').innerHTML=`<div class="empty"><b>Couldn't load the rankings.</b>${esc(e.message)}<br><br><button class="btn btn-gold" onclick="location.reload()">Try again</button></div>`;
   }
 })();
