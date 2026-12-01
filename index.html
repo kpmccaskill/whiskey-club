@@ -2,767 +2,739 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
-<title>Good Friday Whiskey Club</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Good Friday Whiskey Boys</title>
+<meta name="theme-color" content="#15100a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="GFWB">
+<link rel="manifest" href="/manifest.json">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root {
-  --bg: #141009;
-  --surface: #1e1609;
-  --surface2: #2a1e0e;
-  --border: #3d2e18;
-  --border-light: #4f3c22;
-  --gold: #c8922a;
-  --gold-light: #e0b050;
-  --gold-dim: #8a6020;
-  --text: #f0e8d8;
-  --text-dim: #9a8060;
-  --text-mid: #c4a880;
-  --green: #5a9e6f;
-  --amber: #d4882a;
-  --blue: #6090b8;
-  --radius: 12px;
-  --shadow: 0 2px 12px rgba(0,0,0,0.5);
+:root{
+  --bg:#15100a; --surface:#1f170d; --surface2:#2a2012; --line:#3a2c1a; --line2:#4f3c22;
+  --gold:#d39a32; --gold-hi:#ecc46a; --text:#f2e9d8; --mid:#c9b08a; --dim:#9a8463;
+  --gA:#f2c14e; --gB:#8fc46c; --gC:#cbb894; --gD:#d9874a; --gF:#e0605a;
+  --slab:"Zilla Slab",Georgia,serif;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+  --r:12px; --nav-h:64px;
 }
 *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;min-height:100vh;padding-bottom:80px}
+html{background:var(--bg)}
+body{background:var(--bg);color:var(--text);font-family:var(--sans);font-size:15px;line-height:1.45;min-height:100dvh;padding-bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 16px);-webkit-font-smoothing:antialiased}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:none}
+:focus-visible{outline:2px solid var(--gold-hi);outline-offset:2px;border-radius:6px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.wrap{max-width:640px;margin:0 auto;padding:0 14px}
 
-/* HEADER */
-.header{background:linear-gradient(180deg,#1e1406 0%,#141009 100%);border-bottom:1px solid var(--border);padding:16px 16px 12px;text-align:center;display:flex;align-items:center;justify-content:center;gap:14px}
-.header-logo{flex-shrink:0;width:64px;height:64px}
-.header-text h1{font-size:1.4rem;color:var(--gold-light);letter-spacing:.04em;font-weight:700;text-align:left}
-.header-text p{color:var(--text-dim);font-size:.78rem;margin-top:2px;text-align:left}
-@media(max-width:400px){.header{flex-direction:column;gap:8px}.header-text h1,.header-text p{text-align:center}}
+.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top-row{display:flex;align-items:center;gap:10px;padding:10px 0}
+.logo{width:38px;height:38px;flex-shrink:0}
+.brand{flex:1;min-width:0}
+.brand h1{font-family:var(--slab);font-weight:700;font-size:1.12rem;color:var(--gold-hi);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand p{font-size:.74rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-btn{height:36px;padding:0 4px;border-radius:99px;border:1px solid var(--line2);display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--mid);flex-shrink:0}
+.me-btn .av{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1a1000;display:grid;place-items:center;font-size:.72rem;font-weight:800}
+.me-btn #meName{display:none;padding-right:6px}
+@media(min-width:430px){.me-btn #meName{display:inline}}
+.me-btn.anon .av{background:var(--surface2);color:var(--dim)}
+.icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mid);border:1px solid var(--line);flex-shrink:0}
+.icon-btn svg{width:20px;height:20px}
 
-/* MEMBER TABS */
-.member-tabs{background:var(--surface);border-bottom:1px solid var(--border);padding:0 8px;display:flex;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:2px;position:sticky;top:0;z-index:20}
-.member-tabs::-webkit-scrollbar{display:none}
-.mtab{padding:13px 16px;font-size:.88rem;font-weight:600;color:var(--text-dim);cursor:pointer;border-bottom:3px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;user-select:none;flex-shrink:0}
-.mtab:hover{color:var(--text-mid)}
-.mtab.active{color:var(--gold-light);border-bottom-color:var(--gold)}
-.tab-hint{font-size:.68rem;color:var(--text-dim);padding:14px 8px;white-space:nowrap;flex-shrink:0;align-self:center;opacity:.5}
+.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex-shrink:0;padding:7px 13px;border-radius:99px;border:1px solid var(--line2);font-size:.84rem;font-weight:600;color:var(--mid);background:var(--surface)}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:#1a1000}
+.chip-label{font-size:.7rem;text-transform:uppercase;letter-spacing:.08em;color:var(--dim);align-self:center;padding-right:2px;flex-shrink:0}
 
-/* CONTROLS */
-.controls{padding:10px 12px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border-bottom:1px solid var(--border);position:sticky;top:45px;z-index:19}
-.search-wrap{flex:1;min-width:140px;position:relative}
-.search-wrap input{width:100%;padding:9px 10px 9px 32px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.85rem}
-.search-wrap::before{content:'🔍';position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:.8rem;pointer-events:none}
-.ctrl-row{display:flex;gap:8px;flex-wrap:wrap;width:100%;align-items:center}
-.ctrl-select{padding:9px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:.82rem;cursor:pointer}
-.count-info{color:var(--text-dim);font-size:.75rem;margin-left:auto;white-space:nowrap}
+.tools{display:flex;gap:8px;padding:12px 0 8px}
+.search{flex:1;position:relative}
+.search svg{position:absolute;left:11px;top:50%;transform:translateY(-50%);width:16px;height:16px;color:var(--dim);pointer-events:none}
+.search input{width:100%;height:42px;padding:0 12px 0 34px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-size:16px}
+.search input::placeholder{color:var(--dim)}
+.filter-btn{height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--mid);font-size:.86rem;font-weight:600;display:flex;align-items:center;gap:6px}
+.filter-btn .n[hidden]{display:none}
+.filter-btn .n{background:var(--gold);color:#1a1000;border-radius:99px;font-size:.7rem;min-width:18px;height:18px;display:grid;place-items:center;padding:0 5px}
+.filters{display:none;grid-template-columns:1fr 1fr;gap:8px;padding:0 0 8px}
+.filters.open{display:grid}
+.filters label{font-size:.72rem;color:var(--dim);display:flex;flex-direction:column;gap:4px}
+select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2);background:var(--surface2);font-size:.88rem;width:100%}
+.result-line{font-size:.8rem;color:var(--dim);padding:4px 0 10px;display:flex;justify-content:space-between;gap:8px}
+.link-btn{color:var(--gold-hi);font-weight:600;font-size:.8rem}
 
-/* GRID */
-.grid{display:grid;grid-template-columns:1fr;gap:10px;padding:12px}
-@media(min-width:600px){.grid{grid-template-columns:repeat(2,1fr)}}
-@media(min-width:960px){.grid{grid-template-columns:repeat(3,1fr)}}
+/* the signature: letter grades as barrel stamps */
+.stamp{font-family:var(--slab);font-weight:700;width:46px;height:46px;flex-shrink:0;display:grid;place-items:center;font-size:1.3rem;border-radius:8px;border:2px solid currentColor;box-shadow:inset 0 0 0 2px var(--surface),inset 0 0 0 3px currentColor;transform:rotate(-3deg);line-height:1}
+.stamp.sm{width:34px;height:34px;font-size:1rem;border-width:1.5px;box-shadow:inset 0 0 0 2px var(--surface2),inset 0 0 0 2.5px currentColor}
+.stamp.none{color:var(--line2)}
+.gA{color:var(--gA)} .gB{color:var(--gB)} .gC{color:var(--gC)} .gD{color:var(--gD)} .gF{color:var(--gF)}
+.bA{background:var(--gA)} .bB{background:var(--gB)} .bC{background:var(--gC)} .bD{background:var(--gD)} .bF{background:var(--gF)}
 
-/* CARD */
-.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);transition:border-color .15s}
-.card:hover{border-color:var(--border-light)}
+.list{display:flex;flex-direction:column;gap:8px}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.row.open{border-color:var(--line2)}
+.row-main{width:100%;display:flex;align-items:center;gap:12px;padding:12px 12px 12px 10px;text-align:left}
+.rank{width:22px;flex-shrink:0;text-align:right;font-size:.78rem;color:var(--dim);font-variant-numeric:tabular-nums}
+.row-body{flex:1;min-width:0}
+.row-name{display:block;font-weight:650;font-size:.98rem;line-height:1.25}
+.row-meta{display:block;font-size:.78rem;color:var(--dim);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.row-side{text-align:right;flex-shrink:0}
+.row-num{display:block;font-family:var(--slab);font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums}
+.row-sub{display:block;font-size:.68rem;color:var(--dim)}
+.flag{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
+.flag-div{color:var(--gD);background:rgba(217,135,74,.14)}
+.flag-todo{color:var(--gold-hi);background:rgba(211,154,50,.16)}
+.flag-un{color:var(--dim);background:var(--surface2)}
 
-/* card top: rank number + score bubble + info */
-.card-top{padding:14px 16px 12px;display:flex;gap:12px;align-items:flex-start}
-.rank-num{flex-shrink:0;width:26px;font-size:.78rem;color:var(--text-dim);text-align:right;padding-top:5px;font-weight:600}
-.score-bubble{flex-shrink:0;width:58px;text-align:center;background:var(--surface2);border-radius:10px;padding:8px 4px 6px;border:1px solid var(--border)}
-.score-bubble .num{font-size:1.6rem;font-weight:700;line-height:1}
-.score-bubble .denom{font-size:.62rem;color:var(--text-dim)}
-.score-bubble .letter{font-size:.9rem;font-weight:700;margin-top:3px}
-.card-info{flex:1;min-width:0}
-.whiskey-name{font-size:1.08rem;font-weight:700;color:var(--text);line-height:1.3;margin-bottom:8px}
-.whiskey-name a{color:inherit;text-decoration:none}
-.whiskey-name a:hover{color:var(--gold-light)}
-.tags{display:flex;flex-wrap:wrap;gap:5px}
-.tag{font-size:.74rem;padding:3px 9px;border-radius:20px;border:1px solid;white-space:nowrap}
-.tag-type{color:var(--amber);border-color:rgba(212,136,42,.35);background:rgba(212,136,42,.08)}
-.tag-member{color:var(--blue);border-color:rgba(96,144,184,.35);background:rgba(96,144,184,.08)}
-.tag-season{color:var(--text-dim);border-color:var(--border);background:transparent}
-.tag-price{color:var(--green);border-color:rgba(90,158,111,.35);background:rgba(90,158,111,.08)}
-.tag-proof{color:var(--text-dim);border-color:var(--border);background:transparent}
-
-/* SPOTLIGHT: when a member tab is active, show their score big */
-.spotlight{padding:10px 16px;border-top:1px solid var(--border);display:flex;align-items:center;gap:12px;background:rgba(200,146,42,.06)}
-.spotlight-grade{font-size:2.2rem;font-weight:700;line-height:1;min-width:48px;text-align:center}
-.spotlight-score{font-size:.9rem;color:var(--text-mid);font-weight:600}
-.spotlight-label{font-size:.74rem;color:var(--text-dim)}
-
-/* MEMBER SCORES ROW */
-.scores-row{padding:10px 16px;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.detail{display:none;border-top:1px solid var(--line);background:var(--surface2);padding:14px 14px 12px}
+.row.open .detail{display:block}
+.scores{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:12px}
 .sc{text-align:center}
-.sc-name{font-size:.68rem;color:var(--text-dim);margin-bottom:3px;letter-spacing:.02em}
-.sc-grade{font-size:.95rem;font-weight:700}
-.sc-num{font-size:.68rem;color:var(--text-dim);margin-top:2px}
-.bar-wrap{height:4px;background:var(--bg);border-radius:2px;margin:3px 0;overflow:hidden}
-.bar{height:100%;border-radius:2px}
+.sc-name{font-size:.68rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sc.me .sc-name{color:var(--text);font-weight:700}
+.sc-grade{font-family:var(--slab);font-weight:700;font-size:1.1rem;margin:2px 0}
+.bar{height:4px;background:var(--bg);border-radius:2px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:2px}
+.sc-num{font-size:.68rem;color:var(--dim);margin-top:3px;font-variant-numeric:tabular-nums}
+.facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--mid);margin-bottom:10px}
+.facts b{font-weight:700}
+.facts a{color:var(--gold-hi)}
+.quote{font-family:var(--slab);font-weight:500;font-size:.95rem;color:var(--mid);border-left:2px solid var(--gold);padding:2px 0 2px 10px;margin-bottom:12px;white-space:pre-line}
+.edited{font-size:.72rem;color:var(--dim);margin:-4px 0 10px}
+.actions{display:flex;gap:8px}
+.btn{height:42px;padding:0 16px;border-radius:10px;font-weight:700;font-size:.88rem;border:1px solid var(--line2);color:var(--mid);background:var(--surface)}
+.btn-gold{background:var(--gold);border-color:var(--gold);color:#1a1000}
+.btn-danger{color:#f0a0a0;border-color:#7a2a2a;background:#3a1414}
+.btn-wide{flex:1}
 
-/* grade colors */
-.gAplus,.gA,.gAminus{color:#f0c040}
-.gBplus,.gB,.gBminus{color:#80c060}
-.gCplus,.gC,.gCminus{color:#c8b040}
-.gDplus,.gD,.gDminus{color:#d08040}
-.gF{color:#c04040}
-.gNone{color:var(--border-light)}
+.session{margin-bottom:22px}
+.session-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:4px 2px 8px}
+.session-head h2{font-family:var(--slab);font-weight:700;font-size:1.3rem;color:var(--gold-hi)}
+.session-head span{font-size:.78rem;color:var(--dim);text-align:right}
 
-/* QUOTE */
-.quote{padding:10px 16px;border-top:1px solid var(--border);font-size:.82rem;color:var(--text-mid);font-style:italic;line-height:1.5}
+.section-title{font-family:var(--slab);font-weight:700;font-size:1.05rem;color:var(--gold-hi);margin:6px 2px 10px}
+.board{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:6px 12px;margin-bottom:22px}
+.board-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.board-row:last-child{border-bottom:none}
+.board-row .who{flex:1;font-weight:600}
+.board-row .who small{display:block;font-weight:400;color:var(--dim);font-size:.75rem}
+.boy{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px;margin-bottom:10px}
+.boy.mine{border-color:var(--gold)}
+.boy-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.boy-head h3{font-family:var(--slab);font-size:1.25rem;font-weight:700;line-height:1.1}
+.boy-head p{font-size:.78rem;color:var(--dim)}
+.boy-head .lean{margin-left:auto;font-size:.7rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 8px;border-radius:6px;background:var(--surface2);color:var(--mid);white-space:nowrap}
+.boy-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.stat{background:var(--surface2);border-radius:9px;padding:10px}
+.stat-k{font-size:.7rem;color:var(--dim);text-transform:uppercase;letter-spacing:.06em}
+.stat-v{font-weight:650;font-size:.9rem;margin-top:3px;line-height:1.25}
+.stat-v .g{font-family:var(--slab);font-weight:700;margin-right:4px}
+.beef{font-size:.85rem;color:var(--mid);margin-bottom:12px}
+.beef b{color:var(--text)}
 
-/* CARD FOOTER */
-.card-footer{padding:8px 12px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px}
-.btn-score{padding:7px 16px;background:var(--surface2);border:1px solid var(--border-light);border-radius:6px;color:var(--text-mid);font-size:.8rem;cursor:pointer;font-weight:600;transition:background .15s}
-.btn-score:hover{background:var(--border);color:var(--text)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(21,16,10,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
+.nav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.7rem;font-weight:600;color:var(--dim)}
+.nav button svg{width:22px;height:22px}
+.nav button[aria-current="page"]{color:var(--gold-hi)}
+.nav .plus{width:34px;height:34px;border-radius:10px;background:var(--gold);color:#1a1000;display:grid;place-items:center}
+.nav .plus svg{width:20px;height:20px}
 
-/* FAB */
-.fab{position:fixed;bottom:20px;right:16px;width:54px;height:54px;background:var(--gold);border:none;border-radius:50%;color:#1a1000;font-size:1.5rem;cursor:pointer;box-shadow:0 4px 16px rgba(200,146,42,.5);display:flex;align-items:center;justify-content:center;z-index:100;transition:transform .15s,background .15s}
-.fab:hover{background:var(--gold-light);transform:scale(1.05)}
-.fab:active{transform:scale(.95)}
-
-/* EXPORT BAR */
-.export-bar{display:flex;align-items:center;justify-content:center;gap:10px;padding:8px 12px;background:var(--surface2);border-bottom:1px solid var(--border)}
-.btn-export{padding:6px 14px;background:transparent;border:1px solid var(--border-light);border-radius:6px;color:var(--text-dim);font-size:.75rem;cursor:pointer;transition:background .15s}
-.btn-export:hover{background:var(--border)}
-
-/* MODAL */
-.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.75);z-index:200;align-items:flex-end}
-.overlay.open{display:flex}
-@media(min-width:600px){.overlay{align-items:center;justify-content:center;padding:20px}}
-.modal{background:var(--surface);border:1px solid var(--border-light);border-radius:16px 16px 0 0;width:100%;max-height:90vh;overflow-y:auto;padding:20px 16px 32px;box-shadow:0 -8px 40px rgba(0,0,0,.6)}
-@media(min-width:600px){.modal{border-radius:var(--radius);max-width:480px;padding:24px 24px 28px}}
-.modal-handle{width:40px;height:4px;background:var(--border-light);border-radius:2px;margin:0 auto 16px}
-@media(min-width:600px){.modal-handle{display:none}}
-.modal h2{font-size:1.1rem;color:var(--gold-light);margin-bottom:16px;font-weight:700}
-.modal-subtitle{font-size:.82rem;color:var(--text-dim);margin-top:-10px;margin-bottom:16px}
-
-/* FORM */
-.field{margin-bottom:14px}
-.field label{display:block;font-size:.78rem;color:var(--text-dim);margin-bottom:5px;font-weight:600}
-.field input,.field select,.field textarea{width:100%;padding:10px 12px;background:var(--bg);border:1px solid var(--border-light);border-radius:8px;color:var(--text);font-size:.88rem;font-family:inherit}
-.field textarea{resize:vertical;min-height:60px}
-.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold-dim)}
-.field-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-
-/* SCORE ENTRY */
-.score-entries{display:flex;flex-direction:column;gap:8px;margin-bottom:16px}
-.score-entry{display:grid;grid-template-columns:80px 1fr;align-items:center;gap:10px;padding:8px 10px;background:var(--bg);border:1px solid var(--border);border-radius:8px}
-.score-entry .mem-name{font-size:.85rem;font-weight:600;color:var(--text-mid)}
-.grade-select{padding:8px 10px;background:var(--surface2);border:1px solid var(--border-light);border-radius:6px;color:var(--text);font-size:.85rem;width:100%}
-
-/* BUTTONS */
-.btn-row{display:flex;gap:8px;margin-top:16px}
-.btn{flex:1;padding:12px;border:none;border-radius:8px;font-size:.9rem;font-weight:700;cursor:pointer}
-.btn:active{opacity:.8}
-.btn-primary{background:var(--gold);color:#1a1000}
-.btn-secondary{background:var(--surface2);color:var(--text-mid);border:1px solid var(--border-light)}
-.btn-danger{background:#6b2020;color:#f0a0a0;border:1px solid #8b3030}
-
-/* MISC */
-.no-results{text-align:center;padding:50px 20px;color:var(--text-dim);font-style:italic;grid-column:1/-1}
-.custom-badge{display:inline-block;font-size:.62rem;padding:1px 5px;background:rgba(200,146,42,.2);color:var(--gold-dim);border-radius:4px;margin-left:4px;vertical-align:middle}
-input::placeholder{color:var(--text-dim)}
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.open{display:flex}
+.sheet{background:var(--surface);border:1px solid var(--line2);border-radius:18px 18px 0 0;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;padding:10px 16px calc(20px + env(safe-area-inset-bottom))}
+@media(min-width:640px){.sheet-bg{align-items:center}.sheet{border-radius:16px}}
+.grab{width:38px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 14px}
+.sheet h2{font-family:var(--slab);font-weight:700;font-size:1.3rem;color:var(--gold-hi)}
+.sheet .sub{font-size:.82rem;color:var(--dim);margin:2px 0 14px}
+.field{display:flex;flex-direction:column;gap:5px;margin-bottom:12px;font-size:.76rem;color:var(--dim);font-weight:600}
+.field input,.field textarea{height:44px;padding:0 12px;border-radius:10px;border:1px solid var(--line2);background:var(--bg);font-size:16px;font-weight:400;color:var(--text)}
+.field textarea{height:auto;min-height:70px;padding:10px 12px;resize:vertical}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grade-rows{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
+.grade-row{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:10px}
+.grade-row span{font-weight:600;color:var(--mid);font-size:.9rem}
+.grade-row.mine{background:rgba(211,154,50,.1);border:1px solid rgba(211,154,50,.4);border-radius:10px;padding:6px 6px 6px 10px}
+.grade-row.mine span{color:var(--gold-hi)}
+.live-avg{display:flex;align-items:center;gap:10px;background:var(--bg);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.85rem;color:var(--mid)}
+.sheet .actions{margin-top:6px}
+.who-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.who-grid button{height:56px;border-radius:12px;border:1px solid var(--line2);background:var(--surface2);font-family:var(--slab);font-weight:700;font-size:1.1rem}
+.who-grid button[aria-pressed="true"]{background:var(--gold);color:#1a1000;border-color:var(--gold)}
+.menu-list button{width:100%;text-align:left;padding:14px 4px;border-bottom:1px solid var(--line);font-weight:600;display:flex;justify-content:space-between;gap:10px}
+.menu-list button small{color:var(--dim);font-weight:400}
+.scale{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:6px;margin:12px 0}
+.scale div{background:var(--bg);border-radius:8px;padding:6px 8px;display:flex;justify-content:space-between;font-size:.8rem}
+.scale b{font-family:var(--slab)}
+.explain{font-size:.88rem;color:var(--mid);margin-bottom:8px}
+.err{color:var(--gF);font-size:.82rem;min-height:1.2em;margin-bottom:8px}
+.toast{position:fixed;left:50%;bottom:calc(var(--nav-h) + env(safe-area-inset-bottom) + 14px);transform:translateX(-50%);background:var(--surface2);border:1px solid var(--line2);color:var(--text);padding:9px 16px;border-radius:99px;font-size:.84rem;font-weight:600;z-index:70;opacity:0;pointer-events:none;transition:opacity .2s;white-space:nowrap}
+.toast.show{opacity:1}
+.empty{text-align:center;padding:48px 16px;color:var(--dim)}
+.empty b{display:block;color:var(--mid);font-size:1rem;margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
 </head>
 <body>
 
-<div class="header">
-  <svg class="header-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="GFWB logo">
-    <defs>
-      <path id="ta" d="M100,100 m-78,0 a78,78 0 0,1 156,0"/>
-      <path id="tb" d="M100,100 m-64,0 a64,64 0 0,0 128,0"/>
-    </defs>
-    <circle cx="100" cy="100" r="98" fill="#b8722a" stroke="#1a0a00" stroke-width="2"/>
-    <circle cx="100" cy="100" r="88" fill="none" stroke="#1a0a00" stroke-width="1.5"/>
-    <circle cx="100" cy="100" r="70" fill="none" stroke="#1a0a00" stroke-width="1"/>
-    <text font-family="Georgia,serif" font-weight="700" font-size="13.5" fill="#1a0a00" letter-spacing="3.5">
-      <textPath href="#ta" startOffset="50%" text-anchor="middle">THE GOOD FRIDAY</textPath>
-    </text>
-    <text font-family="Georgia,serif" font-weight="700" font-size="13.5" fill="#1a0a00" letter-spacing="3">
-      <textPath href="#tb" startOffset="50%" text-anchor="middle">WHISKEY BOYS</textPath>
-    </text>
-    <text x="100" y="90" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#1a0a00" text-anchor="middle" dominant-baseline="auto">GF</text>
-    <text x="100" y="133" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#1a0a00" text-anchor="middle" dominant-baseline="auto">WB</text>
-    <line x1="22" y1="103" x2="46" y2="103" stroke="#1a0a00" stroke-width="1.2"/>
-    <line x1="154" y1="103" x2="178" y2="103" stroke="#1a0a00" stroke-width="1.2"/>
-    <circle cx="34" cy="97" r="2.5" fill="#1a0a00"/>
-    <circle cx="166" cy="97" r="2.5" fill="#1a0a00"/>
-  </svg>
-  <div class="header-text">
-    <h1>Good Friday Whiskey Boys</h1>
-    <p>Rankings &amp; Reviews</p>
+<header class="top">
+  <div class="wrap">
+    <div class="top-row">
+      <svg class="logo" viewBox="0 0 200 200" aria-hidden="true">
+        <defs><path id="ta" d="M100,100 m-78,0 a78,78 0 0,1 156,0"/><path id="tb" d="M100,100 m-64,0 a64,64 0 0,0 128,0"/></defs>
+        <circle cx="100" cy="100" r="98" fill="#b8722a" stroke="#1a0a00" stroke-width="2"/>
+        <circle cx="100" cy="100" r="88" fill="none" stroke="#1a0a00" stroke-width="1.5"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="#1a0a00" stroke-width="1"/>
+        <text font-family="Georgia,serif" font-weight="700" font-size="13.5" fill="#1a0a00" letter-spacing="3.5"><textPath href="#ta" startOffset="50%" text-anchor="middle">THE GOOD FRIDAY</textPath></text>
+        <text font-family="Georgia,serif" font-weight="700" font-size="13.5" fill="#1a0a00" letter-spacing="3"><textPath href="#tb" startOffset="50%" text-anchor="middle">WHISKEY BOYS</textPath></text>
+        <text x="100" y="90" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#1a0a00" text-anchor="middle">GF</text>
+        <text x="100" y="133" font-family="Georgia,serif" font-weight="700" font-size="44" fill="#1a0a00" text-anchor="middle">WB</text>
+      </svg>
+      <div class="brand"><h1>Good Friday Whiskey Boys</h1><p id="tagline">Pouring…</p></div>
+      <button class="me-btn anon" id="meBtn" aria-label="Choose who you are"><span class="av" id="meAv">?</span><span id="meName">Who?</span></button>
+      <button class="icon-btn" id="menuBtn" aria-label="Menu and grading guide">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+    <div class="chips" id="rankChips" role="group" aria-label="Ranked by"></div>
   </div>
-</div>
+</header>
 
-<div class="export-bar">
-  <span id="saveStatus" style="font-size:.74rem;min-width:80px"></span>
-  <button class="btn-export" onclick="exportData()">⬇ Export</button>
-  <button class="btn-export" onclick="importClick()">⬆ Import</button>
-  <input type="file" id="importFile" accept=".json" style="display:none" onchange="importData(event)">
-</div>
+<main class="wrap">
+  <section class="view" id="view-rank">
+    <div class="tools">
+      <label class="search"><span class="sr">Search</span>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Search bottles or quotes" autocomplete="off">
+      </label>
+      <button class="filter-btn" id="filterBtn" aria-expanded="false" aria-controls="filters">Filter<span class="n" id="filterN" hidden></span></button>
+    </div>
+    <div class="filters" id="filters">
+      <label>Type<select id="fType"></select></label>
+      <label>Year<select id="fYear"></select></label>
+      <label>Brought by<select id="fBy"></select></label>
+      <label>Sort<select id="fSort">
+        <option value="best">Best first</option><option value="worst">Worst first</option>
+        <option value="newest">Newest first</option><option value="oldest">Oldest first</option>
+        <option value="divisive">Most divisive</option>
+        <option value="price-hi">Price, high to low</option><option value="price-lo">Price, low to high</option>
+        <option value="name">Name A to Z</option>
+      </select></label>
+    </div>
+    <div class="result-line"><span id="resultText"></span><button class="link-btn" id="clearBtn" hidden>Clear filters</button></div>
+    <div class="list" id="rankList"></div>
+  </section>
+  <section class="view" id="view-sessions" hidden><div id="sessionList" style="padding-top:12px"></div></section>
+  <section class="view" id="view-boys" hidden><div id="boysList" style="padding-top:12px"></div></section>
+</main>
 
-<!-- member tabs: tap a name to sort by their ratings -->
-<div class="member-tabs" id="memberTabs">
-  <div class="mtab active" data-msort="" onclick="setMemberSort(this,'')">All</div>
-  <div class="mtab" data-msort="scoreJon" onclick="setMemberSort(this,'scoreJon')">Jonathan</div>
-  <div class="mtab" data-msort="scoreKev" onclick="setMemberSort(this,'scoreKev')">Kbone</div>
-  <div class="mtab" data-msort="scoreToph" onclick="setMemberSort(this,'scoreToph')">Topher</div>
-  <div class="mtab" data-msort="scoreMcK" onclick="setMemberSort(this,'scoreMcK')">McK</div>
-  <div class="mtab" data-msort="scoreCon" onclick="setMemberSort(this,'scoreCon')">Connor</div>
-  <span class="tab-hint">← tap to sort by their ratings</span>
-</div>
-
-<div class="controls">
-  <div class="search-wrap">
-    <input type="search" id="search" placeholder="Search whiskey, quote…" oninput="render()">
+<nav class="nav" aria-label="Main">
+  <div class="nav-in">
+    <button data-view="rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Rankings</button>
+    <button data-view="sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>Sessions</button>
+    <button data-view="boys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>The Boys</button>
+    <button id="addBtn"><span class="plus"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg></span>Add bottle</button>
   </div>
-  <div class="ctrl-row">
-    <select class="ctrl-select" id="filterType" onchange="render()">
-      <option value="">All Types</option>
-    </select>
-    <select class="ctrl-select" id="filterYear" onchange="render()">
-      <option value="">All Years</option>
-    </select>
-    <select class="ctrl-select" id="filterMember" onchange="render()">
-      <option value="">All Members</option>
-      <option>Jonathan</option><option>Kbone</option><option>Topher</option>
-      <option>McK</option><option>Connor</option>
-    </select>
-    <select class="ctrl-select" id="sortBy" onchange="render()">
-      <option value="scoreAvg-desc">Best Avg First</option>
-      <option value="scoreAvg-asc">Worst Avg First</option>
-      <option value="name-asc">Name A–Z</option>
-      <option value="price-asc">Price ↑</option>
-      <option value="price-desc">Price ↓</option>
-      <option value="year-desc">Newest First</option>
-      <option value="year-asc">Oldest First</option>
-    </select>
-    <span class="count-info" id="countInfo"></span>
-  </div>
-</div>
+</nav>
 
-<div class="grid" id="grid"></div>
-<button class="fab" onclick="openAddModal()" title="Add Whiskey">+</button>
+<!-- who are you -->
+<div class="sheet-bg" id="whoSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="whoTitle">
+  <div class="grab"></div>
+  <h2 id="whoTitle">Who's drinking?</h2>
+  <p class="sub">Pick your name. The app opens to your rankings and puts your row first when you grade. You can switch anytime from the top corner.</p>
+  <div class="who-grid" id="whoGrid"></div>
+  <div class="actions"><button class="btn btn-wide" id="whoSkip">Just looking</button></div>
+</div></div>
 
-<!-- ADD / EDIT MODAL -->
-<div class="overlay" id="addOverlay" onclick="maybeClose(event,'addOverlay')">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <h2 id="addModalTitle">Add Whiskey</h2>
-    <input type="hidden" id="editId">
-    <div class="field"><label>Whiskey Name *</label><input type="text" id="fName" placeholder="e.g. Redbreast 12"></div>
-    <div class="field-row">
-      <div class="field"><label>Brought by</label>
-        <select id="fMember"><option>Jonathan</option><option>Kbone</option><option>Topher</option><option selected>McK</option><option>Connor</option><option>Mattison</option></select>
-      </div>
-      <div class="field"><label>Type</label><input type="text" id="fType" list="typeList" placeholder="e.g. Bourbon"><datalist id="typeList"></datalist></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label>Year</label><input type="number" id="fYear" min="2020" max="2035"></div>
-      <div class="field"><label>Quarter</label><select id="fQuarter"><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></div>
-    </div>
-    <div class="field-row">
-      <div class="field"><label>Price ($)</label><input type="text" id="fPrice" placeholder="75"></div>
-      <div class="field"><label>Proof</label><input type="text" id="fProof" placeholder="90"></div>
-    </div>
-    <div class="field"><label>Link (optional)</label><input type="url" id="fLink" placeholder="https://…"></div>
-    <div class="btn-row">
-      <button class="btn btn-secondary" onclick="closeModal('addOverlay')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveWhiskey()">Next: Add Scores →</button>
-    </div>
-    <div id="editDeleteRow" style="display:none;margin-top:10px">
-      <button class="btn btn-danger" style="width:100%" onclick="deleteEntry()">Delete This Entry</button>
-    </div>
+<!-- add / edit -->
+<div class="sheet-bg" id="editSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
+  <div class="grab"></div>
+  <h2 id="editTitle">Add a bottle</h2><p class="sub">Who brought it, when, and what it cost. Grades come next.</p>
+  <input type="hidden" id="eId">
+  <label class="field">Whiskey name<input id="eName" placeholder="Redbreast 12" autocomplete="off"></label>
+  <div class="two">
+    <label class="field">Brought by<select id="eBy"></select></label>
+    <label class="field">Type<input id="eType" list="typeList" placeholder="Bourbon"></label>
   </div>
-</div>
+  <datalist id="typeList"></datalist>
+  <div class="two">
+    <label class="field">Year<input id="eYear" type="number" inputmode="numeric"></label>
+    <label class="field">Quarter<select id="eQ"><option>Q1</option><option>Q2</option><option>Q3</option><option>Q4</option></select></label>
+  </div>
+  <div class="two">
+    <label class="field">Price ($)<input id="ePrice" inputmode="decimal" placeholder="75"></label>
+    <label class="field">Proof<input id="eProof" inputmode="decimal" placeholder="100"></label>
+  </div>
+  <label class="field">Link (optional)<input id="eLink" type="url" placeholder="https://"></label>
+  <div class="err" id="editErr"></div>
+  <div class="actions"><button class="btn btn-wide" data-close>Cancel</button><button class="btn btn-gold btn-wide" id="editSave">Save and grade it</button></div>
+  <div class="actions" id="deleteRow" style="margin-top:10px" hidden><button class="btn btn-danger btn-wide" id="deleteBtn">Delete this bottle</button></div>
+</div></div>
 
-<!-- SCORE MODAL -->
-<div class="overlay" id="scoreOverlay" onclick="maybeClose(event,'scoreOverlay')">
-  <div class="modal">
-    <div class="modal-handle"></div>
-    <h2 id="scoreModalTitle">Score Whiskey</h2>
-    <div class="modal-subtitle" id="scoreModalSub"></div>
-    <input type="hidden" id="scoreTargetId">
-    <div class="score-entries" id="scoreEntries"></div>
-    <div class="field"><label>Key Quote (optional)</label><textarea id="fQuote" placeholder="Best line of the night…"></textarea></div>
-    <div class="btn-row">
-      <button class="btn btn-secondary" onclick="closeModal('scoreOverlay')">Cancel</button>
-      <button class="btn btn-primary" onclick="saveScores()">Save Scores</button>
-    </div>
+<!-- grade -->
+<div class="sheet-bg" id="gradeSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="gradeTitle">
+  <div class="grab"></div>
+  <h2 id="gradeTitle">Grade it</h2><p class="sub" id="gradeSub"></p>
+  <input type="hidden" id="gId">
+  <div class="grade-rows" id="gradeRows"></div>
+  <div class="live-avg"><span class="stamp sm none" id="liveStamp">–</span><span id="liveText">No grades yet</span></div>
+  <label class="field">Best line of the night (optional)<textarea id="gQuote" placeholder="&quot;Tastes like mouthwash. Feels like mouthwash&quot; - Jon"></textarea></label>
+  <div class="err" id="gradeErr"></div>
+  <div class="actions"><button class="btn btn-wide" data-close>Cancel</button><button class="btn btn-gold btn-wide" id="gradeSave">Save grades</button></div>
+</div></div>
+
+<!-- password -->
+<div class="sheet-bg" id="pwSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="pwTitle">
+  <div class="grab"></div>
+  <h2 id="pwTitle">Members only</h2><p class="sub">Enter the club password to add or grade bottles. You only need it once on this phone.</p>
+  <label class="field">Password<input id="pwInput" type="password" autocomplete="current-password"></label>
+  <div class="err" id="pwErr"></div>
+  <div class="actions"><button class="btn btn-wide" data-close>Cancel</button><button class="btn btn-gold btn-wide" id="pwGo">Unlock</button></div>
+</div></div>
+
+<!-- menu -->
+<div class="sheet-bg" id="menuSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
+  <div class="grab"></div>
+  <h2 id="menuTitle">How grading works</h2>
+  <p class="explain">Everyone gives a letter grade. Each letter maps to a score out of 10, and the group grade is the average of whoever was there that night.</p>
+  <div class="scale" id="scale"></div>
+  <p class="explain"><b style="color:var(--gD)">Divisive</b> means the highest and lowest grade on a bottle sit 6+ points apart. Somebody's wrong.</p>
+  <p class="explain"><b style="color:var(--gold-hi)">Your grade</b> shows on bottles you haven't graded yet, once you've picked your name.</p>
+  <p class="explain">To add this to your home screen, open the share menu and tap Add to Home Screen.</p>
+  <div class="menu-list" style="margin-top:14px">
+    <button id="exportBtn">Export a backup <small>JSON file</small></button>
+    <button id="importBtn">Import a backup <small>Replaces everything</small></button>
+    <button id="lockBtn">Lock this phone <small>Forget the password</small></button>
   </div>
-</div>
+  <input type="file" id="importFile" accept=".json,application/json" hidden>
+  <div class="actions" style="margin-top:14px"><button class="btn btn-wide" data-close>Done</button></div>
+</div></div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
-window.onerror=function(msg,src,line,col,err){
-  document.body.innerHTML+='<div style="position:fixed;top:0;left:0;right:0;background:#c00;color:#fff;padding:1rem;z-index:9999;font-size:14px">JS ERROR: '+msg+' (line '+line+')</div>';
-};
-</script>
-<script>
-// ── CONSTANTS ────────────────────────────────────────────────────────────────
-const GRADE_SCORE = {
-  'A+':10,'A':9.242,'A-':8.409,'B+':7.576,'B':6.742,'B-':5.909,
-  'C+':5.076,'C':4.242,'C-':3.409,'D+':2.576,'D':1.742,'D-':0.909,'F':0
-};
-const GRADES = ['A+','A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F'];
-
-const MEMBERS = [
-  {key:'Jon',  label:'Jonathan', gk:'gradeJon',  sk:'scoreJon'},
-  {key:'Kev',  label:'Kbone',    gk:'gradeKev',  sk:'scoreKev'},
-  {key:'Toph', label:'Topher',   gk:'gradeToph', sk:'scoreToph'},
-  {key:'McK',  label:'McK',      gk:'gradeMcK',  sk:'scoreMcK'},
-  {key:'Con',  label:'Connor',   gk:'gradeCon',  sk:'scoreCon'},
+const GRADES=['A+','A','A-','B+','B','B-','C+','C','C-','D+','D','D-','F'];
+const GRADE_SCORE={'A+':10,'A':9.242,'A-':8.409,'B+':7.576,'B':6.742,'B-':5.909,'C+':5.076,'C':4.242,'C-':3.409,'D+':2.576,'D':1.742,'D-':0.909,'F':0};
+const MEMBERS=[
+  {key:'Jon', label:'Jonathan',gk:'gradeJon', sk:'scoreJon'},
+  {key:'Kev', label:'Kbone',   gk:'gradeKev', sk:'scoreKev'},
+  {key:'Toph',label:'Topher',  gk:'gradeToph',sk:'scoreToph'},
+  {key:'McK', label:'McK',     gk:'gradeMcK', sk:'scoreMcK'},
+  {key:'Con', label:'Connor',  gk:'gradeCon', sk:'scoreCon'},
 ];
+const DIVISIVE=6;
 
-// member sort key → display label
-const MEMBER_SORT_LABEL = {
-  scoreJon:'Jonathan', scoreKev:'Kbone', scoreToph:'Topher',
-  scoreMcK:'McK', scoreCon:'Connor', scoreMat:'Mattison'
-};
-
-function scoreToLetter(s) {
-  const t=[[9.5,'A+'],[8.8,'A'],[8.0,'A-'],[7.2,'B+'],[6.5,'B'],[5.7,'B-'],
-           [4.9,'C+'],[4.1,'C'],[3.3,'C-'],[2.5,'D+'],[1.8,'D'],[0.9,'D-'],[0,'F']];
+function scoreToLetter(s){
+  const t=[[9.5,'A+'],[8.8,'A'],[8.0,'A-'],[7.2,'B+'],[6.5,'B'],[5.7,'B-'],[4.9,'C+'],[4.1,'C'],[3.3,'C-'],[2.5,'D+'],[1.8,'D'],[0.9,'D-']];
   for(const[v,g] of t) if(s>=v) return g;
   return 'F';
 }
-
-// ── BASE DATA (69 entries) ───────────────────────────────────────────────────
-const BASE = [
-{"id":"b0","year":2024,"quarter":"Q4","member":"McK","whiskey":"Hitachino Espresso Stout","price":"8","proof":"","type":"Japanese Beer","link":"","gradeJon":"A-","gradeKev":"C","gradeToph":"C","gradeMcK":"A-","gradeCon":"B+","gradeAvg":"B","quotes":"\"It's sweet if you suck it\" - Toph","scoreJon":8.409,"scoreKev":4.242,"scoreToph":4.242,"scoreMcK":8.409,"scoreCon":7.576,"scoreAvg":6.576},
-{"id":"b1","year":2025,"quarter":"Q2","member":"Kbone","whiskey":"Wolcott 1792","price":"29","proof":"90","type":"Bourbon","link":"","gradeJon":"C-","gradeKev":"B-","gradeToph":"C+","gradeMcK":"C+","gradeCon":"B-","gradeAvg":"C+","quotes":"Jesus Christ it's Jason Borne - Everyone","scoreJon":3.409,"scoreKev":5.909,"scoreToph":5.076,"scoreMcK":5.076,"scoreCon":5.909,"scoreAvg":5.076},
-{"id":"b2","year":2024,"quarter":"Q1","member":"Kbone","whiskey":"Buffalo Trace","price":"30","proof":"","type":"Bourbon","link":"","gradeJon":"C","gradeKev":"B+","gradeToph":"B+","gradeMcK":"B-","gradeCon":"","gradeAvg":"B","quotes":"\"I fuck with this\" - Kevin M","scoreJon":4.242,"scoreKev":7.576,"scoreToph":7.576,"scoreMcK":5.909,"scoreCon":null,"scoreAvg":6.326},
-{"id":"b3","year":2025,"quarter":"Q4","member":"Kbone","whiskey":"Old Grand-Dad","price":"30","proof":"114","type":"Bourbon","link":"","gradeJon":"D","gradeKev":"B+","gradeToph":"B","gradeMcK":"C+","gradeCon":"C","gradeAvg":"B-","quotes":"\"My throat is numb\" - Connor, \"It's just something about the krinkle\" - McK","scoreJon":1.742,"scoreKev":7.576,"scoreToph":6.742,"scoreMcK":5.076,"scoreCon":4.242,"scoreAvg":5.076},
-{"id":"b4","year":2025,"quarter":"Q4","member":"Kbone","whiskey":"McFarlanes Reserve Select Cask Strength","price":"34","proof":"112","type":"Bourbon","link":"","gradeJon":"C-","gradeKev":"B","gradeToph":"C+","gradeMcK":"C-","gradeCon":"B","gradeAvg":"C+","quotes":"\"Tastes like mouthwash. Feels like mouthwash\" - Jon","scoreJon":3.409,"scoreKev":6.742,"scoreToph":5.076,"scoreMcK":3.409,"scoreCon":6.742,"scoreAvg":5.076},
-{"id":"b5","year":2024,"quarter":"Q4","member":"Jonathan","whiskey":"Abasolo","price":"38","proof":"86","type":"Mexican Corn","link":"","gradeJon":"B-","gradeKev":"C-","gradeToph":"B","gradeMcK":"C+","gradeCon":"B-","gradeAvg":"B-","quotes":"","scoreJon":5.909,"scoreKev":3.409,"scoreToph":6.742,"scoreMcK":5.076,"scoreCon":5.909,"scoreAvg":5.409},
-{"id":"b6","year":2025,"quarter":"Q2","member":"McK","whiskey":"Full Bore","price":"40","proof":"70","type":"Flavored Whiskey","link":"","gradeJon":"F","gradeKev":"F","gradeToph":"D","gradeMcK":"F","gradeCon":"F","gradeAvg":"D-","quotes":"\"it's something though\" - Kbone","scoreJon":0,"scoreKev":0,"scoreToph":1.742,"scoreMcK":0,"scoreCon":0,"scoreAvg":0.348},
-{"id":"b7","year":2025,"quarter":"Q2","member":"Jonathan","whiskey":"Keeper Heart 10","price":"40","proof":"","type":"","link":"","gradeJon":"C+","gradeKev":"D-","gradeToph":"B-","gradeMcK":"C+","gradeCon":"B","gradeAvg":"C","quotes":"\"Kevin, pop them titties for the theatre\" - Connor","scoreJon":5.076,"scoreKev":0.909,"scoreToph":5.909,"scoreMcK":5.076,"scoreCon":6.742,"scoreAvg":4.742},
-{"id":"b8","year":2025,"quarter":"Q4","member":"McK","whiskey":"Willet Pot Still","price":"45","proof":"94","type":"Bourbon","link":"","gradeJon":"C-","gradeKev":"C-","gradeToph":"B","gradeMcK":"C-","gradeCon":"C+","gradeAvg":"C","quotes":"","scoreJon":3.409,"scoreKev":3.409,"scoreToph":6.742,"scoreMcK":3.409,"scoreCon":5.076,"scoreAvg":4.409},
-{"id":"b9","year":2025,"quarter":"Q4","member":"Connor","whiskey":"Four Roses Single Barrel OBSF","price":"50","proof":"100","type":"Bourbon","link":"","gradeJon":"B-","gradeKev":"B","gradeToph":"B-","gradeMcK":"C","gradeCon":"B","gradeAvg":"B-","quotes":"","scoreJon":5.909,"scoreKev":6.742,"scoreToph":5.909,"scoreMcK":4.242,"scoreCon":6.742,"scoreAvg":5.909},
-{"id":"b10","year":2025,"quarter":"Q2","member":"Topher","whiskey":"Old Pulteney","price":"50","proof":"80","type":"Scotch","link":"","gradeJon":"C-","gradeKev":"C-","gradeToph":"C+","gradeMcK":"C","gradeCon":"C-","gradeAvg":"C","quotes":"\"I've had dicks in my mouth worse than this\"","scoreJon":3.409,"scoreKev":3.409,"scoreToph":5.076,"scoreMcK":4.242,"scoreCon":3.409,"scoreAvg":3.909},
-{"id":"b11","year":2024,"quarter":"Q4","member":"Connor","whiskey":"Shinobu","price":"50","proof":"86","type":"Japanese Whiskey","link":"","gradeJon":"C","gradeKev":"D-","gradeToph":"C+","gradeMcK":"C","gradeCon":"C","gradeAvg":"C","quotes":"\"It's the most bile\" - Connor","scoreJon":4.242,"scoreKev":0.909,"scoreToph":5.076,"scoreMcK":4.242,"scoreCon":4.242,"scoreAvg":3.742},
-{"id":"b12","year":2025,"quarter":"Q2","member":"Topher","whiskey":"Still Austin Straight Rye Whiskey","price":"50","proof":"99.6","type":"Straight Rye","link":"","gradeJon":"D+","gradeKev":"B+","gradeToph":"B","gradeMcK":"C+","gradeCon":"C+","gradeAvg":"B-","quotes":"\"It's a closeted Rye\" - McK, \"Two Ryes Fucking\" - Toph","scoreJon":2.576,"scoreKev":7.576,"scoreToph":6.742,"scoreMcK":5.076,"scoreCon":5.076,"scoreAvg":5.409},
-{"id":"b13","year":2025,"quarter":"Q1","member":"McK","whiskey":"The Mistake","price":"50","proof":"","type":"Irish","link":"","gradeJon":"C+","gradeKev":"C-","gradeToph":"C+","gradeMcK":"C+","gradeCon":"D","gradeAvg":"C+","quotes":"\"Edibles make me cry and get slutty\" - Connor","scoreJon":5.076,"scoreKev":3.409,"scoreToph":5.076,"scoreMcK":5.076,"scoreCon":1.742,"scoreAvg":4.076},
-{"id":"b14","year":2024,"quarter":"Q1","member":"Kbone","whiskey":"Henry McKenna 10 - Single Barrel","price":"53","proof":"","type":"Bourbon","link":"","gradeJon":"C+","gradeKev":"B","gradeToph":"C","gradeMcK":"B-","gradeCon":"","gradeAvg":"B-","quotes":"\"Both him and the PA were in there\" - Jon","scoreJon":5.076,"scoreKev":6.742,"scoreToph":4.242,"scoreMcK":5.909,"scoreCon":null,"scoreAvg":5.492},
-{"id":"b15","year":2025,"quarter":"Q4","member":"Topher","whiskey":"Ardnahoe Bholsa","price":"60","proof":"100","type":"Scotch","link":"","gradeJon":"C","gradeKev":"F","gradeToph":"A-","gradeMcK":"B+","gradeCon":"B","gradeAvg":"C+","quotes":"\"I remember licking batteries and that was a good time\" - Topher","scoreJon":4.242,"scoreKev":0,"scoreToph":8.409,"scoreMcK":7.576,"scoreCon":6.742,"scoreAvg":5.394},
-{"id":"b16","year":2025,"quarter":"Q2","member":"Topher","whiskey":"Ardnahoe Islay Infinite Loch","price":"60","proof":"100","type":"Scotch","link":"","gradeJon":"B","gradeKev":"F","gradeToph":"A-","gradeMcK":"B-","gradeCon":"B-","gradeAvg":"B-","quotes":"\"I HAVEN'T BEEN DOUBLE DIVORCED\" - Jon","scoreJon":6.742,"scoreKev":0,"scoreToph":8.409,"scoreMcK":5.909,"scoreCon":5.909,"scoreAvg":5.394},
-{"id":"b17","year":2023,"quarter":"Q4","member":"McK","whiskey":"Talisker Skye","price":"45","proof":"","type":"Islay Single Malt","link":"","gradeJon":"B","gradeKev":"B+","gradeToph":"B+","gradeMcK":"A-","gradeCon":"","gradeAvg":"B+","quotes":"","scoreJon":6.742,"scoreKev":7.576,"scoreToph":7.576,"scoreMcK":8.409,"scoreCon":null,"scoreAvg":7.576},
-{"id":"b18","year":2024,"quarter":"Q4","member":"McK","whiskey":"Nikki From The Barrel","price":"60","proof":"102","type":"Japanese Whiskey","link":"","gradeJon":"C-","gradeKev":"C","gradeToph":"B","gradeMcK":"A-","gradeCon":"B","gradeAvg":"B-","quotes":"\"This tastes like BBQ\" - Toph, \"I wanna feel something\" - Kev","scoreJon":3.409,"scoreKev":4.242,"scoreToph":6.742,"scoreMcK":8.409,"scoreCon":6.742,"scoreAvg":5.909},
-{"id":"b19","year":2024,"quarter":"Q4","member":"Connor","whiskey":"Laws Four Grain Straight Bourbon","price":"65","proof":"95","type":"Whiskey","link":"","gradeJon":"D","gradeKev":"D","gradeToph":"C","gradeMcK":"C","gradeCon":"D+","gradeAvg":"C-","quotes":"","scoreJon":1.742,"scoreKev":1.742,"scoreToph":4.242,"scoreMcK":4.242,"scoreCon":2.576,"scoreAvg":2.909},
-{"id":"b20","year":2024,"quarter":"Q1","member":"Topher","whiskey":"BenRaich Smoky 12","price":"70","proof":"","type":"Speyside Single Malt","link":"","gradeJon":"C-","gradeKev":"C-","gradeToph":"B","gradeMcK":"B+","gradeCon":"","gradeAvg":"B-","quotes":"\"I don't taste bile\" - Toph","scoreJon":3.409,"scoreKev":3.409,"scoreToph":6.742,"scoreMcK":7.576,"scoreCon":null,"scoreAvg":5.284},
-{"id":"b21","year":2024,"quarter":"Q1","member":"Jonathan","whiskey":"Spot Whiskeys Green Spot","price":"70","proof":"","type":"Irish","link":"","gradeJon":"C","gradeKev":"C","gradeToph":"C+","gradeMcK":"C","gradeCon":"C","gradeAvg":"C+","quotes":"\"Doug forever\" - Kev","scoreJon":4.242,"scoreKev":4.242,"scoreToph":5.076,"scoreMcK":4.242,"scoreCon":4.242,"scoreAvg":4.409},
-{"id":"b22","year":2025,"quarter":"Q2","member":"Kbone","whiskey":"Still Austin Cask Strength Bourbon","price":"73","proof":"106","type":"Bourbon","link":"","gradeJon":"C","gradeKev":"B+","gradeToph":"B-","gradeMcK":"B","gradeCon":"A-","gradeAvg":"B","quotes":"\"Does that feel right?\" - Kbone","scoreJon":4.242,"scoreKev":7.576,"scoreToph":5.909,"scoreMcK":6.742,"scoreCon":8.409,"scoreAvg":6.576},
-{"id":"b23","year":2024,"quarter":"Q4","member":"Mattison","whiskey":"High West Cask Collection HyVee Select","price":"60","proof":"100","type":"Whiskey","link":"","gradeJon":"B","gradeKev":"A-","gradeToph":"B","gradeMcK":"B+","gradeCon":"B+","gradeAvg":"B+","quotes":"\"How often do you weigh your weiner?\" - Kev","scoreJon":6.742,"scoreKev":8.409,"scoreToph":6.742,"scoreMcK":7.576,"scoreCon":7.576,"scoreAvg":7.409},
-{"id":"b24","year":2024,"quarter":"Q1","member":"Topher","whiskey":"Talisker 10","price":"75","proof":"","type":"Islay Single Malt","link":"","gradeJon":"B-","gradeKev":"C-","gradeToph":"B","gradeMcK":"B","gradeCon":"C+","gradeAvg":"B-","quotes":"","scoreJon":5.909,"scoreKev":3.409,"scoreToph":6.742,"scoreMcK":6.742,"scoreCon":5.076,"scoreAvg":5.576},
-{"id":"b25","year":2024,"quarter":"Q1","member":"McK","whiskey":"Redbreast 12","price":"75","proof":"","type":"Irish","link":"","gradeJon":"A","gradeKev":"B","gradeToph":"B-","gradeMcK":"B","gradeCon":"B+","gradeAvg":"B+","quotes":"","scoreJon":9.242,"scoreKev":6.742,"scoreToph":5.909,"scoreMcK":6.742,"scoreCon":7.576,"scoreAvg":7.242},
-{"id":"b26","year":2024,"quarter":"Q4","member":"Topher","whiskey":"Glenallachie 12","price":"80","proof":"90","type":"Speyside Single Malt","link":"","gradeJon":"C","gradeKev":"D","gradeToph":"B-","gradeMcK":"B-","gradeCon":"B+","gradeAvg":"C+","quotes":"\"There's liquids I don't know about\" - Kev, \"That's so far what I get\" - Connor","scoreJon":4.242,"scoreKev":1.742,"scoreToph":5.909,"scoreMcK":5.909,"scoreCon":7.576,"scoreAvg":5.076},
-{"id":"b27","year":2025,"quarter":"Q2","member":"McK","whiskey":"Jefferson's Reserve Old Rum Cask Finish","price":"80","proof":"90","type":"Bourbon","link":"","gradeJon":"B","gradeKev":"B","gradeToph":"C+","gradeMcK":"B","gradeCon":"B+","gradeAvg":"B","quotes":"","scoreJon":6.742,"scoreKev":6.742,"scoreToph":5.076,"scoreMcK":6.742,"scoreCon":7.576,"scoreAvg":6.576},
-{"id":"b28","year":2023,"quarter":"Q4","member":"Kbone","whiskey":"Makers Mark Hy-Vee Single Barrel Select","price":"75","proof":"","type":"Bourbon","link":"","gradeJon":"B-","gradeKev":"A-","gradeToph":"B","gradeMcK":"A","gradeCon":"","gradeAvg":"B+","quotes":"","scoreJon":5.909,"scoreKev":8.409,"scoreToph":6.742,"scoreMcK":9.242,"scoreCon":null,"scoreAvg":7.576},
-{"id":"b29","year":2025,"quarter":"Q2","member":"Kbone","whiskey":"Elijah Craig Small Batch Barrel Proof","price":"79","proof":"118.2","type":"Bourbon","link":"","gradeJon":"B","gradeKev":"A","gradeToph":"B+","gradeMcK":"A-","gradeCon":"A","gradeAvg":"A-","quotes":"\"I said bald not mauled\" - Connor","scoreJon":6.742,"scoreKev":9.242,"scoreToph":7.576,"scoreMcK":8.409,"scoreCon":9.242,"scoreAvg":8.242},
-{"id":"b30","year":2024,"quarter":"Q1","member":"Kbone","whiskey":"Cream of Kentucky","price":"81","proof":"","type":"Rye","link":"","gradeJon":"B+","gradeKev":"B+","gradeToph":"B","gradeMcK":"D+","gradeCon":"","gradeAvg":"B","quotes":"","scoreJon":7.576,"scoreKev":7.576,"scoreToph":6.742,"scoreMcK":2.576,"scoreCon":null,"scoreAvg":6.117},
-{"id":"b31","year":2024,"quarter":"Q4","member":"McK","whiskey":"Nikka Coffey Grain Whiskey","price":"80","proof":"90","type":"Japanese Whiskey","link":"","gradeJon":"B","gradeKev":"A-","gradeToph":"B-","gradeMcK":"A","gradeCon":"B+","gradeAvg":"B+","quotes":"\"Does malt mean multiple\" - Connor, \"That's a monday problem\" - Kev","scoreJon":6.742,"scoreKev":8.409,"scoreToph":5.909,"scoreMcK":9.242,"scoreCon":7.576,"scoreAvg":7.576},
-{"id":"b32","year":2025,"quarter":"Q2","member":"Connor","whiskey":"Redbreast Lustau","price":"86","proof":"92","type":"Irish","link":"","gradeJon":"B+","gradeKev":"B-","gradeToph":"B","gradeMcK":"B","gradeCon":"B+","gradeAvg":"B","quotes":"\"Just change it to order, year, quarter, dick, whiskey\" - Jon","scoreJon":7.576,"scoreKev":5.909,"scoreToph":6.742,"scoreMcK":6.742,"scoreCon":7.576,"scoreAvg":6.909},
-{"id":"b33","year":2025,"quarter":"Q3","member":"McK","whiskey":"Whistle Pig 10 Snout to Tail","price":"95","proof":"88","type":"Bourbon","link":"","gradeJon":"B-","gradeKev":"B-","gradeToph":"B-","gradeMcK":"B-","gradeCon":"B-","gradeAvg":"B-","quotes":"\"I haven't had a bourbon I really liked\" - Julia, Derek B","scoreJon":5.909,"scoreKev":5.909,"scoreToph":5.909,"scoreMcK":5.909,"scoreCon":5.909,"scoreAvg":5.909},
-{"id":"b34","year":2024,"quarter":"Q4","member":"McK","whiskey":"Nikka Coffey Malt Whiskey","price":"80","proof":"90","type":"Japanese Whiskey","link":"","gradeJon":"B","gradeKev":"A-","gradeToph":"B","gradeMcK":"B+","gradeCon":"B","gradeAvg":"B+","quotes":"\"This is the peppermint schnapps of Japanese whiskey\" - Jon","scoreJon":6.742,"scoreKev":8.409,"scoreToph":6.742,"scoreMcK":7.576,"scoreCon":6.742,"scoreAvg":7.242},
-{"id":"b35","year":2025,"quarter":"Q4","member":"Jonathan","whiskey":"High West Campfire","price":"83","proof":"97","type":"Rye","link":"","gradeJon":"A-","gradeKev":"B","gradeToph":"B+","gradeMcK":"B+","gradeCon":"B+","gradeAvg":"B+","quotes":"\"I'm not drunk yet *drops phone*\" - Topher","scoreJon":8.409,"scoreKev":6.742,"scoreToph":7.576,"scoreMcK":7.576,"scoreCon":7.576,"scoreAvg":7.576},
-{"id":"b36","year":2024,"quarter":"Q4","member":"McK","whiskey":"Hibiki Harmony","price":"100","proof":"86","type":"Japanese Whiskey","link":"","gradeJon":"C-","gradeKev":"D","gradeToph":"B","gradeMcK":"A-","gradeCon":"A-","gradeAvg":"C+","quotes":"","scoreJon":3.409,"scoreKev":1.742,"scoreToph":6.742,"scoreMcK":8.409,"scoreCon":8.409,"scoreAvg":5.742},
-{"id":"b37","year":2024,"quarter":"Q1","member":"Topher","whiskey":"Laphroaig Cairdeas 2023","price":"100","proof":"","type":"Islay Single Malt","link":"","gradeJon":"B-","gradeKev":"C","gradeToph":"B+","gradeMcK":"B+","gradeCon":"","gradeAvg":"B","quotes":"\"I don't twitch steam sex\" - McK","scoreJon":5.909,"scoreKev":4.242,"scoreToph":7.576,"scoreMcK":7.576,"scoreCon":null,"scoreAvg":6.326},
-{"id":"b38","year":2025,"quarter":"Q4","member":"Kbone","whiskey":"Blanton's","price":"100","proof":"93","type":"Bourbon","link":"","gradeJon":"A-","gradeKev":"A-","gradeToph":"B","gradeMcK":"B","gradeCon":"B+","gradeAvg":"B+","quotes":"","scoreJon":8.409,"scoreKev":8.409,"scoreToph":6.742,"scoreMcK":6.742,"scoreCon":7.576,"scoreAvg":7.576},
-{"id":"b39","year":2025,"quarter":"Q4","member":"Kbone","whiskey":"E. H. Taylor","price":"100","proof":"100","type":"Bourbon","link":"","gradeJon":"B","gradeKev":"B+","gradeToph":"B+","gradeMcK":"B+","gradeCon":"A-","gradeAvg":"B+","quotes":"\"What does a jigglypuff taste like?\" - Topher","scoreJon":6.742,"scoreKev":7.576,"scoreToph":7.576,"scoreMcK":7.576,"scoreCon":8.409,"scoreAvg":7.576},
-{"id":"b40","year":2024,"quarter":"Q1","member":"McK","whiskey":"Westward Whiskey","price":"100","proof":"","type":"Whiskey","link":"","gradeJon":"F","gradeKev":"D+","gradeToph":"C+","gradeMcK":"B+","gradeCon":"F","gradeAvg":"C","quotes":"\"Smells like BO\" - Jon","scoreJon":0,"scoreKev":2.576,"scoreToph":5.076,"scoreMcK":7.576,"scoreCon":0,"scoreAvg":3.045},
-{"id":"b41","year":2025,"quarter":"Q1","member":"Topher","whiskey":"Laphroaig Cardeias 2024","price":"100","proof":"104","type":"Islay Single Malt","link":"","gradeJon":"A","gradeKev":"A","gradeToph":"A","gradeMcK":"A","gradeCon":"A-","gradeAvg":"A","quotes":"How many quaffs lead to a queef? - Sarah","scoreJon":9.242,"scoreKev":9.242,"scoreToph":9.242,"scoreMcK":9.242,"scoreCon":8.409,"scoreAvg":9.076},
-{"id":"b42","year":2025,"quarter":"Q2","member":"McK","whiskey":"Balvenie 14 Curious Cask","price":"120","proof":"95.6","type":"Scotch","link":"","gradeJon":"B-","gradeKev":"F","gradeToph":"B+","gradeMcK":"A-","gradeCon":"A-","gradeAvg":"B-","quotes":"\"It tasted like someone lit my dick on fire\" - Kbone","scoreJon":5.909,"scoreKev":0,"scoreToph":7.576,"scoreMcK":8.409,"scoreCon":8.409,"scoreAvg":6.061},
-{"id":"b43","year":2025,"quarter":"Q4","member":"Topher","whiskey":"Laphroaig Cardeias 2025","price":"100","proof":"119","type":"Scotch","link":"","gradeJon":"B+","gradeKev":"B","gradeToph":"A","gradeMcK":"A","gradeCon":"A-","gradeAvg":"A-","quotes":"\"I think it was really good\" - Connor","scoreJon":7.576,"scoreKev":6.742,"scoreToph":9.242,"scoreMcK":9.242,"scoreCon":8.409,"scoreAvg":8.242},
-{"id":"b44","year":2025,"quarter":"Q2","member":"Kbone","whiskey":"Yellow Spot","price":"107","proof":"92","type":"Irish","link":"","gradeJon":"A","gradeKev":"B","gradeToph":"B","gradeMcK":"B","gradeCon":"B+","gradeAvg":"B+","quotes":"","scoreJon":9.242,"scoreKev":6.742,"scoreToph":6.742,"scoreMcK":6.742,"scoreCon":7.576,"scoreAvg":7.409},
-{"id":"b45","year":2024,"quarter":"Q1","member":"McK","whiskey":"Green Spot Quails' Gate","price":"123","proof":"","type":"Irish","link":"","gradeJon":"B-","gradeKev":"B-","gradeToph":"C+","gradeMcK":"C+","gradeCon":"","gradeAvg":"B-","quotes":"","scoreJon":5.909,"scoreKev":5.909,"scoreToph":5.076,"scoreMcK":5.076,"scoreCon":null,"scoreAvg":5.492},
-{"id":"b46","year":2024,"quarter":"Q1","member":"Jonathan","whiskey":"Compass Box Hedonism","price":"120","proof":"","type":"Blended Grain Scotch","link":"","gradeJon":"A-","gradeKev":"A-","gradeToph":"B-","gradeMcK":"A-","gradeCon":"B+","gradeAvg":"A-","quotes":"","scoreJon":8.409,"scoreKev":8.409,"scoreToph":5.909,"scoreMcK":8.409,"scoreCon":7.576,"scoreAvg":7.742},
-{"id":"b47","year":2025,"quarter":"Q4","member":"McK","whiskey":"Talisker 14 Cask","price":"160","proof":"108","type":"Scotch","link":"","gradeJon":"B","gradeKev":"C-","gradeToph":"A-","gradeMcK":"A-","gradeCon":"B","gradeAvg":"B","quotes":"\"It's like someone baby birded whiskey into my mouth\" - Jon","scoreJon":6.742,"scoreKev":3.409,"scoreToph":8.409,"scoreMcK":8.409,"scoreCon":6.742,"scoreAvg":6.742},
-{"id":"b48","year":2024,"quarter":"Q4","member":"McK","whiskey":"Macallan 15","price":"170","proof":"86","type":"Highland Single Malt","link":"","gradeJon":"B","gradeKev":"C","gradeToph":"C","gradeMcK":"C","gradeCon":"B-","gradeAvg":"C+","quotes":"","scoreJon":6.742,"scoreKev":4.242,"scoreToph":4.242,"scoreMcK":4.242,"scoreCon":5.909,"scoreAvg":5.076},
-{"id":"b49","year":2025,"quarter":"Q2","member":"Jonathan","whiskey":"Jameson Bow Street 18th Cask","price":"185","proof":"112","type":"Irish","link":"","gradeJon":"A-","gradeKev":"C-","gradeToph":"B","gradeMcK":"B","gradeCon":"B-","gradeAvg":"B","quotes":"\"That's a proof a man wants\" - Kev, \"Fuck your dry lasagna\" - Jonathan","scoreJon":8.409,"scoreKev":3.409,"scoreToph":6.742,"scoreMcK":6.742,"scoreCon":5.909,"scoreAvg":6.242},
-{"id":"b50","year":2025,"quarter":"Q1","member":"McK","whiskey":"Redbreast Cask Strength","price":"120","proof":"116","type":"Irish","link":"","gradeJon":"B+","gradeKev":"A-","gradeToph":"B+","gradeMcK":"B+","gradeCon":"B-","gradeAvg":"A-","quotes":"","scoreJon":7.576,"scoreKev":8.409,"scoreToph":7.576,"scoreMcK":7.576,"scoreCon":5.909,"scoreAvg":7.409},
-{"id":"b51","year":2024,"quarter":"Q4","member":"McK","whiskey":"Yamazaki 12 Year","price":"200","proof":"86","type":"Japanese Whiskey","link":"","gradeJon":"B+","gradeKev":"D","gradeToph":"B","gradeMcK":"B+","gradeCon":"C+","gradeAvg":"B-","quotes":"","scoreJon":7.576,"scoreKev":1.742,"scoreToph":6.742,"scoreMcK":7.576,"scoreCon":5.076,"scoreAvg":5.742},
-{"id":"b52","year":2025,"quarter":"Q1","member":"McK","whiskey":"Redbreast 15","price":"160","proof":"","type":"Irish","link":"","gradeJon":"A-","gradeKev":"B+","gradeToph":"B","gradeMcK":"A-","gradeCon":"A-","gradeAvg":"A-","quotes":"\"Is it weird I call them super spluters\" - Jon","scoreJon":8.409,"scoreKev":7.576,"scoreToph":6.742,"scoreMcK":8.409,"scoreCon":8.409,"scoreAvg":7.909},
-{"id":"b53","year":2024,"quarter":"Q4","member":"McK","whiskey":"Hibiki Harmony Masters Select","price":"240","proof":"86","type":"Japanese Whiskey","link":"","gradeJon":"B-","gradeKev":"C-","gradeToph":"B-","gradeMcK":"B+","gradeCon":"B+","gradeAvg":"B-","quotes":"","scoreJon":5.909,"scoreKev":3.409,"scoreToph":5.909,"scoreMcK":7.576,"scoreCon":7.576,"scoreAvg":6.076},
-{"id":"b54","year":2023,"quarter":"Q4","member":"Jonathan","whiskey":"Johnnie Walker Blue","price":"180","proof":"","type":"Blended Scotch","link":"","gradeJon":"A-","gradeKev":"B+","gradeToph":"B","gradeMcK":"A","gradeCon":"","gradeAvg":"A-","quotes":"","scoreJon":8.409,"scoreKev":7.576,"scoreToph":6.742,"scoreMcK":9.242,"scoreCon":null,"scoreAvg":7.992},
-{"id":"b55","year":2025,"quarter":"Q2","member":"Jonathan","whiskey":"Red Spot","price":"185","proof":"92","type":"Irish","link":"","gradeJon":"A+","gradeKev":"B+","gradeToph":"B","gradeMcK":"A-","gradeCon":"A-","gradeAvg":"A-","quotes":"\"Show us your plug\" - Kev, \"Daddy smoke me\" - Kev","scoreJon":10,"scoreKev":7.576,"scoreToph":6.742,"scoreMcK":8.409,"scoreCon":8.409,"scoreAvg":8.227},
-{"id":"b56","year":2023,"quarter":"Q4","member":"McK","whiskey":"Talisker 18 Year","price":"200","proof":"","type":"Island Single Malt","link":"","gradeJon":"A","gradeKev":"A-","gradeToph":"A","gradeMcK":"A+","gradeCon":"","gradeAvg":"A","quotes":"","scoreJon":9.242,"scoreKev":8.409,"scoreToph":9.242,"scoreMcK":10,"scoreCon":null,"scoreAvg":9.223},
-{"id":"b57","year":2025,"quarter":"Q4","member":"McK","whiskey":"Octomore 15.1","price":"230","proof":"118","type":"Scotch","link":"","gradeJon":"A-","gradeKev":"B","gradeToph":"A","gradeMcK":"A","gradeCon":"A","gradeAvg":"A-","quotes":"","scoreJon":8.409,"scoreKev":6.742,"scoreToph":9.242,"scoreMcK":9.242,"scoreCon":9.242,"scoreAvg":8.575},
-{"id":"b58","year":2023,"quarter":"Q4","member":"Jonathan","whiskey":"Ardbeg 10","price":"","proof":"","type":"Islay Single Malt","link":"","gradeJon":"B-","gradeKev":"C-","gradeToph":"B+","gradeMcK":"B-","gradeCon":"","gradeAvg":"B-","quotes":"","scoreJon":5.909,"scoreKev":3.409,"scoreToph":7.576,"scoreMcK":5.909,"scoreCon":null,"scoreAvg":5.701},
-{"id":"b59","year":2023,"quarter":"Q4","member":"Jonathan","whiskey":"Glenmorangie 10","price":"","proof":"","type":"Highland Single Malt","link":"","gradeJon":"C","gradeKev":"C-","gradeToph":"C","gradeMcK":"B","gradeCon":"","gradeAvg":"C+","quotes":"","scoreJon":4.242,"scoreKev":3.409,"scoreToph":4.242,"scoreMcK":6.742,"scoreCon":null,"scoreAvg":4.659},
-{"id":"b60","year":2023,"quarter":"Q4","member":"Jonathan","whiskey":"Goose Island Bourbon County Stout","price":"","proof":"","type":"Barrel Aged Beer","link":"","gradeJon":"C+","gradeKev":"C","gradeToph":"C","gradeMcK":"B+","gradeCon":"","gradeAvg":"B-","quotes":"","scoreJon":5.076,"scoreKev":4.242,"scoreToph":4.242,"scoreMcK":7.576,"scoreCon":null,"scoreAvg":5.284},
-{"id":"b61","year":2024,"quarter":"Q4","member":"Topher","whiskey":"Laphroig Triple Wood","price":"300","proof":"96","type":"Islay Single Malt","link":"","gradeJon":"A","gradeKev":"B-","gradeToph":"A+","gradeMcK":"A","gradeCon":"A-","gradeAvg":"A","quotes":"\"You're like I think I tasted all the wood, and then there's more wood\" - Jon, \"Chuck me daddy\" - Kevin Sober McCaskill","scoreJon":9.242,"scoreKev":5.909,"scoreToph":10,"scoreMcK":9.242,"scoreCon":8.409,"scoreAvg":8.560},
-{"id":"b62","year":2023,"quarter":"Q4","member":"Jonathan","whiskey":"Lagavulin 16","price":"","proof":"","type":"Islay Single Malt","link":"","gradeJon":"B+","gradeKev":"C+","gradeToph":"B+","gradeMcK":"B-","gradeCon":"","gradeAvg":"B","quotes":"","scoreJon":7.576,"scoreKev":5.076,"scoreToph":7.576,"scoreMcK":5.909,"scoreCon":null,"scoreAvg":6.534},
-{"id":"b63","year":2023,"quarter":"Q4","member":"Jonathan","whiskey":"Laphroaig Lore","price":"","proof":"","type":"Islay Single Malt","link":"","gradeJon":"B+","gradeKev":"D","gradeToph":"A","gradeMcK":"C-","gradeCon":"","gradeAvg":"B-","quotes":"","scoreJon":7.576,"scoreKev":1.742,"scoreToph":9.242,"scoreMcK":3.409,"scoreCon":null,"scoreAvg":5.492},
-{"id":"b64","year":2024,"quarter":"Q1","member":"Jonathan","whiskey":"Whistle Pig 15","price":"300","proof":"","type":"Rye","link":"","gradeJon":"A-","gradeKev":"A-","gradeToph":"A","gradeMcK":"B+","gradeCon":"B-","gradeAvg":"A-","quotes":"","scoreJon":8.409,"scoreKev":8.409,"scoreToph":9.242,"scoreMcK":7.576,"scoreCon":5.909,"scoreAvg":7.909},
-{"id":"b65","year":2024,"quarter":"Q1","member":"McK","whiskey":"Redbreast 21","price":"400","proof":"","type":"Irish","link":"","gradeJon":"A-","gradeKev":"B+","gradeToph":"B","gradeMcK":"A-","gradeCon":"A-","gradeAvg":"A-","quotes":"","scoreJon":8.409,"scoreKev":7.576,"scoreToph":6.742,"scoreMcK":8.409,"scoreCon":8.409,"scoreAvg":7.909},
-{"id":"b66","year":2025,"quarter":"Q2","member":"Topher","whiskey":"Laphroaig 30","price":"???","proof":"???","type":"Scotch","link":"","gradeJon":"B","gradeKev":"B-","gradeToph":"A","gradeMcK":"A+","gradeCon":"A-","gradeAvg":"A-","quotes":"\"People had ideas before you were born. Deal with it.\" - McK","scoreJon":6.742,"scoreKev":5.909,"scoreToph":9.242,"scoreMcK":10,"scoreCon":8.409,"scoreAvg":8.060},
-{"id":"b67","year":2023,"quarter":"Q4","member":"Jonathan","whiskey":"Weller Special Reserve","price":"","proof":"","type":"Bourbon","link":"","gradeJon":"B","gradeKev":"B+","gradeToph":"C+","gradeMcK":"B","gradeCon":"","gradeAvg":"B","quotes":"","scoreJon":6.742,"scoreKev":7.576,"scoreToph":5.076,"scoreMcK":6.742,"scoreCon":null,"scoreAvg":6.534},
-{"id":"b68","year":2023,"quarter":"Q4","member":"Jonathan","whiskey":"Old Forester Statesman","price":"","proof":"","type":"Bourbon","link":"","gradeJon":"C","gradeKev":"C","gradeToph":"C","gradeMcK":"C+","gradeCon":"","gradeAvg":"C+","quotes":"","scoreJon":4.242,"scoreKev":4.242,"scoreToph":4.242,"scoreMcK":5.076,"scoreCon":null,"scoreAvg":4.451}
-];
-
-// ── STATE ────────────────────────────────────────────────────────────────────
-let serverEntries = []; // all entries — loaded from server, source of truth
-let activeMemberSort = '';
-
-async function loadCustom(){
-  try{
-    const res = await fetch('/api/data');
-    if(res.ok){ const d=await res.json(); serverEntries=d.entries||BASE; }
-    else { serverEntries=[...BASE]; }
-  }catch(e){ serverEntries=[...BASE]; }
+const gcls=g=>g?'g'+g[0]:'none';
+const bcls=s=>s==null?'':'b'+scoreToLetter(s)[0];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+function decode(s){ // some stored text was saved double-escaped (&quot;)
+  let v=String(s??''); for(let i=0;i<3&&/&(quot|amp|#39|lt|gt);/.test(v);i++)
+    v=v.replace(/&quot;/g,'"').replace(/&#39;/g,"'").replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/&amp;/g,'&');
+  return v;
 }
-
-let _saveTimer=null;
-function scheduleSave(){
-  clearTimeout(_saveTimer);
-  setSaveStatus('saving');
-  _saveTimer=setTimeout(pushData,600);
-}
-async function pushData(){
-  try{
-    const res=await fetch('/api/data',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({entries:serverEntries})});
-    setSaveStatus(res.ok?'saved':'error');
-  }catch(e){ setSaveStatus('error'); }
-}
-function setSaveStatus(s){
-  const el=document.getElementById('saveStatus');
-  if(!el) return;
-  el.textContent = s==='saving'?'Saving…':s==='saved'?'✓ Saved':'⚠ Save failed';
-  el.style.color = s==='error'?'#c04040':s==='saved'?'var(--green)':'var(--text-dim)';
-  if(s==='saved') setTimeout(()=>{ el.textContent=''; },2500);
-}
-
-function save(){ scheduleSave(); }
-function getAllData(){ return serverEntries; }
-
-// persist filter/sort state
-function saveUIState(){
-  const s={search:document.getElementById('search').value,filterType:document.getElementById('filterType').value,filterYear:document.getElementById('filterYear').value,filterMember:document.getElementById('filterMember').value,sortBy:document.getElementById('sortBy').value,memberSort:activeMemberSort};
-  localStorage.setItem('gfwc_ui',JSON.stringify(s));
-}
-function restoreUIState(){
-  try{
-    const s=JSON.parse(localStorage.getItem('gfwc_ui')||'{}');
-    if(s.search) document.getElementById('search').value=s.search;
-    if(s.filterType) document.getElementById('filterType').value=s.filterType;
-    if(s.filterYear) document.getElementById('filterYear').value=s.filterYear;
-    if(s.filterMember) document.getElementById('filterMember').value=s.filterMember;
-    if(s.sortBy) document.getElementById('sortBy').value=s.sortBy;
-    if(s.memberSort){
-      activeMemberSort=s.memberSort;
-      document.querySelectorAll('.mtab').forEach(t=>{
-        if(t.dataset.msort===s.memberSort) t.classList.add('active');
-        else t.classList.remove('active');
-      });
-    }
-  }catch(e){}
-}
-
+const num=v=>(v===null||v===undefined||v==='')?null:(Number.isFinite(+v)?+v:null);
+const fmt=n=>n==null?'–':n.toFixed(1);
+const store={get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
+const plural=(n,w)=>`${n} ${w}${n===1?'':'s'}`;
 function normMember(m){
   const lc=(m||'').toLowerCase();
-  if(lc==='kbone'||lc==='kev') return 'Kbone';
+  if(lc==='kbone'||lc==='kev'||lc==='mattison') return 'Kbone';
   if(lc==='jonathan'||lc==='jon') return 'Jonathan';
   if(lc==='topher'||lc==='toph') return 'Topher';
   if(lc==='mck') return 'McK';
   if(lc==='connor'||lc==='con') return 'Connor';
-  if(lc==='mattison') return 'Kbone';
-  return m;
+  return m||'';
+}
+let toastT;
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toastT);toastT=setTimeout(()=>t.classList.remove('show'),2200);}
+const member=k=>MEMBERS.find(m=>m.key===k);
+
+// ── who you are (name only, no account) ─────────────────────────────────────
+let ME=store.get('gfwc_me_key')||'';
+if(ME&&!member(ME)) ME='';
+const me=()=>member(ME);
+
+// ── data ────────────────────────────────────────────────────────────────────
+let DATA=[];
+function prep(d){
+  const scores=MEMBERS.map(m=>num(d[m.sk])).filter(v=>v!=null);
+  const avg=num(d.scoreAvg)||(scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null);
+  return {...d, quotes:decode(d.quotes), whiskey:decode(d.whiskey), _by:normMember(d.member),
+    _avg:scores.length?avg:null, _grade:scores.length?(d.gradeAvg||scoreToLetter(avg)):'',
+    _n:scores.length, _spread:scores.length>=3?Math.max(...scores)-Math.min(...scores):0,
+    _when:(+d.year||0)*10+(parseInt(String(d.quarter||'Q0').slice(1))||0)};
+}
+async function load(){
+  const res=await fetch('/api/data',{cache:'no-store'});
+  if(!res.ok) throw new Error('The server answered '+res.status+'.');
+  const d=await res.json();
+  DATA=(d.entries||[]).map(prep);
+}
+function raw(d){const o={}; for(const k in d) if(!k.startsWith('_')) o[k]=d[k]; return o;}
+
+// ── password + writes ───────────────────────────────────────────────────────
+let pending=null;
+const key=()=>store.get('gfwc_key');
+function requireAuth(fn){ if(key()){fn();return;} pending=fn; $('pwErr').textContent=''; $('pwInput').value=''; open('pwSheet'); setTimeout(()=>$('pwInput').focus(),60); }
+async function unlock(){
+  const r=await fetch('/api/auth',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({key:$('pwInput').value})}).catch(()=>null);
+  if(!r||!r.ok){$('pwErr').textContent=r?'That\'s not it.':'Can\'t reach the server.';return;}
+  store.set('gfwc_key',$('pwInput').value); close('pwSheet'); const f=pending; pending=null; f&&f();
+}
+async function api(method,path,body){
+  const r=await fetch(path,{method,headers:{'Content-Type':'application/json','x-club-key':key()||''},body:body?JSON.stringify(body):undefined});
+  if(r.status===401){store.del('gfwc_key');throw new Error('The password changed. Unlock again.');}
+  const j=await r.json().catch(()=>({}));
+  if(!r.ok) throw new Error(j.error||('Save failed ('+r.status+').'));
+  return j;
+}
+async function saveEntry(entry){
+  entry.updatedBy=me()?me().label:'';
+  const j=await api('PUT','/api/entries/'+entry.id,raw(entry));
+  const p=prep(j.entry), i=DATA.findIndex(e=>e.id===p.id);
+  if(i>=0) DATA[i]=p; else DATA.push(p);
+  return p;
 }
 
-// ── INIT ─────────────────────────────────────────────────────────────────────
+// ── UI state ────────────────────────────────────────────────────────────────
+const UI={view:'rank',rankBy:ME,q:'',type:'',year:'',by:'',sort:'best',open:new Set()};
+try{Object.assign(UI,JSON.parse(store.get('gfwc_ui2')||'{}'),{open:new Set()})}catch(e){}
+const saveUI=()=>store.set('gfwc_ui2',JSON.stringify({...UI,open:undefined}));
 
-// ── AUTH ──────────────────────────────────────────────────────────────────────
-let _auth = false;
-function requireAuth(fn) {
-  if (_auth) { fn(); return; }
-  const pw = prompt('Password:');
-  if (pw === 'jesuschrist') { _auth = true; fn(); }
-  else if (pw !== null) alert('Wrong password.');
+// ── rows ────────────────────────────────────────────────────────────────────
+function rowHTML(d,rank,ctx){
+  const m=member(UI.rankBy), my=me();
+  const g=m?(d[m.gk]||''):d._grade;
+  const isOpen=UI.open.has(ctx+d.id);
+  const meta=[d.type,`${d.quarter} ${d.year}`,d._by?'by '+d._by:''].filter(Boolean).map(esc).join(' · ');
+  const todo=my&&d._n&&!d[my.gk]&&d._when>=latestWhen();
+  const flags=(d._spread>=DIVISIVE?'<span class="flag flag-div">Divisive</span>':'')
+    +(!d._n?'<span class="flag flag-un">Ungraded</span>':'')
+    +(todo?'<span class="flag flag-todo">Your grade?</span>':'');
+  const side=m
+    ?`<span class="row-num ${gcls(d._grade)}">${esc(d._grade||'–')}</span><span class="row-sub">group</span>`
+    :`<span class="row-num ${gcls(d._grade)}">${fmt(d._avg)}</span><span class="row-sub">of 10</span>`;
+  return `<article class="row${isOpen?' open':''}">
+    <button class="row-main" data-toggle="${esc(ctx+d.id)}" aria-expanded="${isOpen}">
+      <span class="rank">${rank??''}</span>
+      <span class="stamp ${gcls(g)}">${esc(g||'–')}</span>
+      <span class="row-body"><span class="row-name">${esc(d.whiskey)}${flags}</span><span class="row-meta">${meta}</span></span>
+      <span class="row-side">${side}</span>
+    </button>
+    ${isOpen?detailHTML(d):''}
+  </article>`;
 }
-
-// ── MEMBER TABS ───────────────────────────────────────────────────────────────
-function setMemberSort(el, sk){
-  activeMemberSort = sk;
-  document.querySelectorAll('.mtab').forEach(t=>t.classList.remove('active'));
-  el.classList.add('active');
-  if(sk) document.getElementById('sortBy').value='scoreAvg-desc';
-  saveUIState();
-  render();
-}
-
-// ── GRADE HELPERS ─────────────────────────────────────────────────────────────
-function gradeClass(g){
-  if(!g) return 'gNone';
-  const m={'A+':'Aplus','A':'A','A-':'Aminus','B+':'Bplus','B':'B','B-':'Bminus','C+':'Cplus','C':'C','C-':'Cminus','D+':'Dplus','D':'D','D-':'Dminus','F':'F'};
-  return 'g'+(m[g]||'None');
-}
-function barColor(s){
-  if(s>=8.5) return '#f0c040';
-  if(s>=7)   return '#a0d070';
-  if(s>=5.5) return '#80b850';
-  if(s>=4)   return '#c8b040';
-  if(s>=2.5) return '#d08040';
-  return '#c04040';
-}
-function sn(v){ return (v===null||v===undefined||v==='') ? null : parseFloat(v)||0; }
-
-// ── RENDER ────────────────────────────────────────────────────────────────────
-function getFiltered(){
-  const q=document.getElementById('search').value.toLowerCase().trim();
-  const type=document.getElementById('filterType').value;
-  const year=document.getElementById('filterYear').value;
-  const member=document.getElementById('filterMember').value;
-  const sortSel=document.getElementById('sortBy').value;
-  const [sk,sd]=sortSel.split('-');
-
-  // member tab sets default sort to their score; dropdown overrides when user picks something else
-  const effectiveSortKey = (sk === 'scoreAvg' && activeMemberSort) ? activeMemberSort : sk;
-  const effectiveSortDir = sd;
-
-  let items=getAllData().map(d=>({
-    ...d,
-    member:normMember(d.member),
-    _avg:sn(d.scoreAvg)??0,
-  })).filter(d=>{
-    if(member && d.member!==member) return false;
-    if(type && d.type!==type) return false;
-    if(year && String(d.year)!==String(year)) return false;
-    if(q){
-      const hay=[d.whiskey,d.member,d.type,d.quotes,d.gradeAvg,d.quarter,String(d.year)].join(' ').toLowerCase();
-      if(!hay.includes(q)) return false;
-    }
-    return true;
-  });
-
-  items.sort((a,b)=>{
-    let av,bv;
-    if(effectiveSortKey==='scoreAvg'||!effectiveSortKey){ av=a._avg; bv=b._avg; }
-    else if(effectiveSortKey==='name'){ av=a.whiskey.toLowerCase(); bv=b.whiskey.toLowerCase(); }
-    else if(effectiveSortKey==='price'){ av=parseFloat(a.price)||0; bv=parseFloat(b.price)||0; }
-    else if(effectiveSortKey==='year'){ av=a.year*10+parseInt((a.quarter||'Q0').slice(1)); bv=b.year*10+parseInt((b.quarter||'Q0').slice(1)); }
-    else{ // member score key like 'scoreJon'
-      av=sn(a[effectiveSortKey])??-1;
-      bv=sn(b[effectiveSortKey])??-1;
-    }
-    return effectiveSortDir==='asc'?(av<bv?-1:av>bv?1:0):(av>bv?-1:av<bv?1:0);
-  });
-
-  return items;
-}
-
-function renderCard(d, rank){
-  const avg=d._avg;
-  const avgLetter=d.gradeAvg||scoreToLetter(avg);
-  const bc=barColor(avg);
-  const isCustom=d.id&&d.id.startsWith('c');
-
-  // when a member tab is active, spotlight their personal score
-  let spotlightHtml='';
-  if(activeMemberSort){
-    const mem=MEMBERS.find(m=>m.sk===activeMemberSort);
-    if(mem){
-      const grade=d[mem.gk]||'';
-      const score=sn(d[mem.sk]);
-      const sc=barColor(score??0);
-      spotlightHtml=`<div class="spotlight">
-        <div class="spotlight-grade ${gradeClass(grade)}" style="color:${sc}">${grade||'—'}</div>
-        <div>
-          <div class="spotlight-score" style="color:${sc}">${score!==null?score.toFixed(1):'—'}<span style="font-size:.7rem;color:var(--text-dim)">/10</span></div>
-          <div class="spotlight-label">${mem.label}'s score</div>
-        </div>
-        <div style="margin-left:auto;text-align:right">
-          <div style="font-size:.72rem;color:var(--text-dim)">avg</div>
-          <div style="font-size:.88rem;font-weight:600;color:${bc}">${avg.toFixed(1)}</div>
-        </div>
-      </div>`;
-    }
-  }
-
-  const scoresHtml=MEMBERS.map(m=>{
-    const grade=d[m.gk]||'';
-    const score=sn(d[m.sk]);
-    const active=activeMemberSort===m.sk;
-    const barW=score!==null?Math.round((score/10)*100):0;
-    return `<div class="sc" style="${active?'opacity:1':'opacity:.7'}">
-      <div class="sc-name" style="${active?'color:var(--text-mid);font-weight:700':''}">${m.label}</div>
-      <div class="sc-grade ${gradeClass(grade)}">${grade||'—'}</div>
-      <div class="bar-wrap"><div class="bar" style="width:${barW}%;background:${bc}"></div></div>
-      <div class="sc-num">${score!==null?score.toFixed(1):'—'}</div>
-    </div>`;
+function detailHTML(d){
+  const scores=MEMBERS.map(m=>{
+    const g=d[m.gk]||'', s=num(d[m.sk]);
+    return `<div class="sc${(UI.rankBy||ME)===m.key?' me':''}"><div class="sc-name">${m.label}</div>
+      <div class="sc-grade ${g?gcls(g):''}" style="${g?'':'color:var(--line2)'}">${esc(g||'–')}</div>
+      <div class="bar"><i class="${bcls(s)}" style="width:${s==null?0:Math.max(4,s*10)}%"></i></div>
+      <div class="sc-num">${fmt(s)}</div></div>`;
   }).join('');
-
-  const nameHtml=d.link?`<a href="${esc(d.link)}" target="_blank" rel="noopener">${esc(d.whiskey)}</a>`:esc(d.whiskey);
-  const priceDisp=d.price==='???'?'???':parseFloat(d.price)?'$'+Math.round(parseFloat(d.price)):'';
-  const proofDisp=d.proof&&d.proof!=='???'&&parseFloat(d.proof)?parseFloat(d.proof)+'° proof':'';
-
-  const tags=[
-    d.type?`<span class="tag tag-type">${esc(d.type)}</span>`:'',
-    `<span class="tag tag-member">by ${esc(d.member)}</span>`,
-    `<span class="tag tag-season">${esc(d.quarter)} ${d.year}</span>`,
-    priceDisp?`<span class="tag tag-price">${priceDisp}</span>`:'',
-    proofDisp?`<span class="tag tag-proof">${proofDisp}</span>`:'',
-  ].filter(Boolean).join('');
-
-  const quoteHtml=d.quotes&&typeof d.quotes==='string'&&d.quotes.trim()
-    ?`<div class="quote">${esc(d.quotes)}</div>`:'';
-
-  return `<div class="card" id="card-${d.id}">
-    <div class="card-top">
-      <div class="rank-num">${rank}</div>
-      <div class="score-bubble">
-        <div class="num" style="color:${bc}">${avg.toFixed(1)}</div>
-        <div class="denom">/10</div>
-        <div class="letter" style="color:${bc}">${avgLetter}</div>
-      </div>
-      <div class="card-info">
-        <div class="whiskey-name">${nameHtml}${isCustom?'<span class="custom-badge">new</span>':''}</div>
-        <div class="tags">${tags}</div>
-      </div>
-    </div>
-    ${spotlightHtml}
-    <div class="scores-row">${scoresHtml}</div>
-    ${quoteHtml}
-    <div class="card-footer">
-      ${isCustom?`<button class="btn-score" style="margin-right:auto" onclick="openEditModal('${d.id}')">✏ Edit</button>`:''}
-      <button class="btn-score" onclick="openScoreModal('${d.id}')">📝 Score</button>
-    </div>
+  const price=parseFloat(d.price)?'$'+Math.round(parseFloat(d.price)):'';
+  const proof=parseFloat(d.proof)?parseFloat(d.proof)+' proof':'';
+  const facts=[
+    `Group <b class="${gcls(d._grade)}">${esc(d._grade||'–')}</b> · ${fmt(d._avg)} of 10`,
+    price, proof,
+    d._spread>=DIVISIVE?`${fmt(d._spread)}-point split`:'',
+    /^https?:\/\//.test(d.link||'')?`<a href="${esc(d.link)}" target="_blank" rel="noopener">Bottle page</a>`:''
+  ].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
+  const edited=d.updatedAt?`<p class="edited">Last edited${d.updatedBy?' by '+esc(d.updatedBy):''} ${new Date(d.updatedAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</p>`:'';
+  return `<div class="detail">
+    <div class="scores">${scores}</div>
+    <div class="facts">${facts}</div>
+    ${d.quotes&&d.quotes.trim()?`<div class="quote">${esc(d.quotes)}</div>`:''}
+    ${edited}
+    <div class="actions"><button class="btn btn-gold btn-wide" data-grade="${esc(d.id)}">${d._n?'Change grades':'Grade it'}</button><button class="btn" data-edit="${esc(d.id)}">Edit</button></div>
   </div>`;
 }
+let _latest=0; const latestWhen=()=>_latest;
 
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
-
-function render(){
-  const items=getFiltered();
-  const total=getAllData().length;
-  const label=activeMemberSort?`Sorted by ${MEMBER_SORT_LABEL[activeMemberSort]}'s ratings · `:'';
-  document.getElementById('countInfo').textContent=`${label}${items.length} of ${total}`;
-  const grid=document.getElementById('grid');
-  if(!items.length){ grid.innerHTML='<div class="no-results">No whiskies match your search.</div>'; return; }
-  grid.innerHTML=items.map((d,i)=>renderCard(d,i+1)).join('');
-}
-
-// ── ADD / EDIT MODAL ──────────────────────────────────────────────────────────
-function openAddModal(){ requireAuth(_openAddModal); }
-function _openAddModal(){
-  document.getElementById('addModalTitle').textContent='Add Whiskey';
-  document.getElementById('editId').value='';
-  ['fName','fType','fPrice','fProof','fLink'].forEach(id=>document.getElementById(id).value='');
-  document.getElementById('fMember').value='McK';
-  document.getElementById('fYear').value=new Date().getFullYear();
-  document.getElementById('fQuarter').value='Q'+Math.ceil((new Date().getMonth()+1)/3);
-  document.getElementById('editDeleteRow').style.display='none';
-  openModal('addOverlay');
-}
-function openEditModal(id){ requireAuth(()=>_openEditModal(id)); }
-function _openEditModal(id){
-  const d=serverEntries.find(e=>e.id===id); if(!d) return;
-  document.getElementById('addModalTitle').textContent='Edit Whiskey';
-  document.getElementById('editId').value=id;
-  document.getElementById('fName').value=d.whiskey||'';
-  document.getElementById('fMember').value=d.member||'McK';
-  document.getElementById('fType').value=d.type||'';
-  document.getElementById('fYear').value=d.year||'';
-  document.getElementById('fQuarter').value=d.quarter||'Q1';
-  document.getElementById('fPrice').value=d.price||'';
-  document.getElementById('fProof').value=d.proof||'';
-  document.getElementById('fLink').value=d.link||'';
-  document.getElementById('editDeleteRow').style.display='block';
-  openModal('addOverlay');
-}
-function saveWhiskey(){
-  const name=document.getElementById('fName').value.trim();
-  if(!name){ document.getElementById('fName').focus(); return; }
-  const editId=document.getElementById('editId').value;
-  const entry={
-    id:editId||'c'+Date.now(),
-    year:parseInt(document.getElementById('fYear').value)||new Date().getFullYear(),
-    quarter:document.getElementById('fQuarter').value,
-    member:document.getElementById('fMember').value,
-    whiskey:name, price:document.getElementById('fPrice').value.trim(),
-    proof:document.getElementById('fProof').value.trim(),
-    type:document.getElementById('fType').value.trim(),
-    link:document.getElementById('fLink').value.trim(),
-    gradeJon:'',gradeKev:'',gradeToph:'',gradeMcK:'',gradeCon:'',gradeAvg:'',
-    scoreJon:null,scoreKev:null,scoreToph:null,scoreMcK:null,scoreCon:null,scoreAvg:0,quotes:'',
+// ── rankings ────────────────────────────────────────────────────────────────
+function filtered(){
+  const m=member(UI.rankBy), q=UI.q.toLowerCase().trim();
+  const items=DATA.filter(d=>{
+    if(m&&num(d[m.sk])==null) return false;
+    if(UI.type&&d.type!==UI.type) return false;
+    if(UI.year&&String(d.year)!==UI.year) return false;
+    if(UI.by&&d._by!==UI.by) return false;
+    if(q&&![d.whiskey,d._by,d.type,d.quotes,`${d.quarter} ${d.year}`].join(' ').toLowerCase().includes(q)) return false;
+    return true;
+  });
+  const val=d=>m?num(d[m.sk]):d._avg;
+  const tie=(a,b)=>(b._avg??-1)-(a._avg??-1);
+  const sorts={
+    best:(a,b)=>(val(b)??-1)-(val(a)??-1)||tie(a,b),
+    worst:(a,b)=>(val(a)??99)-(val(b)??99)||-tie(a,b),
+    newest:(a,b)=>b._when-a._when||tie(a,b),
+    oldest:(a,b)=>a._when-b._when||tie(a,b),
+    divisive:(a,b)=>b._spread-a._spread||tie(a,b),
+    'price-hi':(a,b)=>(parseFloat(b.price)||-1)-(parseFloat(a.price)||-1),
+    'price-lo':(a,b)=>(parseFloat(a.price)||1e9)-(parseFloat(b.price)||1e9),
+    name:(a,b)=>a.whiskey.localeCompare(b.whiskey),
   };
-  if(editId){
-    const idx=serverEntries.findIndex(e=>e.id===editId);
-    if(idx>=0){ const ex=serverEntries[idx]; Object.assign(entry,{gradeJon:ex.gradeJon,gradeKev:ex.gradeKev,gradeToph:ex.gradeToph,gradeMcK:ex.gradeMcK,gradeCon:ex.gradeCon,gradeAvg:ex.gradeAvg,scoreJon:ex.scoreJon,scoreKev:ex.scoreKev,scoreToph:ex.scoreToph,scoreMcK:ex.scoreMcK,scoreCon:ex.scoreCon,scoreAvg:ex.scoreAvg,quotes:ex.quotes}); serverEntries[idx]=entry; }
-  } else { serverEntries.push(entry); }
-  save(); closeModal('addOverlay'); render(); openScoreModal(entry.id);
+  return items.sort(sorts[UI.sort]||sorts.best);
 }
-function deleteEntry(){
-  const id=document.getElementById('editId').value; if(!id) return;
-  if(!confirm('Delete this entry?')) return;
-  serverEntries=serverEntries.filter(e=>e.id!==id); save(); closeModal('addOverlay'); render();
+function renderRank(){
+  const items=filtered(), m=member(UI.rankBy);
+  const nF=[UI.type,UI.year,UI.by].filter(Boolean).length+(UI.sort!=='best'?1:0);
+  $('filterN').hidden=!nF; $('filterN').textContent=nF;
+  $('clearBtn').hidden=!(nF||UI.q);
+  const showRank=UI.sort==='best'||UI.sort==='worst';
+  const who=m?(m.key===ME?'your grades':`${m.label}'s grades`):'the group average';
+  $('resultText').textContent=`${plural(items.length,'bottle')} · ranked by ${who}`;
+  $('rankList').innerHTML=items.length
+    ?items.map((d,i)=>rowHTML(d,showRank?i+1:null,'r')).join('')
+    :`<div class="empty"><b>Nothing matches that.</b>${m?`${esc(m.label)} may not have graded it. `:''}Try clearing the search or filters.</div>`;
 }
 
-// ── SCORE MODAL ───────────────────────────────────────────────────────────────
-function openScoreModal(id){ requireAuth(()=>_openScoreModal(id)); }
-function _openScoreModal(id){
-  const d=getAllData().find(e=>e.id===id); if(!d) return;
-  document.getElementById('scoreTargetId').value=id;
-  document.getElementById('scoreModalTitle').textContent=d.whiskey;
-  document.getElementById('scoreModalSub').textContent=`${d.quarter} ${d.year} · Brought by ${normMember(d.member)}`;
-  document.getElementById('fQuote').value=d.quotes||'';
-  document.getElementById('scoreEntries').innerHTML=MEMBERS.map(m=>{
-    const cur=d[m.gk]||'';
-    const opts=['',  ...GRADES].map(g=>`<option value="${g}" ${g===cur?'selected':''}>${g||'— not scored'}</option>`).join('');
-    return `<div class="score-entry"><span class="mem-name">${m.label}</span><select class="grade-select" id="sg-${m.key}">${opts}</select></div>`;
-  }).join('');
-  openModal('scoreOverlay');
+// ── sessions ────────────────────────────────────────────────────────────────
+function renderSessions(){
+  const groups={};
+  DATA.forEach(d=>{(groups[d._when]=groups[d._when]||[]).push(d)});
+  const keys=Object.keys(groups).map(Number).sort((a,b)=>b-a);
+  const m=member(UI.rankBy);
+  const v=d=>m?num(d[m.sk]):d._avg;
+  $('sessionList').innerHTML=keys.map(k=>{
+    const list=groups[k].sort((a,b)=>(v(b)??-1)-(v(a)??-1)||(b._avg??-1)-(a._avg??-1));
+    const top=[...list].sort((a,b)=>(b._avg??-1)-(a._avg??-1)).find(d=>d._n);
+    return `<section class="session"><div class="session-head"><h2>${esc(list[0].quarter+' '+list[0].year)}</h2>
+      <span>${plural(list.length,'bottle')}${top?`<br>Group's top pour: ${esc(top.whiskey)}`:''}</span></div>
+      <div class="list">${list.map((d,i)=>rowHTML(d,i+1,'s')).join('')}</div></section>`;
+  }).join('')||'<div class="empty"><b>No sessions yet.</b>Add the first bottle.</div>';
 }
-function saveScores(){
-  const id=document.getElementById('scoreTargetId').value;
-  const quote=document.getElementById('fQuote').value.trim();
-  const grades={}, scores={};
-  MEMBERS.forEach(m=>{ const g=document.getElementById('sg-'+m.key).value; grades[m.gk]=g; scores[m.sk]=g&&GRADE_SCORE[g]!==undefined?GRADE_SCORE[g]:null; });
-  const vals=Object.values(scores).filter(v=>v!==null);
+
+// ── the boys ────────────────────────────────────────────────────────────────
+function boyStats(m){
+  const rated=DATA.filter(d=>num(d[m.sk])!=null);
+  const mine=rated.map(d=>num(d[m.sk]));
+  const avgGiven=mine.length?mine.reduce((a,b)=>a+b,0)/mine.length:null;
+  let bias=0,nb=0,beef=null;
+  rated.forEach(d=>{
+    const others=MEMBERS.filter(o=>o!==m).map(o=>num(d[o.sk])).filter(v=>v!=null);
+    if(!others.length) return;
+    const om=others.reduce((a,b)=>a+b,0)/others.length, diff=num(d[m.sk])-om;
+    bias+=diff; nb++;
+    if(!beef||Math.abs(diff)>Math.abs(beef.diff)) beef={d,diff,om};
+  });
+  bias=nb?bias/nb:0;
+  const byScore=[...rated].sort((a,b)=>num(b[m.sk])-num(a[m.sk])||(b._avg??0)-(a._avg??0));
+  const brought=DATA.filter(d=>d._by===m.label&&d._avg!=null);
+  const broughtAvg=brought.length?brought.reduce((a,d)=>a+d._avg,0)/brought.length:null;
+  return {m,rated,avgGiven,bias,beef,fav:byScore[0],worst:byScore[byScore.length-1],brought,broughtAvg};
+}
+function renderBoys(){
+  const stats=MEMBERS.map(boyStats);
+  const board=stats.filter(s=>s.brought.length).sort((a,b)=>b.broughtAvg-a.broughtAvg);
+  const lean=b=>b>=0.6?'Runs hot':b<=-0.6?'Runs cold':'Down the middle';
+  const pick=(d,m)=>d?`<span class="g ${gcls(d[m.gk])}">${esc(d[m.gk])}</span>${esc(d.whiskey)}`:'–';
+  const ordered=[...stats].sort((a,b)=>(b.m.key===ME)-(a.m.key===ME));
+  $('boysList').innerHTML=`
+    <h2 class="section-title">Who brings the best bottles</h2>
+    <div class="board">${board.map((s,i)=>{const L=scoreToLetter(s.broughtAvg);return `<div class="board-row">
+      <span class="rank">${i+1}</span><span class="stamp sm ${gcls(L)}">${L}</span>
+      <span class="who">${esc(s.m.label)}<small>${plural(s.brought.length,'bottle')} brought · group avg ${fmt(s.broughtAvg)}</small></span></div>`}).join('')}</div>
+    <h2 class="section-title">The palates</h2>
+    ${ordered.map(s=>{
+      const m=s.m, b=s.beef, L=s.avgGiven==null?'':scoreToLetter(s.avgGiven);
+      const beefTxt=b&&Math.abs(b.diff)>=1.5?`Biggest beef: gave <b>${esc(b.d.whiskey)}</b> ${/^[AF]/.test(b.d[m.gk])?'an':'a'} <b class="${gcls(b.d[m.gk])}">${esc(b.d[m.gk])}</b> when everyone else averaged <b class="${gcls(scoreToLetter(b.om))}">${scoreToLetter(b.om)}</b>.`:'';
+      return `<article class="boy${m.key===ME?' mine':''}">
+        <div class="boy-head"><span class="stamp ${gcls(L)}">${L||'–'}</span>
+          <div><h3>${esc(m.label)}${m.key===ME?' <span style="font-size:.8rem;color:var(--gold-hi)">(you)</span>':''}</h3><p>Average grade given · ${plural(s.rated.length,'bottle')}</p></div>
+          <span class="lean">${lean(s.bias)}</span></div>
+        <div class="boy-stats">
+          <div class="stat"><div class="stat-k">Favorite</div><div class="stat-v">${pick(s.fav,m)}</div></div>
+          <div class="stat"><div class="stat-k">Least favorite</div><div class="stat-v">${pick(s.worst,m)}</div></div>
+        </div>
+        ${beefTxt?`<p class="beef">${beefTxt}</p>`:''}
+        <button class="btn" style="width:100%" data-rankby="${m.key}">See ${m.key===ME?'your':esc(m.label)+'\'s'} full rankings</button>
+      </article>`;
+    }).join('')}`;
+}
+
+// ── chrome ──────────────────────────────────────────────────────────────────
+function renderChrome(){
+  const opts=[{key:'',label:'Group'},...MEMBERS];
+  $('rankChips').innerHTML='<span class="chip-label">Ranked by</span>'+opts.map(o=>
+    `<button class="chip" data-rankby="${o.key}" aria-pressed="${UI.rankBy===o.key}">${o.key&&o.key===ME?'You':esc(o.label)}</button>`).join('');
+  $('rankChips').style.display=UI.view==='boys'?'none':'flex';
+  document.querySelectorAll('.nav [data-view]').forEach(b=>b.dataset.view===UI.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
+  document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='view-'+UI.view);
+  const my=me();
+  $('meBtn').classList.toggle('anon',!my);
+  $('meAv').textContent=my?my.label[0]:'?';
+  $('meName').textContent=my?my.label:'Who?';
+  if(DATA.length){
+    const l=DATA.reduce((a,d)=>d._when>a._when?d:a,DATA[0]);
+    $('tagline').textContent=`${plural(DATA.length,'bottle')} · last session ${l.quarter} ${l.year}`;
+  }
+}
+function render(){
+  _latest=DATA.reduce((a,d)=>Math.max(a,d._when),0);
+  renderChrome();
+  if(UI.view==='rank') renderRank();
+  if(UI.view==='sessions') renderSessions();
+  if(UI.view==='boys') renderBoys();
+  saveUI();
+}
+function fillSelects(){
+  const types=[...new Set(DATA.map(d=>d.type).filter(Boolean))].sort();
+  const years=[...new Set(DATA.map(d=>String(d.year)).filter(Boolean))].sort().reverse();
+  $('fType').innerHTML='<option value="">Any type</option>'+types.map(t=>`<option>${esc(t)}</option>`).join('');
+  $('fYear').innerHTML='<option value="">Any year</option>'+years.map(y=>`<option>${y}</option>`).join('');
+  $('fBy').innerHTML='<option value="">Anyone</option>'+MEMBERS.map(m=>`<option>${m.label}</option>`).join('');
+  $('typeList').innerHTML=types.map(t=>`<option value="${esc(t)}">`).join('');
+  $('eBy').innerHTML=MEMBERS.map(m=>`<option>${m.label}</option>`).join('');
+  if(!types.includes(UI.type)) UI.type=''; if(!years.includes(UI.year)) UI.year='';
+  $('fType').value=UI.type; $('fYear').value=UI.year; $('fBy').value=UI.by; $('fSort').value=UI.sort; $('q').value=UI.q;
+}
+
+// ── sheets ──────────────────────────────────────────────────────────────────
+function open(id){$(id).classList.add('open');document.body.style.overflow='hidden';}
+function close(id){$(id).classList.remove('open');if(!document.querySelector('.sheet-bg.open'))document.body.style.overflow='';}
+document.querySelectorAll('.sheet-bg').forEach(bg=>bg.addEventListener('click',e=>{if(e.target===bg||e.target.closest('[data-close]'))close(bg.id)}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.sheet-bg.open').forEach(b=>close(b.id))});
+
+function openWho(){
+  $('whoGrid').innerHTML=MEMBERS.map(m=>`<button data-me="${m.key}" aria-pressed="${m.key===ME}">${m.label}</button>`).join('');
+  open('whoSheet');
+}
+function setMe(k){
+  const changed=k!==ME;
+  ME=k; k?store.set('gfwc_me_key',k):store.del('gfwc_me_key');
+  store.set('gfwc_asked','1');
+  if(changed) UI.rankBy=k;
+  close('whoSheet'); render();
+  if(k) toast(`Hey ${member(k).label}. Showing your rankings.`);
+}
+
+function openEdit(id){
+  const d=id?DATA.find(e=>e.id===id):null;
+  $('editTitle').textContent=d?'Edit bottle':'Add a bottle';
+  $('eId').value=d?d.id:'';
+  $('eName').value=d?d.whiskey:''; $('eBy').value=d?(d._by||'McK'):(me()?me().label:'McK');
+  $('eType').value=d?d.type:''; $('ePrice').value=d?d.price:''; $('eProof').value=d?d.proof:''; $('eLink').value=d?d.link:'';
+  const now=new Date();
+  $('eYear').value=d?d.year:now.getFullYear(); $('eQ').value=d?d.quarter:'Q'+Math.ceil((now.getMonth()+1)/3);
+  $('deleteRow').hidden=!d; $('editErr').textContent='';
+  $('editSave').textContent=d?'Save changes':'Save and grade it';
+  open('editSheet'); if(!d) setTimeout(()=>$('eName').focus(),60);
+}
+async function submitEdit(){
+  const name=$('eName').value.trim();
+  if(!name){$('editErr').textContent='Give it a name.';$('eName').focus();return;}
+  const id=$('eId').value, ex=id?DATA.find(e=>e.id===id):null;
+  const entry={...(ex?raw(ex):{gradeJon:'',gradeKev:'',gradeToph:'',gradeMcK:'',gradeCon:'',gradeAvg:'',scoreJon:null,scoreKev:null,scoreToph:null,scoreMcK:null,scoreCon:null,scoreAvg:0,quotes:''}),
+    id:id||'c'+Date.now(), whiskey:name, member:$('eBy').value, type:$('eType').value.trim(),
+    year:parseInt($('eYear').value)||new Date().getFullYear(), quarter:$('eQ').value,
+    price:$('ePrice').value.trim(), proof:$('eProof').value.trim(), link:$('eLink').value.trim()};
+  $('editSave').disabled=true;
+  try{ const p=await saveEntry(entry); close('editSheet'); fillSelects(); render(); toast(ex?'Saved':'Added '+p.whiskey); if(!ex) openGrade(p.id); }
+  catch(e){ $('editErr').textContent=e.message; }
+  finally{ $('editSave').disabled=false; }
+}
+async function deleteCurrent(){
+  const id=$('eId').value, d=DATA.find(e=>e.id===id); if(!d) return;
+  if(!confirm(`Delete ${d.whiskey}? You can't undo this from the app.`)) return;
+  try{ await api('DELETE','/api/entries/'+encodeURIComponent(id)); DATA=DATA.filter(e=>e.id!==id); close('editSheet'); render(); toast('Deleted'); }
+  catch(e){ $('editErr').textContent=e.message; }
+}
+function openGrade(id){
+  const d=DATA.find(e=>e.id===id); if(!d) return;
+  $('gId').value=id; $('gradeTitle').textContent=d.whiskey;
+  $('gradeSub').textContent=`${d.quarter} ${d.year} · brought by ${d._by}. Leave anyone who wasn't there blank.`;
+  $('gQuote').value=d.quotes||''; $('gradeErr').textContent='';
+  const order=[...MEMBERS].sort((a,b)=>(b.key===ME)-(a.key===ME));
+  $('gradeRows').innerHTML=order.map(m=>`<label class="grade-row${m.key===ME?' mine':''}"><span>${m.key===ME?'You ('+m.label+')':m.label}</span>
+    <select data-g="${m.key}">${['',...GRADES].map(g=>`<option value="${g}"${g===(d[m.gk]||'')?' selected':''}>${g||'No grade'}</option>`).join('')}</select></label>`).join('');
+  updateLive(); open('gradeSheet');
+}
+function currentGrades(){const o={}; MEMBERS.forEach(m=>{o[m.key]=document.querySelector(`[data-g="${m.key}"]`).value}); return o;}
+function updateLive(){
+  const gs=Object.values(currentGrades()).filter(Boolean);
+  const avg=gs.length?gs.reduce((a,g)=>a+GRADE_SCORE[g],0)/gs.length:null;
+  const L=avg==null?'':scoreToLetter(avg);
+  $('liveStamp').className='stamp sm '+gcls(L); $('liveStamp').textContent=L||'–';
+  $('liveText').textContent=avg==null?'No grades yet':`Group grade ${L} · ${fmt(avg)} of 10 from ${plural(gs.length,'vote')}`;
+}
+async function submitGrades(){
+  const id=$('gId').value, d=DATA.find(e=>e.id===id); if(!d) return;
+  const gs=currentGrades(), entry=raw(d), vals=[];
+  MEMBERS.forEach(m=>{const g=gs[m.key]; entry[m.gk]=g; entry[m.sk]=g?GRADE_SCORE[g]:null; if(g) vals.push(GRADE_SCORE[g]);});
   const avg=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:0;
-  const update={...grades,...scores,gradeAvg:scoreToLetter(avg),scoreAvg:avg,quotes:quote};
-  const ci=serverEntries.findIndex(e=>e.id===id);
-  if(ci>=0){ serverEntries[ci]={...serverEntries[ci],...update}; }
-  save(); closeModal('scoreOverlay'); render();
+  entry.scoreAvg=avg; entry.gradeAvg=vals.length?scoreToLetter(avg):''; entry.quotes=$('gQuote').value.trim();
+  $('gradeSave').disabled=true;
+  try{ await saveEntry(entry); close('gradeSheet'); render(); toast('Grades saved'); }
+  catch(e){ $('gradeErr').textContent=e.message; }
+  finally{ $('gradeSave').disabled=false; }
 }
 
-// ── MODAL HELPERS ─────────────────────────────────────────────────────────────
-function openModal(id){ document.getElementById(id).classList.add('open'); document.body.style.overflow='hidden'; }
-function closeModal(id){ document.getElementById(id).classList.remove('open'); document.body.style.overflow=''; }
-function maybeClose(e,id){ if(e.target===document.getElementById(id)) closeModal(id); }
-document.addEventListener('keydown',e=>{ if(e.key==='Escape'){ closeModal('addOverlay'); closeModal('scoreOverlay'); } });
-
-// ── EXPORT / IMPORT ───────────────────────────────────────────────────────────
+// ── backup ──────────────────────────────────────────────────────────────────
 function exportData(){
-  const blob=new Blob([JSON.stringify({version:1,exported:new Date().toISOString(),entries:serverEntries},null,2)],{type:'application/json'});
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
-  a.download='gfwc-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
+  const blob=new Blob([JSON.stringify({version:2,exported:new Date().toISOString(),entries:DATA.map(raw)},null,2)],{type:'application/json'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download='gfwb-backup-'+new Date().toISOString().slice(0,10)+'.json'; a.click();
 }
-function importClick(){ document.getElementById('importFile').click(); }
-async function importData(e){
-  const file=e.target.files[0]; if(!file) return;
+function importData(file){
   const r=new FileReader();
-  r.onload=async ev=>{ try{
-    const data=JSON.parse(ev.target.result);
-    const entries=data.entries||data;
-    if(!Array.isArray(entries)) throw new Error('bad format');
-    if(!confirm(`Import ${entries.length} entries? This replaces current custom entries.`)) return;
-    serverEntries=entries; await pushData(); render(); alert('Imported!');
-  }catch(err){alert('Import failed: '+err.message);} };
-  r.readAsText(file); e.target.value='';
+  r.onload=async ev=>{try{
+    const j=JSON.parse(ev.target.result), entries=j.entries||j;
+    if(!Array.isArray(entries)) throw new Error('That file isn\'t a club backup.');
+    if(!confirm(`Replace all ${DATA.length} bottles with the ${entries.length} in this file?`)) return;
+    await api('POST','/api/data',{entries}); await load(); fillSelects(); render(); toast(`Imported ${plural(entries.length,'bottle')}`); close('menuSheet');
+  }catch(e){alert('Import failed: '+e.message);}};
+  r.readAsText(file);
 }
 
-(async()=>{
-  try {
-    document.getElementById('grid').innerHTML='<div style="padding:2rem;color:var(--text-dim)">Loading...</div>';
-    await loadCustom();
-    const allTypes=[...new Set(getAllData().map(d=>d.type).filter(Boolean))].sort();
-    const ftEl=document.getElementById('filterType');
-    allTypes.forEach(t=>{ const o=document.createElement('option');o.value=t;o.textContent=t;ftEl.appendChild(o); });
-    document.getElementById('typeList').innerHTML=allTypes.map(t=>`<option value="${t}">`).join('');
-    const allYears=[...new Set(getAllData().map(d=>d.year).filter(Boolean))].sort((a,b)=>b-a);
-    const fyEl=document.getElementById('filterYear');
-    allYears.forEach(y=>{ const o=document.createElement('option');o.value=y;o.textContent=y;fyEl.appendChild(o); });
-    restoreUIState();
-    render();
-    ['search','filterType','filterYear','filterMember','sortBy'].forEach(id=>{
-      document.getElementById(id).addEventListener('change',saveUIState);
-      document.getElementById(id).addEventListener('input',saveUIState);
-    });
-  } catch(err) {
-    document.getElementById('grid').innerHTML=`<div style="padding:2rem;color:#c04040">Error loading data: ${err.message}<br><pre>${err.stack}</pre></div>`;
+// ── events ──────────────────────────────────────────────────────────────────
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-toggle],[data-rankby],[data-grade],[data-edit],[data-view],[data-me]'); if(!t) return;
+  if(t.dataset.me){setMe(t.dataset.me); return;}
+  if(t.dataset.toggle){const k=t.dataset.toggle; UI.open.has(k)?UI.open.delete(k):UI.open.add(k); render(); return;}
+  if(t.dataset.rankby!==undefined){UI.rankBy=t.dataset.rankby; if(UI.view==='boys')UI.view='rank'; UI.open.clear(); render(); window.scrollTo({top:0}); return;}
+  if(t.dataset.grade){requireAuth(()=>openGrade(t.dataset.grade)); return;}
+  if(t.dataset.edit){requireAuth(()=>openEdit(t.dataset.edit)); return;}
+  if(t.dataset.view){UI.view=t.dataset.view; UI.open.clear(); render(); window.scrollTo({top:0});}
+});
+$('q').addEventListener('input',e=>{UI.q=e.target.value; renderRank(); saveUI();});
+[['fType','type'],['fYear','year'],['fBy','by'],['fSort','sort']].forEach(([id,k])=>$(id).addEventListener('change',e=>{UI[k]=e.target.value; render();}));
+$('filterBtn').addEventListener('click',()=>{const o=$('filters').classList.toggle('open'); $('filterBtn').setAttribute('aria-expanded',o);});
+$('clearBtn').addEventListener('click',()=>{Object.assign(UI,{q:'',type:'',year:'',by:'',sort:'best'}); fillSelects(); render();});
+$('addBtn').addEventListener('click',()=>requireAuth(()=>openEdit(null)));
+$('editSave').addEventListener('click',submitEdit);
+$('deleteBtn').addEventListener('click',deleteCurrent);
+$('gradeRows').addEventListener('change',updateLive);
+$('gradeSave').addEventListener('click',submitGrades);
+$('pwGo').addEventListener('click',unlock);
+$('pwInput').addEventListener('keydown',e=>{if(e.key==='Enter')unlock();});
+$('meBtn').addEventListener('click',openWho);
+$('whoSkip').addEventListener('click',()=>setMe(''));
+$('menuBtn').addEventListener('click',()=>open('menuSheet'));
+$('exportBtn').addEventListener('click',exportData);
+$('importBtn').addEventListener('click',()=>requireAuth(()=>$('importFile').click()));
+$('importFile').addEventListener('change',e=>{if(e.target.files[0])importData(e.target.files[0]); e.target.value='';});
+$('lockBtn').addEventListener('click',()=>{store.del('gfwc_key'); toast('Locked. Password needed to edit.'); close('menuSheet');});
+$('scale').innerHTML=GRADES.map(g=>`<div><b class="${gcls(g)}">${g}</b><span>${GRADE_SCORE[g].toFixed(1)}</span></div>`).join('');
+
+// ── boot ────────────────────────────────────────────────────────────────────
+(async function boot(){
+  $('rankList').innerHTML='<div class="empty">Pouring…</div>';
+  try{
+    await load(); fillSelects(); render();
+    if(!store.get('gfwc_asked')) openWho();
+  }catch(e){
+    $('tagline').textContent='Offline';
+    $('rankList').innerHTML=`<div class="empty"><b>Couldn't load the rankings.</b>${esc(e.message)}<br><br><button class="btn btn-gold" onclick="location.reload()">Try again</button></div>`;
   }
 })();
 </script>
