@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
 <title>Good Friday Whiskey Boys</title>
-<meta name="theme-color" content="#15100a">
+<meta name="theme-color" content="#2b0c12">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -16,9 +16,10 @@
 <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,500;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#15100a; --surface:#1f170d; --surface2:#2a2012; --line:#3a2c1a; --line2:#4f3c22;
-  --gold:#d39a32; --gold-hi:#ecc46a; --text:#f2e9d8; --mid:#c9b08a; --dim:#9a8463;
-  --gA:#f2c14e; --gB:#8fc46c; --gC:#cbb894; --gD:#d9874a; --gF:#e0605a;
+  --bg:#0c1310; --surface:#132019; --surface2:#1a2a21; --line:#24372c; --line2:#35503f;
+  --gold:#c9a24a; --gold-hi:#e8c874; --text:#f4ecdc; --mid:#cfc4ab; --dim:#8f9c8e;
+  --ox:#5c1621; --ox-hi:#b3384a; --ox-deep:#2b0c12;
+  --gA:#f1cb5c; --gB:#9fcf9f; --gC:#c9bfa6; --gD:#de8a55; --gF:#ee5f6e;
   --slab:"Zilla Slab",Georgia,serif;
   --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
   --r:14px; --nav-h:64px;
@@ -32,17 +33,19 @@ button{cursor:pointer;background:none;border:none}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .wrap{max-width:640px;margin:0 auto;padding:0 14px}
 
-.top{position:sticky;top:0;z-index:30;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top)}
+.top{position:sticky;top:0;z-index:30;background:var(--ox-deep);border-bottom:2px solid var(--gold);box-shadow:0 1px 0 var(--ox-deep);padding-top:env(safe-area-inset-top)}
+.top .chip{background:rgba(0,0,0,.25);border-color:rgba(232,200,116,.28)}
+.top .chip-label{color:#c79aa2}
 .top-row{display:flex;align-items:center;gap:10px;padding:10px 0}
 .logo{width:38px;height:38px;flex-shrink:0}
 .brand{flex:1;min-width:0}
 .brand h1{font-family:var(--slab);font-weight:700;font-size:1.12rem;color:var(--gold-hi);line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.brand p{font-size:.74rem;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.me-btn{height:36px;padding:0 4px;border-radius:99px;border:1px solid var(--line2);display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--mid);flex-shrink:0;position:relative}
+.brand p{font-size:.74rem;color:#c79aa2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.me-btn{height:36px;padding:0 4px;border-radius:99px;border:1px solid rgba(232,200,116,.35);display:flex;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:var(--mid);flex-shrink:0;position:relative}
 .me-btn .av{width:28px;height:28px;border-radius:50%;background:var(--gold);color:#1a1000;display:grid;place-items:center;font-size:.78rem;font-weight:800}
 .me-btn.anon .av{background:var(--surface2);color:var(--dim)}
-.me-btn .crown{position:absolute;top:-5px;right:-3px;font-size:.6rem;background:var(--gF);color:#fff;border-radius:4px;padding:0 3px;font-weight:800;letter-spacing:.04em}
-.icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--mid);border:1px solid var(--line);flex-shrink:0}
+.me-btn .crown{position:absolute;top:-5px;right:-3px;font-size:.6rem;background:var(--ox-hi);color:#fff;border-radius:4px;padding:0 3px;font-weight:800;letter-spacing:.04em}
+.icon-btn{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;color:var(--gold-hi);border:1px solid rgba(232,200,116,.35);flex-shrink:0}
 .icon-btn svg{width:20px;height:20px}
 
 .chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding:0 0 10px}
@@ -72,19 +75,17 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .gA{color:var(--gA)} .gB{color:var(--gB)} .gC{color:var(--gC)} .gD{color:var(--gD)} .gF{color:var(--gF)}
 .bA{background:var(--gA)} .bB{background:var(--gB)} .bC{background:var(--gC)} .bD{background:var(--gD)} .bF{background:var(--gF)}
 
-/* cards: the quote leads */
+/* cards: bottle first, quote as a footnote */
 .list{display:flex;flex-direction:column;gap:10px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);overflow:hidden}
+.card{background:var(--surface);border:1px solid var(--line);border-left:3px solid transparent;border-radius:var(--r);overflow:hidden}
+.card.div{border-left-color:var(--ox-hi)}
 .card.open{border-color:var(--line2)}
 .card-main{width:100%;text-align:left;display:block}
-.q{padding:18px 18px 4px;position:relative}
-.q-text{font-family:var(--slab);font-style:italic;font-weight:500;font-size:1.22rem;line-height:1.3;color:var(--text);text-wrap:pretty}
-.q-text::before{content:"\201C";color:var(--gold)}
-.q-text::after{content:"\201D";color:var(--gold);margin-left:1px}
-.q-by{margin-top:8px;font-size:.7rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--gold)}
-.q-more{font-size:.7rem;color:var(--dim);font-weight:600;letter-spacing:.04em;margin-left:8px;text-transform:none}
+.q{padding:0 14px 13px 82px;margin-top:-4px}
+.q-text{font-family:var(--slab);font-style:italic;font-weight:500;font-size:.95rem;line-height:1.35;color:var(--mid);text-wrap:pretty;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.q-by{margin-top:3px;font-size:.64rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.q-more{font-size:.64rem;color:var(--dim);font-weight:600;letter-spacing:.04em;margin-left:8px;text-transform:none}
 .foot{display:flex;align-items:center;gap:12px;padding:12px 14px 14px 10px}
-.has-q .foot{border-top:1px dashed var(--line);margin-top:12px;padding-top:12px}
 .rank{width:22px;flex-shrink:0;text-align:right;font-size:.78rem;color:var(--dim);font-variant-numeric:tabular-nums}
 .body{flex:1;min-width:0}
 .name{display:block;font-weight:650;font-size:.98rem;line-height:1.25}
@@ -93,7 +94,7 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .num{display:block;font-family:var(--slab);font-weight:700;font-size:1.05rem;font-variant-numeric:tabular-nums}
 .sub{display:block;font-size:.68rem;color:var(--dim)}
 .flag{display:inline-block;font-size:.64rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:2px 6px;border-radius:4px;margin-left:6px;vertical-align:2px}
-.flag-div{color:var(--gD);background:rgba(217,135,74,.14)}
+.flag-div{color:#fff;background:var(--ox-hi)}
 .flag-un{color:var(--dim);background:var(--surface2)}
 
 .detail{display:none;border-top:1px solid var(--line);background:var(--surface2);padding:14px 14px 12px}
@@ -109,6 +110,9 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .facts{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.8rem;color:var(--mid);margin-bottom:12px}
 .facts b{font-weight:700}
 .facts a{color:var(--gold-hi)}
+.split{background:rgba(92,22,33,.45);border:1px solid var(--ox-hi);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.86rem;color:var(--text);line-height:1.4}
+.split b{font-family:var(--slab);font-size:1rem}
+.split .k{display:block;font-size:.66rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:#ffb3bd;margin-bottom:3px}
 .qlist{display:flex;flex-direction:column;gap:8px;margin-bottom:12px}
 .qi{display:flex;gap:10px;align-items:flex-start;background:var(--bg);border-radius:10px;padding:10px 12px}
 .qi-t{flex:1;font-family:var(--slab);font-style:italic;font-size:.98rem;line-height:1.35;color:var(--mid)}
@@ -122,14 +126,14 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .actions{display:flex;gap:8px;flex-wrap:wrap}
 .btn{height:42px;padding:0 16px;border-radius:10px;font-weight:700;font-size:.88rem;border:1px solid var(--line2);color:var(--mid);background:var(--surface)}
 .btn-gold{background:var(--gold);border-color:var(--gold);color:#1a1000}
-.btn-danger{color:#f0a0a0;border-color:#7a2a2a;background:#3a1414}
+.btn-danger{color:#ffc9cf;border-color:var(--ox-hi);background:var(--ox)}
 .btn-wide{flex:1}
 
 /* tonight */
 .tn-head{padding:18px 2px 14px}
-.tn-kicker{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gF);display:flex;align-items:center;gap:6px}
+.tn-kicker{font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--ox-hi);display:flex;align-items:center;gap:6px}
 .tn-kicker.closed{color:var(--dim)}
-.dot{width:8px;height:8px;border-radius:50%;background:var(--gF);box-shadow:0 0 0 3px rgba(224,96,90,.2)}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--ox-hi);box-shadow:0 0 0 3px rgba(179,56,74,.25)}
 .tn-title{font-family:var(--slab);font-weight:700;font-size:2.1rem;line-height:1.05;color:var(--gold-hi);margin-top:4px}
 .tn-sub{font-size:.86rem;color:var(--mid);margin-top:6px}
 .tn-admin{display:flex;gap:8px;margin-top:14px}
@@ -181,16 +185,16 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .beef b{color:var(--text)}
 .boy-quote{font-family:var(--slab);font-style:italic;color:var(--mid);font-size:.95rem;margin-bottom:12px;border-left:2px solid var(--gold);padding-left:10px}
 
-.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(21,16,10,.96);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom)}
-.nav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(4,1fr);height:var(--nav-h)}
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:40;background:rgba(12,19,16,.97);border-top:1px solid var(--line2);padding-bottom:env(safe-area-inset-bottom)}
+.nav-in{max-width:640px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);height:var(--nav-h)}
 .nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;font-size:.7rem;font-weight:600;color:var(--dim);position:relative}
 .nav button svg{width:22px;height:22px}
 .nav button[aria-current="page"]{color:var(--gold-hi)}
-.nav .live{position:absolute;top:10px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--gF)}
+.nav .live{position:absolute;top:10px;right:calc(50% - 18px);width:8px;height:8px;border-radius:50%;background:var(--ox-hi)}
 
 .sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
 .sheet-bg.open{display:flex}
-.sheet{background:var(--surface);border:1px solid var(--line2);border-radius:18px 18px 0 0;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;padding:10px 16px calc(20px + env(safe-area-inset-bottom))}
+.sheet{background:var(--surface);border:1px solid var(--line2);border-top:2px solid var(--gold);border-radius:18px 18px 0 0;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;padding:10px 16px calc(20px + env(safe-area-inset-bottom))}
 @media(min-width:640px){.sheet-bg{align-items:center}.sheet{border-radius:16px}}
 .grab{width:38px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 14px}
 .sheet h2{font-family:var(--slab);font-weight:700;font-size:1.3rem;color:var(--gold-hi)}
@@ -256,7 +260,7 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
     </div>
     <div class="filters" id="filters">
       <label>Type<select id="fType"></select></label>
-      <label>Year<select id="fYear"></select></label>
+      <label>Session<select id="fYear"></select></label>
       <label>Brought by<select id="fBy"></select></label>
       <label>Sort<select id="fSort">
         <option value="best">Best first</option><option value="worst">Worst first</option>
@@ -269,16 +273,14 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
     <div class="result-line"><span id="resultText"></span><button class="link-btn" id="clearBtn" hidden>Clear filters</button></div>
     <div class="list" id="rankList"></div>
   </section>
-  <section class="view" id="view-sessions" hidden><div id="sessionList" style="padding-top:12px"></div></section>
   <section class="view" id="view-boys" hidden><div id="boysList" style="padding-top:12px"></div></section>
 </main>
 
 <nav class="nav" aria-label="Main">
   <div class="nav-in">
-    <button data-view="tonight"><span class="live" id="liveDot" hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3zM12 15v6M8 21h8"/></svg>Tonight</button>
     <button data-view="rank"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4zM7 6H4v2a3 3 0 0 0 3 3M17 6h3v2a3 3 0 0 1-3 3"/></svg>Rankings</button>
-    <button data-view="sessions"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="4" y="5" width="16" height="16" rx="2"/><path d="M16 3v4M8 3v4M4 11h16"/></svg>Sessions</button>
     <button data-view="boys"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6 6 0 0 1 3.5 6"/></svg>The Boys</button>
+    <button data-view="tonight"><span class="live" id="liveDot" hidden></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M7 3h10l-1 8a4 4 0 0 1-8 0L7 3zM12 15v6M8 21h8"/></svg>Today</button>
   </div>
 </nav>
 
@@ -286,7 +288,7 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 <div class="sheet-bg" id="whoSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="whoTitle">
   <div class="grab"></div>
   <h2 id="whoTitle">Who's drinking?</h2>
-  <p class="sub2">Pick your name. You'll grade your own row on Tonight, and the app opens to your rankings. Switch anytime from the top corner.</p>
+  <p class="sub2">Pick your name. You'll grade your own row on Today, and the app opens to your rankings. Switch anytime from the top corner.</p>
   <div class="who-grid" id="whoGrid"></div>
   <div class="actions"><button class="btn btn-wide" id="whoSkip">Just looking</button></div>
 </div></div>
@@ -306,7 +308,7 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 <!-- admin: add / edit bottle -->
 <div class="sheet-bg" id="editSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="editTitle">
   <div class="grab"></div>
-  <h2 id="editTitle">Add a bottle</h2><p class="sub2" id="editSub">The guys grade it and add quotes on Tonight.</p>
+  <h2 id="editTitle">Add a bottle</h2><p class="sub2" id="editSub">The guys grade it and add quotes on Today.</p>
   <input type="hidden" id="eId">
   <label class="field">Whiskey name<input id="eName" placeholder="Redbreast 12" autocomplete="off"></label>
   <div class="two">
@@ -356,7 +358,7 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 <div class="sheet-bg" id="menuSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
   <div class="grab"></div>
   <h2 id="menuTitle">How it works</h2>
-  <p class="explain">McK opens a session and adds the night's bottles. Everyone grades their own row and adds quotes on Tonight. You can change your grade until McK closes the session. After that it's locked.</p>
+  <p class="explain">McK opens a session and adds the night's bottles. Everyone grades their own row and adds quotes on Today. You can change your grade until McK closes the session. After that it's locked.</p>
   <p class="explain">Each letter maps to a score out of 10. The group grade is the average of whoever graded.</p>
   <div class="scale" id="scale"></div>
   <p class="explain"><b style="color:var(--gD)">Divisive</b> means the top and bottom grades on a bottle sit 6+ points apart.</p>
@@ -486,12 +488,12 @@ function cardHTML(d,rank,ctx){
   const side=m?`<span class="num ${gcls(d._grade)}">${esc(d._grade||'–')}</span><span class="sub">group</span>`
               :`<span class="num ${gcls(d._grade)}">${fmt(d._avg)}</span><span class="sub">of 10</span>`;
   const more=d._quotes.length>1?`<span class="q-more">+${d._quotes.length-1} more</span>`:'';
-  return `<article class="card${isOpen?' open':''}${f?' has-q':''}">
+  return `<article class="card${isOpen?' open':''}${d._spread>=DIVISIVE?' div':''}">
     <button class="card-main" data-toggle="${esc(k)}" aria-expanded="${isOpen}">
-      ${f?`<div class="q"><div class="q-text">${esc(stripQ(f.text))}</div><div class="q-by">${esc(f.saidBy||'Unattributed')}${more}</div></div>`:''}
-      <div class="foot"><span class="rank">${rank??''}</span><span class="stamp ${f?'sm ':''}${gcls(g)}">${esc(g||'–')}</span>
+      <div class="foot"><span class="rank">${rank??''}</span><span class="stamp ${gcls(g)}">${esc(g||'–')}</span>
         <span class="body"><span class="name">${esc(d.whiskey)}${flags}</span><span class="meta">${meta}</span></span>
         <span class="side">${side}</span></div>
+      ${f?`<div class="q"><div class="q-text">\u201C${esc(stripQ(f.text))}\u201D</div><div class="q-by">${esc(f.saidBy||'Unattributed')}${more}</div></div>`:''}
     </button>
     ${isOpen?detailHTML(d):''}
   </article>`;
@@ -513,14 +515,17 @@ function detailHTML(d){
   const price=parseFloat(d.price)?'$'+Math.round(parseFloat(d.price)):'';
   const proof=parseFloat(d.proof)?parseFloat(d.proof)+' proof':'';
   const facts=[`Group <b class="${gcls(d._grade)}">${esc(d._grade||'–')}</b> · ${fmt(d._avg)} of 10`,price,proof,
-    d._spread>=DIVISIVE?`${fmt(d._spread)}-point split`:'',
     /^https?:\/\//.test(d.link||'')?`<a href="${esc(d.link)}" target="_blank" rel="noopener">Bottle page</a>`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
   const edited=d.updatedAt?`<p class="edited">Last updated${d.updatedBy?' by '+esc(d.updatedBy):''} ${new Date(d.updatedAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</p>`:'';
   const acts=isAdmin()
     ?`<div class="actions"><button class="btn btn-wide" data-addq="${esc(d.id)}">Add a quote</button><button class="btn btn-gold" data-edit="${esc(d.id)}">Edit</button></div>`
-    :inSession(d)?`<div class="actions"><button class="btn btn-gold btn-wide" data-view-go="tonight">Grade it on Tonight</button></div>`
+    :inSession(d)?`<div class="actions"><button class="btn btn-gold btn-wide" data-view-go="tonight">Grade it on Today</button></div>`
     :`<p class="lock-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Session closed. Grades are locked.</p>`;
-  return `<div class="detail"><div class="scores">${scores}</div><div class="facts">${facts}</div>${quoteListHTML(d)}${edited}${acts}</div>`;
+  let split='';
+  if(d._spread>=DIVISIVE){const xs=MEMBERS.map(m=>({m,s:num(d[m.sk]),g:d[m.gk]})).filter(x=>x.s!=null).sort((a,b)=>b.s-a.s);
+    const hi=xs[0],lo=xs[xs.length-1];
+    split=`<div class="split"><span class="k">Split decision</span><b class="${gcls(hi.g)}">${esc(hi.g)}</b> from ${esc(hi.m.label)}, <b class="${gcls(lo.g)}">${esc(lo.g)}</b> from ${esc(lo.m.label)}. ${fmt(d._spread)} points apart.</div>`;}
+  return `<div class="detail"><div class="scores">${scores}</div>${split}<div class="facts">${facts}</div>${quoteListHTML(d)}${edited}${acts}</div>`;
 }
 
 // ── tonight ────────────────────────────────────────────────────────────────
@@ -542,19 +547,19 @@ function renderTonight(){
   const el=$('tonight');
   if(!SESSION.open){
     const last=DATA.reduce((a,d)=>d._when>(a?a._when:0)?d:a,null);
-    el.innerHTML=`<div class="tn-head"><div class="tn-kicker closed">No session open</div><div class="tn-title">Not tonight.</div>
-      <div class="tn-sub">When McK opens the next session, the night's bottles show up here for grading.${last?` Last session was ${esc(last.quarter+' '+last.year)}.`:''}</div></div>
+    el.innerHTML=`<div class="tn-head"><div class="tn-kicker closed">No session open</div><div class="tn-title">Nothing poured yet.</div>
+      <div class="tn-sub">When McK opens the next session, the bottles show up here for grading.${last?` Last session was ${esc(last.quarter+' '+last.year)}.`:''}</div></div>
       ${isAdmin()?`<div class="start"><h3>Start a session</h3><div class="two"><label class="field">Year<input id="sYear" type="number" inputmode="numeric" value="${new Date().getFullYear()}"></label>
         <label class="field">Quarter<select id="sQ">${['Q1','Q2','Q3','Q4'].map(q=>`<option${q==='Q'+Math.ceil((new Date().getMonth()+1)/3)?' selected':''}>${q}</option>`).join('')}</select></label></div>
         <div class="err" id="sErr"></div><button class="btn btn-gold" style="width:100%" id="startBtn">Open the session</button></div>`
-      :`<div class="actions"><button class="btn btn-wide" data-view-go="sessions">See past sessions</button></div>`}`;
+      :`<div class="actions"><button class="btn btn-wide" data-view-go="rank">See the rankings</button></div>`}`;
     return;
   }
   const list=DATA.filter(inSession).sort((a,b)=>String(a.id).localeCompare(String(b.id)));
   const graded=me()?list.filter(d=>d[me().gk]).length:0;
   el.innerHTML=`<div class="tn-head"><div class="tn-kicker"><span class="dot"></span>Session open</div>
       <div class="tn-title">${esc(SESSION.quarter+' '+SESSION.year)}</div>
-      <div class="tn-sub">${plural(list.length,'bottle')}${me()&&list.length?` · you've graded ${graded}`:''}. Grades can change until McK closes the night.</div>
+      <div class="tn-sub">${plural(list.length,'bottle')}${me()&&list.length?` · you've graded ${graded}`:''}. Grades can change until McK closes the session.</div>
       ${isAdmin()?`<div class="tn-admin"><button class="btn btn-gold btn-wide" id="addBottleBtn">Add a bottle</button><button class="btn btn-wide" id="closeBtn">Close the session</button></div>`:''}</div>
     ${list.length?list.map(tonightBottle).join(''):`<div class="empty"><b>No bottles yet.</b>${isAdmin()?'Add the first one.':'McK is pouring. Check back in a minute.'}</div>`}`;
 }
@@ -565,7 +570,7 @@ function filtered(){
   const items=DATA.filter(d=>{
     if(m&&num(d[m.sk])==null) return false;
     if(UI.type&&d.type!==UI.type) return false;
-    if(UI.year&&String(d.year)!==UI.year) return false;
+    if(UI.year&&`${d.quarter} ${d.year}`!==UI.year) return false;
     if(UI.by&&d._by!==UI.by) return false;
     if(q&&![d.whiskey,d._by,d.type,d._quotes.map(x=>x.text+' '+x.saidBy).join(' '),`${d.quarter} ${d.year}`].join(' ').toLowerCase().includes(q)) return false;
     return true;
@@ -585,18 +590,6 @@ function renderRank(){
   $('resultText').textContent=`${plural(items.length,'bottle')} · ranked by ${m?(m.key===ME?'your grades':`${m.label}'s grades`):'the group average'}`;
   $('rankList').innerHTML=items.length?items.map((d,i)=>cardHTML(d,showRank?i+1:null,'r')).join('')
     :`<div class="empty"><b>Nothing matches that.</b>${m?`${esc(m.label)} may not have graded it. `:''}Try clearing the search or filters.</div>`;
-}
-function renderSessions(){
-  const groups={}; DATA.forEach(d=>{(groups[d._when]=groups[d._when]||[]).push(d)});
-  const m=member(UI.rankBy), v=d=>m?num(d[m.sk]):d._avg;
-  $('sessionList').innerHTML=Object.keys(groups).map(Number).sort((a,b)=>b-a).map(k=>{
-    const list=groups[k].sort((a,b)=>(v(b)??-1)-(v(a)??-1)||(b._avg??-1)-(a._avg??-1));
-    const top=[...list].sort((a,b)=>(b._avg??-1)-(a._avg??-1)).find(d=>d._n);
-    const live=inSession(list[0]);
-    return `<section class="session"><div class="session-head"><h2>${esc(list[0].quarter+' '+list[0].year)}${live?' <span class="role-pill" style="color:var(--gF)">Live</span>':''}</h2>
-      <span>${plural(list.length,'bottle')}${top?`<br>Group's top pour: ${esc(top.whiskey)}`:''}</span></div>
-      <div class="list">${list.map((d,i)=>cardHTML(d,i+1,'s')).join('')}</div></section>`;
-  }).join('')||'<div class="empty"><b>No sessions yet.</b></div>';
 }
 function boyStats(m){
   const rated=DATA.filter(d=>num(d[m.sk])!=null), mine=rated.map(d=>num(d[m.sk]));
@@ -638,7 +631,7 @@ function renderBoys(){
 function render(){
   const opts=[{key:'',label:'Group'},...MEMBERS];
   $('rankChips').innerHTML='<span class="chip-label">Ranked by</span>'+opts.map(o=>`<button class="chip" data-rankby="${o.key}" aria-pressed="${UI.rankBy===o.key}">${o.key&&o.key===ME?'You':esc(o.label)}</button>`).join('');
-  $('rankChips').style.display=(UI.view==='rank'||UI.view==='sessions')?'flex':'none';
+  $('rankChips').style.display=UI.view==='rank'?'flex':'none';
   document.querySelectorAll('.nav [data-view]').forEach(b=>b.dataset.view===UI.view?b.setAttribute('aria-current','page'):b.removeAttribute('aria-current'));
   document.querySelectorAll('.view').forEach(v=>v.hidden=v.id!=='view-'+UI.view);
   $('liveDot').hidden=!SESSION.open;
@@ -649,15 +642,14 @@ function render(){
   $('tagline').textContent=SESSION.open?`Live now: ${SESSION.quarter} ${SESSION.year}`:`${plural(DATA.length,'bottle')} graded`;
   if(UI.view==='tonight') renderTonight();
   if(UI.view==='rank') renderRank();
-  if(UI.view==='sessions') renderSessions();
   if(UI.view==='boys') renderBoys();
   saveUI();
 }
 function fillSelects(){
   const types=[...new Set(DATA.map(d=>d.type).filter(Boolean))].sort();
-  const years=[...new Set(DATA.map(d=>String(d.year)).filter(Boolean))].sort().reverse();
+  const years=[...new Map([...DATA].sort((a,b)=>b._when-a._when).map(d=>[`${d.quarter} ${d.year}`,1])).keys()];
   $('fType').innerHTML='<option value="">Any type</option>'+types.map(t=>`<option>${esc(t)}</option>`).join('');
-  $('fYear').innerHTML='<option value="">Any year</option>'+years.map(y=>`<option>${y}</option>`).join('');
+  $('fYear').innerHTML='<option value="">Any session</option>'+years.map(y=>`<option>${y}</option>`).join('');
   $('fBy').innerHTML='<option value="">Anyone</option>'+MEMBERS.map(m=>`<option>${m.label}</option>`).join('');
   $('typeList').innerHTML=types.map(t=>`<option value="${esc(t)}">`).join('');
   $('eBy').innerHTML=MEMBERS.map(m=>`<option>${m.label}</option>`).join('');
@@ -704,7 +696,7 @@ async function submitQuote(){
 function openEdit(id){
   const d=id?DATA.find(e=>e.id===id):null, now=new Date();
   $('editTitle').textContent=d?'Edit bottle':'Add a bottle';
-  $('editSub').textContent=d?'Only the admin can change these.':'The guys grade it and add quotes on Tonight.';
+  $('editSub').textContent=d?'Only the admin can change these.':'The guys grade it and add quotes on Today.';
   $('eId').value=d?d.id:''; $('eName').value=d?d.whiskey:''; $('eBy').value=d?(d._by||'McK'):(me()?me().label:'McK');
   $('eType').value=d?d.type:''; $('ePrice').value=d?d.price:''; $('eProof').value=d?d.proof:''; $('eLink').value=d?d.link:'';
   $('eYear').value=d?d.year:(SESSION.open?SESSION.year:now.getFullYear()); $('eQ').value=d?d.quarter:(SESSION.open?SESSION.quarter:'Q'+Math.ceil((now.getMonth()+1)/3));
@@ -815,6 +807,7 @@ $('scale').innerHTML=GRADES.map(g=>`<div><b class="${gcls(g)}">${g}</b><span>${G
   $('rankList').innerHTML='<div class="empty">Pouring…</div>';
   try{
     await load(); fillSelects();
+    if(!['rank','boys','tonight'].includes(UI.view)) UI.view='rank';
     if(SESSION.open) UI.view='tonight'; else if(UI.view==='tonight') UI.view='rank';
     render();
     if(!store.get('gfwc_asked')) openWho();
