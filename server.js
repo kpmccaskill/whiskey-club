@@ -97,6 +97,7 @@ app.post('/api/entries/:id/grade', needMember, (req, res) => withEntry(req, res,
   const grade = (req.body && req.body.grade) || '';
   if (!MEMBERS[key]) return { error: 'Pick your name first' };
   if (grade && !(grade in GRADE_SCORE)) return { error: 'Not a grade' };
+  if (key === 'McK' && req.role !== 'admin') return { status: 403, error: 'Only the admin can grade as McK' };
   if (req.role !== 'admin' && !inOpenSession(e, data.session)) return { status: 423, error: 'This session is closed. Ask McK to change it.' };
   e['grade' + key] = grade;
   e['score' + key] = grade ? GRADE_SCORE[grade] : null;
