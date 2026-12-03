@@ -455,7 +455,7 @@ async function api(method,path,body){
 }
 
 // ── data ───────────────────────────────────────────────────────────────────
-let DATA=[], SESSION={open:false};
+let DATA=[], SESSION={open:false}, REV=null;
 function prep(d){
   const scores=MEMBERS.map(m=>num(d[m.sk])).filter(v=>v!=null);
   const avg=num(d.scoreAvg)||(scores.length?scores.reduce((a,b)=>a+b,0)/scores.length:null);
@@ -469,7 +469,7 @@ function prep(d){
 async function load(){
   const res=await fetch('/api/data',{cache:'no-store'});
   if(!res.ok) throw new Error('The server answered '+res.status+'.');
-  const d=await res.json(); DATA=(d.entries||[]).map(prep); SESSION=d.session||{open:false};
+  const d=await res.json(); DATA=(d.entries||[]).map(prep); SESSION=d.session||{open:false}; REV=d.rev||null;
 }
 function upsert(e){const p=prep(e),i=DATA.findIndex(x=>x.id===p.id); if(i>=0)DATA[i]=p; else DATA.push(p); return p;}
 const inSession=d=>SESSION.open&&String(d.year)===String(SESSION.year)&&d.quarter===SESSION.quarter;
@@ -802,6 +802,28 @@ $('importBtn').addEventListener('click',()=>$('importFile').click());
 $('importFile').addEventListener('change',e=>{if(e.target.files[0])importData(e.target.files[0]); e.target.value='';});
 $('lockBtn').addEventListener('click',()=>{store.del('gfwc_key');store.del('gfwc_role'); render(); toast('Signed out on this phone'); close('menuSheet');});
 $('scale').innerHTML=GRADES.map(g=>`<div><b class="${gcls(g)}">${g}</b><span>${GRADE_SCORE[g].toFixed(1)}</span></div>`).join('');
+
+// ── live sync: check a tiny version stamp every few seconds, refetch only on change ──
+let syncing=false;
+async function sync(force){
+  if(syncing||(!force&&document.hidden)) return;
+  syncing=true;
+  try{
+    const v=await fetch('/api/version',{cache:'no-store'}).then(r=>r.json());
+    if(v.rev===REV&&!force) return;
+    const wasOpen=SESSION.open, n=DATA.length, types=DATA.map(d=>d.type).join();
+    await load();
+    if(DATA.length!==n||DATA.map(d=>d.type).join()!==types) fillSelects();
+    if(!wasOpen&&SESSION.open){ toast(`${SESSION.quarter} ${SESSION.year} is open`); if(UI.view!=='tonight'&&!document.querySelector('.sheet-bg.open')) UI.view='tonight'; }
+    if(wasOpen&&!SESSION.open) toast('Session closed. Grades are locked.');
+    render();
+  }catch(e){ /* offline for a moment: try again next tick */ }
+  finally{ syncing=false; }
+}
+setInterval(()=>sync(false),5000);
+document.addEventListener('visibilitychange',()=>{ if(!document.hidden) sync(false); });
+window.addEventListener('focus',()=>sync(false));
+window.addEventListener('pageshow',e=>{ if(e.persisted) sync(true); });
 
 (async function boot(){
   $('rankList').innerHTML='<div class="empty">Pouring…</div>';

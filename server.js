@@ -73,8 +73,14 @@ function withEntry(req, res, fn) {
   } catch (err) { res.status(500).json({ error: err.message }); }
 }
 
+// rev changes on every write; phones poll it and only refetch when it moves.
+const rev = () => String(Math.round(fs.statSync(DATA_FILE).mtimeMs));
 app.get('/api/data', (req, res) => {
-  try { res.set('Cache-Control', 'no-store').json(readData()); }
+  try { res.set('Cache-Control', 'no-store').json({ ...readData(), rev: rev() }); }
+  catch (e) { res.status(500).json({ error: e.message }); }
+});
+app.get('/api/version', (req, res) => {
+  try { res.set('Cache-Control', 'no-store').json({ rev: rev() }); }
   catch (e) { res.status(500).json({ error: e.message }); }
 });
 
@@ -181,9 +187,11 @@ app.post('/api/data', needAdmin, (req, res) => {
 });
 
 const PUBLIC = ['index.html', 'manifest.json', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png'];
-app.get('/', (req, res) => res.sendFile(path.join(__dirname, 'index.html')));
+// The page itself must always be revalidated so phones never run an old copy.
+const noCache = res => res.set('Cache-Control', 'no-cache, must-revalidate');
+app.get('/', (req, res) => { noCache(res); res.sendFile(path.join(__dirname, 'index.html')); });
 app.get('/:file', (req, res, next) => {
-  if (PUBLIC.includes(req.params.file)) return res.sendFile(path.join(__dirname, req.params.file));
+  if (PUBLIC.includes(req.params.file)) { if (!/\.png$/.test(req.params.file)) noCache(res); return res.sendFile(path.join(__dirname, req.params.file)); }
   next();
 });
 
