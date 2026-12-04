@@ -102,7 +102,7 @@ app.post('/api/entries/:id/grade', needMember, (req, res) => withEntry(req, res,
   e['grade' + key] = grade;
   e['score' + key] = grade ? GRADE_SCORE[grade] : null;
   recompute(e);
-  e.updatedBy = MEMBERS[key];
+  e.updatedBy = req.role === 'admin' ? 'McK' : MEMBERS[key];
 }));
 
 // Members: add a quote while the session is open. Admin any time.
