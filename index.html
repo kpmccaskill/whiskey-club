@@ -150,6 +150,9 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .who{display:flex;gap:6px;flex-wrap:wrap}
 .who span{font-size:.74rem;padding:4px 9px;border-radius:99px;background:var(--surface2);color:var(--dim);display:flex;align-items:center;gap:5px}
 .who span.done{color:var(--text)}
+.who button.pick{font-size:.8rem;padding:6px 11px;border-radius:99px;background:var(--surface2);color:var(--mid);border:1px solid var(--line2);display:flex;align-items:center;gap:5px}
+.who button.pick b{font-family:var(--slab)}
+.who button.pick[aria-pressed=true]{border-color:var(--gold);color:var(--text);box-shadow:0 0 0 1px var(--gold)}
 .who span b{font-family:var(--slab)}
 .tb-q{border-top:1px solid var(--line);padding:12px 14px}
 .add-q{width:100%;height:42px;border-radius:10px;border:1px dashed var(--line2);color:var(--gold-hi);font-weight:700;font-size:.86rem}
@@ -547,7 +550,7 @@ function detailHTML(d){
     /^https?:\/\//.test(d.link||'')?`<a href="${esc(d.link)}" target="_blank" rel="noopener">Bottle page</a>`:''].filter(Boolean).map(x=>`<span>${x}</span>`).join('');
   const edited=d.updatedAt?`<p class="edited">Last updated${d.updatedBy?' by '+esc(d.updatedBy):''} ${new Date(d.updatedAt).toLocaleDateString(undefined,{month:'short',day:'numeric',year:'numeric'})}</p>`:'';
   const acts=isAdmin()
-    ?`<div class="actions"><button class="btn btn-wide" data-addq="${esc(d.id)}">Add a quote</button><button class="btn btn-gold" data-edit="${esc(d.id)}">Edit</button></div>`
+    ?`<div class="actions"><button class="btn btn-wide" data-addq="${esc(d.id)}">Add a quote</button><button class="btn btn-wide" data-fix="${esc(d.id)}">Grades</button><button class="btn btn-gold" data-edit="${esc(d.id)}">Edit</button></div>`
     :inSession(d)?`<div class="actions"><button class="btn btn-gold btn-wide" data-view-go="tonight">Grade it on Today</button></div>`
     :`<p class="lock-note"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Session closed. Grades are locked.</p>`;
   let split='';
@@ -558,17 +561,18 @@ function detailHTML(d){
 }
 
 // ── tonight ────────────────────────────────────────────────────────────────
+const GFOR={};
 function tonightBottle(d){
-  const my=me(), mine=my?d[my.gk]||'':'', reveal=!!mine||isAdmin();
-  const strip=my?`<div class="gstrip" role="group" aria-label="Your grade for ${esc(d.whiskey)}">${GRADES.map(g=>`<button class="gchip" data-grade-set="${esc(d.id)}|${g}" aria-pressed="${g===mine}">${g}</button>`).join('')}</div>`
+  const adm=isAdmin(), my=adm?member(GFOR[d.id]||ME||'McK'):me(), mine=my?d[my.gk]||'':'', reveal=!!mine||adm, mk=my?my.key:'';
+  const strip=my?`<div class="gstrip" role="group" aria-label="Your grade for ${esc(d.whiskey)}">${GRADES.map(g=>`<button class="gchip" data-grade-set="${esc(d.id)}|${g}|${mk}" aria-pressed="${g===mine}">${g}</button>`).join('')}</div>`
     :`<button class="add-q" data-who>Pick your name to grade</button>`;
-  const who=MEMBERS.map(m=>{const g=d[m.gk];return `<span class="${g?'done':''}">${esc(m.label)}${g?(reveal?` <b class="${gcls(g)}">${esc(g)}</b>`:' ✓'):''}</span>`;}).join('');
+  const who=adm?MEMBERS.map(m=>{const g=d[m.gk];return `<button class="pick" data-grade-for="${esc(d.id)}|${m.key}" aria-pressed="${m.key===mk}">${esc(m.label)}${g?` <b class="${gcls(g)}">${esc(g)}</b>`:''}</button>`;}).join(''):MEMBERS.map(m=>{const g=d[m.gk];return `<span class="${g?'done':''}">${esc(m.label)}${g?(reveal?` <b class="${gcls(g)}">${esc(g)}</b>`:' ✓'):''}</span>`;}).join('');
   return `<article class="tb">
     <div class="tb-top"><span class="stamp ${reveal?gcls(d._grade):'none'}"${reveal?'':' title="Grade it to see the group"'}>${reveal?esc(d._grade||'–'):'?'}</span>
       <div style="flex:1;min-width:0"><div class="tb-name">${esc(d.whiskey)}</div><div class="tb-meta">${esc([d.type,d._by?'brought by '+d._by:''].filter(Boolean).join(' · '))}</div></div>
       ${isAdmin()?`<button class="btn" data-edit="${esc(d.id)}">Edit</button>`:''}</div>
-    <div class="tb-sec"><div class="tb-label"><span>${my?'Your grade':'Grades'}</span>${mine?`<button class="mini" data-grade-set="${esc(d.id)}|">Clear mine</button>`:''}</div>${strip}</div>
-    <div class="tb-sec"><div class="tb-label"><span>${d._n} of 5 in${reveal?'':' · grade to see the group'}</span></div><div class="who">${who}</div></div>
+    <div class="tb-sec"><div class="tb-label"><span>${adm?(mk===ME?'Your grade':`Grading for ${esc(my.label)}`):my?'Your grade':'Grades'}</span>${mine?`<button class="mini" data-grade-set="${esc(d.id)}||${mk}">Clear${adm&&mk!==ME?'':' mine'}</button>`:''}</div>${strip}</div>
+    <div class="tb-sec"><div class="tb-label"><span>${d._n} of 5 in${reveal?'':' · grade to see the group'}${adm?' · tap a name to grade for them':''}</span></div><div class="who">${who}</div></div>
     <div class="tb-q">${quoteListHTML(d)}<button class="add-q" data-addq="${esc(d.id)}">+ Add a quote</button></div>
   </article>`;
 }
@@ -716,10 +720,10 @@ function setMe(k){
   const f=afterWho; afterWho=null; if(k&&f&&key()) f();
 }
 
-async function setGrade(id,g){
-  const d=DATA.find(e=>e.id===id); if(!d||!me()) return;
-  const prev=d[me().gk]||''; const val=g===prev?'':g;
-  try{ const j=await api('POST',`/api/entries/${encodeURIComponent(id)}/grade`,{member:ME,grade:val}); upsert(j.entry); render(); toast(val?`${val} saved`:'Grade cleared'); }
+async function setGrade(id,g,k){
+  const m=(k&&isAdmin())?member(k):me(); const d=DATA.find(e=>e.id===id); if(!d||!m) return;
+  const prev=d[m.gk]||''; const val=g===prev?'':g; const who=m.key===ME?'':` for ${m.label}`;
+  try{ const j=await api('POST',`/api/entries/${encodeURIComponent(id)}/grade`,{member:m.key,grade:val}); upsert(j.entry); render(); toast(val?`${val} saved${who}`:`Grade cleared${who}`); }
   catch(e){ toast(e.message); await load().catch(()=>{}); render(); }
 }
 
@@ -768,7 +772,7 @@ async function deleteCurrent(){
 }
 function openFix(id){
   const d=DATA.find(e=>e.id===id); if(!d) return;
-  $('gId').value=id; $('gradeTitle').textContent='Fix grades'; $('gradeSub').textContent=d.whiskey; $('gradeErr').textContent='';
+  $('gId').value=id; $('gradeTitle').textContent='Enter grades'; $('gradeSub').textContent=d.whiskey; $('gradeErr').textContent='';
   $('gradeRows').innerHTML=MEMBERS.map(m=>`<label class="grade-row"><span>${m.label}</span><select data-g="${m.key}">${['',...GRADES].map(g=>`<option value="${g}"${g===(d[m.gk]||'')?' selected':''}>${g||'No grade'}</option>`).join('')}</select></label>`).join('');
   updateLive(); close('editSheet'); open('gradeSheet');
 }
@@ -810,13 +814,15 @@ function importData(file){
 
 // ── events ─────────────────────────────────────────────────────────────────
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-toggle],[data-rankby],[data-edit],[data-view],[data-view-go],[data-me],[data-grade-set],[data-addq],[data-who],[data-feature],[data-delq],#addBottleBtn,#closeBtn,#startBtn'); if(!t) return;
+  const t=e.target.closest('[data-toggle],[data-rankby],[data-edit],[data-view],[data-view-go],[data-me],[data-grade-set],[data-grade-for],[data-fix],[data-addq],[data-who],[data-feature],[data-delq],#addBottleBtn,#closeBtn,#startBtn'); if(!t) return;
   if(t.id==='addBottleBtn') return requireAuth(()=>isAdmin()?openEdit(null):toast('Only the admin can add bottles'));
   if(t.id==='closeBtn') return setSession(false);
   if(t.id==='startBtn') return setSession(true);
   if(t.dataset.me!==undefined) return setMe(t.dataset.me);
   if(t.dataset.who!==undefined) return openWho();
-  if(t.dataset.gradeSet!==undefined){const[id,g]=t.dataset.gradeSet.split('|'); return requireMe(()=>requireAuth(()=>setGrade(id,g)));}
+  if(t.dataset.gradeFor){const[id,k]=t.dataset.gradeFor.split('|'); GFOR[id]=k; render(); return;}
+  if(t.dataset.fix) return isAdmin()?openFix(t.dataset.fix):null;
+  if(t.dataset.gradeSet!==undefined){const[id,g,k]=t.dataset.gradeSet.split('|'); if(k&&isAdmin()) return setGrade(id,g,k); return requireMe(()=>requireAuth(()=>setGrade(id,g)));}
   if(t.dataset.addq) return requireAuth(()=>openQuote(t.dataset.addq));
   if(t.dataset.feature){const[id,k]=t.dataset.feature.split('|'); api('POST',`/api/entries/${encodeURIComponent(id)}/featured`,{featured:k}).then(j=>{upsert(j.entry);render();toast('Featured');}).catch(er=>toast(er.message)); return;}
   if(t.dataset.delq){const[id,q]=t.dataset.delq.split('|'); if(!confirm('Remove this quote?')) return; api('DELETE',`/api/entries/${encodeURIComponent(id)}/quotes/${encodeURIComponent(q)}`).then(j=>{upsert(j.entry);render();toast('Quote removed');}).catch(er=>toast(er.message)); return;}
