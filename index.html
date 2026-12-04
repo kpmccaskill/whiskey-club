@@ -196,7 +196,7 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .sheet-bg.open{display:flex}
 .sheet{background:var(--surface);border:1px solid var(--line2);border-top:2px solid var(--gold);border-radius:18px 18px 0 0;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;padding:10px 16px calc(20px + env(safe-area-inset-bottom))}
 .case h2{font-family:inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--ox-hi);font-size:1.05rem;margin:4px 0 2px}
-.case .stamp{display:inline-block;border:2px solid var(--ox-hi);color:var(--ox-hi);font-weight:800;letter-spacing:.12em;padding:2px 8px;border-radius:4px;transform:rotate(-4deg);font-size:.75rem;margin:6px 0 10px}
+.case .cstamp{display:block;width:max-content;white-space:nowrap;line-height:1.4;border:2px solid var(--ox-hi);color:var(--ox-hi);font-weight:800;letter-spacing:.12em;padding:2px 8px;border-radius:4px;transform:rotate(-4deg);font-size:.75rem;margin:6px 0 10px}
 .case table{width:100%;border-collapse:collapse;font-size:.78rem;margin:8px 0 12px}
 .case th,.case td{border:1px solid var(--line2);padding:5px 6px;text-align:left}
 .case th{color:var(--dim);font-weight:600}
@@ -313,7 +313,7 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 <div class="sheet-bg" id="caseSheet"><div class="sheet case" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
   <div class="grab"></div>
   <h2 id="caseTitle">Incident Report: The Missing Spots</h2>
-  <div class="stamp">CASE CLOSED</div>
+  <div class="cstamp">CASE CLOSED</div>
   <p>Gold Spot and Blue Spot went missing from the app. Allegations were made. An investigation followed. Here is the original spreadsheet:</p>
   <table><tr><th>Whiskey</th><th>Year</th><th>Qtr</th><th>Brought by</th></tr>
   <tr><td>Blue Spot</td><td class="blank"></td><td class="blank"></td><td>Jonathan</td></tr>
