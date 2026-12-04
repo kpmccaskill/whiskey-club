@@ -60,6 +60,11 @@ function recompute(e) {
   e.scoreAvg = avg;
   e.gradeAvg = vals.length ? scoreToLetter(avg) : '';
 }
+// The world's rating stays hidden from the boys until McK reveals it.
+function view(e, role) {
+  if (!e.world || e.world.revealed || role === 'admin') return e;
+  return { ...e, world: { hidden: true } };
+}
 function withEntry(req, res, fn) {
   try {
     const data = readData();
@@ -69,14 +74,14 @@ function withEntry(req, res, fn) {
     if (out && out.error) return res.status(out.status || 400).json({ error: out.error });
     e.updatedAt = new Date().toISOString();
     writeData(data);
-    res.json({ ok: true, entry: e });
+    res.json({ ok: true, entry: view(e, req.role) });
   } catch (err) { res.status(500).json({ error: err.message }); }
 }
 
 // rev changes on every write; phones poll it and only refetch when it moves.
 const rev = () => String(Math.round(fs.statSync(DATA_FILE).mtimeMs));
 app.get('/api/data', (req, res) => {
-  try { res.set('Cache-Control', 'no-store').json({ ...readData(), rev: rev() }); }
+  try { const d = readData(), role = roleOf(req); res.set('Cache-Control', 'no-store').json({ ...d, entries: d.entries.map(e => view(e, role)), rev: rev() }); }
   catch (e) { res.status(500).json({ error: e.message }); }
 });
 app.get('/api/version', (req, res) => {
@@ -112,6 +117,18 @@ app.post('/api/entries/:id/quotes', needMember, (req, res) => withEntry(req, res
   if (req.role !== 'admin' && !inOpenSession(e, data.session)) return { status: 423, error: 'This session is closed. Ask McK to add it.' };
   if (!Array.isArray(e.quoteList)) e.quoteList = [];
   e.quoteList.push({ id: crypto.randomBytes(4).toString('hex'), text, saidBy: str(req.body.saidBy, 60).trim(), addedBy: str(req.body.addedBy, 60).trim(), at: new Date().toISOString() });
+}));
+
+// Admin: the world's rating (Distiller community score out of 5). Hidden until revealed.
+app.post('/api/entries/:id/world', needAdmin, (req, res) => withEntry(req, res, e => {
+  const b = req.body || {};
+  if (b.clear) { delete e.world; return; }
+  const prev = e.world || {};
+  const rating = 'rating' in b ? parseFloat(b.rating) : prev.rating;
+  if (!(rating >= 0 && rating <= 5)) return { error: 'Rating should be between 0 and 5' };
+  const count = 'count' in b ? (parseInt(String(b.count).replace(/[^\d]/g, ''), 10) || 0) : (prev.count || 0);
+  e.world = { rating: Math.round(rating * 100) / 100, count, source: 'Distiller', url: 'url' in b ? str(b.url, 300).trim() : (prev.url || ''),
+    revealed: 'revealed' in b ? !!b.revealed : !!prev.revealed, at: new Date().toISOString() };
 }));
 
 // Admin: remove a quote, or pick the featured one.

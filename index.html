@@ -121,6 +121,15 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .qi-acts{display:flex;flex-direction:column;gap:4px;flex-shrink:0}
 .mini{font-size:.7rem;font-weight:700;color:var(--gold-hi);padding:2px 0;text-align:right}
 .mini.danger{color:var(--gF)}
+.world{background:var(--surface2);border:1px solid var(--line2);border-left:3px solid var(--gold);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:.86rem;line-height:1.45;color:var(--mid)}
+.world .k{display:block;font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--gold-hi);margin-bottom:3px}
+.world b{font-family:var(--slab);color:var(--text)}
+.world .vs{color:var(--text);font-weight:600}
+.world.hidden{border-left-color:var(--line2);color:var(--dim)}
+.world .wbtns{display:flex;gap:8px;margin-top:8px}
+.world .wbtns .btn{flex:1}
+.world a{color:var(--gold-hi)}
+.wchip{font-size:.72rem;color:var(--dim)}
 .edited{font-size:.72rem;color:var(--dim);margin:-4px 0 10px}
 .lock-note{font-size:.78rem;color:var(--dim);display:flex;align-items:center;gap:6px}
 .actions{display:flex;gap:8px;flex-wrap:wrap}
@@ -382,6 +391,20 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 </div></div>
 
 
+<!-- the world's take -->
+<div class="sheet-bg" id="worldSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="worldTitle">
+  <div class="grab"></div>
+  <h2 id="worldTitle">What does the world think?</h2><p class="sub2" id="worldSub"></p>
+  <input type="hidden" id="wId">
+  <a class="btn btn-wide" id="wSearch" target="_blank" rel="noopener" style="display:flex;justify-content:center;margin-bottom:14px;text-decoration:none">Find it on Distiller ↗</a>
+  <div class="two"><label class="field">Community rating (out of 5)<input id="wRating" type="text" inputmode="decimal" placeholder="4.12"></label>
+  <label class="field">Number of ratings<input id="wCount" type="text" inputmode="numeric" placeholder="2,341"></label></div>
+  <label class="field">Distiller page (optional)<input id="wUrl" type="url" placeholder="https://distiller.com/spirits/…"></label>
+  <div class="err" id="wErr"></div>
+  <div class="actions" style="flex-wrap:wrap"><button class="btn btn-wide" id="wHide">Save, keep hidden</button><button class="btn btn-gold btn-wide" id="wReveal">Save and reveal</button></div>
+  <button class="mini" id="wClear" style="margin-top:10px">Remove the world rating</button>
+</div></div>
+
 <!-- menu -->
 <div class="sheet-bg" id="menuSheet"><div class="sheet" role="dialog" aria-modal="true" aria-labelledby="menuTitle">
   <div class="grab"></div>
@@ -475,7 +498,7 @@ async function unlock(){
   if(!r||!r.ok){$('pwErr').textContent=r?'That\'s not it.':'Can\'t reach the server.';return;}
   const j=await r.json(); store.set('gfwc_key',$('pwInput').value); store.set('gfwc_role',j.role);
   if(ME&&!canBe(ME)){ ME=''; store.del('gfwc_me_key'); }
-  render(); renderWho(); toast(j.role==='admin'?'Admin unlocked. Pick your name.':'Unlocked. Pick your name.');
+  await load().catch(()=>{}); render(); renderWho(); toast(j.role==='admin'?'Admin unlocked. Pick your name.':'Unlocked. Pick your name.');
 }
 function signOut(){ store.del('gfwc_key'); store.del('gfwc_role'); ME=''; store.del('gfwc_me_key'); UI.rankBy=''; render(); }
 async function api(method,path,body){
@@ -496,10 +519,13 @@ function prep(d){
     _n:scores.length, _spread:scores.length>=3?Math.max(...scores)-Math.min(...scores):0,
     _when:(+d.year||0)*10+(parseInt(String(d.quarter||'Q0').slice(1))||0)};
   p._quotes=quotesOf(p); p._feat=featuredOf(p);
+  const w=d.world;
+  p._world=w&&w.rating!=null?{score:w.rating*2,letter:scoreToLetter(w.rating*2),rating:w.rating,count:w.count||0,url:w.url||'',revealed:!!w.revealed}:null;
+  p._worldHidden=!!(w&&(w.hidden||!w.revealed));
   return p;
 }
 async function load(){
-  const res=await fetch('/api/data',{cache:'no-store'});
+  const res=await fetch('/api/data',{cache:'no-store',headers:{'x-club-key':key()||''}});
   if(!res.ok) throw new Error('The server answered '+res.status+'.');
   const d=await res.json(); DATA=(d.entries||[]).map(prep); SESSION=d.session||{open:false}; REV=d.rev||null;
 }
@@ -515,7 +541,7 @@ const saveUI=()=>store.set('gfwc_ui3',JSON.stringify({...UI,open:undefined}));
 // ── card (rankings + sessions) ─────────────────────────────────────────────
 function cardHTML(d,rank,ctx){
   const m=member(UI.rankBy), g=m?(d[m.gk]||''):d._grade, k=ctx+d.id, isOpen=UI.open.has(k), f=d._feat;
-  const meta=[d.type,`${d.quarter} ${d.year}`,d._by?'by '+d._by:''].filter(Boolean).map(esc).join(' · ');
+  const meta=[d.type,`${d.quarter} ${d.year}`,d._by?'by '+d._by:''].filter(Boolean).map(esc).join(' · ')+(d._world&&d._world.revealed?` · <span class="wchip">world ${d._world.letter}</span>`:'');
   const flags=(d._spread>=DIVISIVE?'<span class="flag flag-div">Divisive</span>':'')+(!d._n?'<span class="flag flag-un">Ungraded</span>':'');
   const side=m?`<span class="num ${gcls(d._grade)}">${esc(d._grade||'–')}</span><span class="sub">group</span>`
               :`<span class="num ${gcls(d._grade)}">${fmt(d._avg)}</span><span class="sub">of 10</span>`;
@@ -538,6 +564,27 @@ function quoteListHTML(d){
     ${isAdmin()?`<div class="qi-acts">${d._quotes.length>1&&!(f&&q.key===f.key)?`<button class="mini" data-feature="${esc(d.id)}|${esc(q.key)}">Feature</button>`:''}${q.legacy?'':`<button class="mini danger" data-delq="${esc(d.id)}|${esc(q.id)}">Remove</button>`}</div>`:''}
   </div>`).join('')}</div>`;
 }
+// ── the world's take ───────────────────────────────────────────────────────
+const NOTCH=0.833;
+function worldVs(d){
+  const w=d._world; if(!w||d._avg==null) return '';
+  const n=Math.round((d._avg-w.score)/NOTCH), N=Math.abs(n), u=N===1?'notch':'notches';
+  if(!n) return 'We agree with the internet.';
+  return n>0?`We like it ${N} ${u} more than the internet does.`:`We're ${N} ${u} harsher than the internet.`;
+}
+function worldHTML(d,ctx){
+  const w=d._world, adm=isAdmin(), id=esc(d.id);
+  if(!w){
+    if(adm) return `<div class="world hidden"><span class="k">The world</span>No world rating yet.<div class="wbtns"><button class="btn" data-world="${id}">What does the world think?</button></div></div>`;
+    if(d._worldHidden) return `<div class="world hidden"><span class="k">The world</span>McK has the world's verdict. It comes out once everyone has graded.</div>`;
+    return '';
+  }
+  const src=`${w.rating.toFixed(2).replace(/0$/,'')} of 5 on ${w.url?`<a href="${esc(w.url)}" target="_blank" rel="noopener">Distiller</a>`:'Distiller'}${w.count?` · ${w.count.toLocaleString()} ratings`:''}`;
+  const body=`<b class="${gcls(w.letter)}">${w.letter}</b> · ${src}${d._avg!=null?`<br><span class="vs">Us ${esc(d._grade)}, world ${w.letter}. ${worldVs(d)}</span>`:''}`;
+  if(!w.revealed) return `<div class="world hidden"><span class="k">The world · hidden from the boys</span>${body}
+    <div class="wbtns"><button class="btn btn-gold" data-reveal="${id}">Reveal it</button><button class="btn" data-world="${id}">Change</button></div></div>`;
+  return `<div class="world"><span class="k">The world</span>${body}${adm?`<div class="wbtns"><button class="btn" data-world="${id}">Change</button></div>`:''}</div>`;
+}
 function detailHTML(d){
   const scores=MEMBERS.map(m=>{const g=d[m.gk]||'',s=num(d[m.sk]);
     return `<div class="sc${(UI.rankBy||ME)===m.key?' me':''}"><div class="sc-name">${m.label}</div>
@@ -557,7 +604,7 @@ function detailHTML(d){
   if(d._spread>=DIVISIVE){const xs=MEMBERS.map(m=>({m,s:num(d[m.sk]),g:d[m.gk]})).filter(x=>x.s!=null).sort((a,b)=>b.s-a.s);
     const hi=xs[0],lo=xs[xs.length-1];
     split=`<div class="split"><span class="k">Split decision</span><b class="${gcls(hi.g)}">${esc(hi.g)}</b> from ${esc(hi.m.label)}, <b class="${gcls(lo.g)}">${esc(lo.g)}</b> from ${esc(lo.m.label)}. ${fmt(d._spread)} points apart.</div>`;}
-  return `<div class="detail"><div class="scores">${scores}</div>${split}<div class="facts">${facts}</div>${quoteListHTML(d)}${edited}${acts}</div>`;
+  return `<div class="detail"><div class="scores">${scores}</div>${split}${worldHTML(d)}<div class="facts">${facts}</div>${quoteListHTML(d)}${edited}${acts}</div>`;
 }
 
 // ── tonight ────────────────────────────────────────────────────────────────
@@ -573,6 +620,7 @@ function tonightBottle(d){
       ${isAdmin()?`<button class="btn" data-edit="${esc(d.id)}">Edit</button>`:''}</div>
     <div class="tb-sec"><div class="tb-label"><span>${adm?(mk===ME?'Your grade':`Grading for ${esc(my.label)}`):my?'Your grade':'Grades'}</span>${mine?`<button class="mini" data-grade-set="${esc(d.id)}||${mk}">Clear${adm&&mk!==ME?'':' mine'}</button>`:''}</div>${strip}</div>
     <div class="tb-sec"><div class="tb-label"><span>${d._n} of 5 in${reveal?'':' · grade to see the group'}${adm?' · tap a name to grade for them':''}</span></div><div class="who">${who}</div></div>
+    ${(adm||d._world||d._worldHidden)?`<div class="tb-sec">${worldHTML(d)}</div>`:''}
     <div class="tb-q">${quoteListHTML(d)}<button class="add-q" data-addq="${esc(d.id)}">+ Add a quote</button></div>
   </article>`;
 }
@@ -645,7 +693,18 @@ function renderBoys(){
   const lean=b=>b>=0.6?'Runs hot':b<=-0.6?'Runs cold':'Down the middle';
   const pick=(d,m)=>d?`<span class="g ${gcls(d[m.gk])}">${esc(d[m.gk])}</span>${esc(d.whiskey)}`:'–';
   const ordered=[...stats].sort((a,b)=>(b.m.key===ME)-(a.m.key===ME));
-  $('boysList').innerHTML=`<h2 class="section-title">Who brings the best bottles</h2>
+  const W=DATA.filter(d=>d._world&&d._world.revealed&&d._avg!=null).map(d=>({d,diff:d._avg-d._world.score}));
+  let worldSec='';
+  if(W.length>=3){
+    const avgDiff=W.reduce((a,x)=>a+x.diff,0)/W.length, n=Math.round(Math.abs(avgDiff)/NOTCH*10)/10;
+    const srt=[...W].sort((a,b)=>b.diff-a.diff), hi=srt[0], lo=srt[srt.length-1];
+    const line=x=>`<b>${esc(x.d.whiskey)}</b>: us <b class="${gcls(x.d._grade)}">${esc(x.d._grade)}</b>, world <b class="${gcls(x.d._world.letter)}">${x.d._world.letter}</b>`;
+    worldSec=`<h2 class="section-title">Us vs. the internet</h2><div class="world" style="margin-bottom:22px">
+      <span class="k">Across ${plural(W.length,'bottle')}</span>${Math.abs(avgDiff)<NOTCH/2?'We grade about the same as the internet.':`We run ${n} ${n===1?'notch':'notches'} ${avgDiff<0?'harsher':'kinder'} than the internet.`}
+      ${hi.diff>0?`<br><span class="vs">We love it, the world shrugs.</span> ${line(hi)}`:''}
+      ${lo.diff<0?`<br><span class="vs">The world loves it, we don't.</span> ${line(lo)}`:''}</div>`;
+  }
+  $('boysList').innerHTML=worldSec+`<h2 class="section-title">Who brings the best bottles</h2>
     <div class="board">${board.map((s,i)=>{const L=scoreToLetter(s.broughtAvg);return `<div class="board-row"><span class="rank">${i+1}</span><span class="stamp sm ${gcls(L)}">${L}</span>
       <span class="who2">${esc(s.m.label)}<small>${plural(s.brought.length,'bottle')} brought · group avg ${fmt(s.broughtAvg)}</small></span></div>`}).join('')}</div>
     <h2 class="section-title">The palates</h2>
@@ -789,6 +848,30 @@ async function submitFix(){
   try{ const j=await api('PUT','/api/entries/'+encodeURIComponent(id),body); upsert(j.entry); close('gradeSheet'); render(); toast('Grades saved'); }
   catch(e){ $('gradeErr').textContent=e.message; }
 }
+function openWorld(id){
+  const d=DATA.find(e=>e.id===id); if(!d) return; const w=d._world;
+  $('wId').value=id; $('worldSub').textContent=d.whiskey; $('wErr').textContent='';
+  $('wSearch').href='https://www.google.com/search?q='+encodeURIComponent('site:distiller.com '+d.whiskey);
+  $('wRating').value=w?w.rating:''; $('wCount').value=w&&w.count?w.count:''; $('wUrl').value=w?w.url:'';
+  $('wClear').hidden=!w; $('wHide').textContent=w&&w.revealed?'Save, hide it again':'Save, keep hidden';
+  open('worldSheet'); setTimeout(()=>$('wRating').focus(),60);
+}
+async function saveWorld(revealed){
+  const id=$('wId').value, r=$('wRating').value.trim();
+  if(!r) return $('wErr').textContent='Enter the rating out of 5.';
+  try{ const j=await api('POST',`/api/entries/${encodeURIComponent(id)}/world`,{rating:r,count:$('wCount').value,url:$('wUrl').value,revealed});
+    upsert(j.entry); close('worldSheet'); render(); toast(revealed?'Revealed to the boys':'Saved. Only you can see it.'); }
+  catch(e){ $('wErr').textContent=e.message; }
+}
+async function revealWorld(id){
+  try{ const j=await api('POST',`/api/entries/${encodeURIComponent(id)}/world`,{revealed:true}); upsert(j.entry); render(); toast('Revealed to the boys'); }
+  catch(e){ toast(e.message); }
+}
+async function clearWorld(){
+  const id=$('wId').value; if(!confirm('Remove the world rating for this bottle?')) return;
+  try{ const j=await api('POST',`/api/entries/${encodeURIComponent(id)}/world`,{clear:true}); upsert(j.entry); close('worldSheet'); render(); toast('Removed'); }
+  catch(e){ $('wErr').textContent=e.message; }
+}
 async function setSession(openIt){
   try{
     if(openIt){ const j=await api('POST','/api/session',{open:true,year:$('sYear').value,quarter:$('sQ').value}); SESSION=j.session; toast(`${SESSION.quarter} ${SESSION.year} is open`); }
@@ -814,13 +897,15 @@ function importData(file){
 
 // ── events ─────────────────────────────────────────────────────────────────
 document.addEventListener('click',e=>{
-  const t=e.target.closest('[data-toggle],[data-rankby],[data-edit],[data-view],[data-view-go],[data-me],[data-grade-set],[data-grade-for],[data-fix],[data-addq],[data-who],[data-feature],[data-delq],#addBottleBtn,#closeBtn,#startBtn'); if(!t) return;
+  const t=e.target.closest('[data-toggle],[data-rankby],[data-edit],[data-view],[data-view-go],[data-me],[data-grade-set],[data-grade-for],[data-fix],[data-world],[data-reveal],[data-addq],[data-who],[data-feature],[data-delq],#addBottleBtn,#closeBtn,#startBtn'); if(!t) return;
   if(t.id==='addBottleBtn') return requireAuth(()=>isAdmin()?openEdit(null):toast('Only the admin can add bottles'));
   if(t.id==='closeBtn') return setSession(false);
   if(t.id==='startBtn') return setSession(true);
   if(t.dataset.me!==undefined) return setMe(t.dataset.me);
   if(t.dataset.who!==undefined) return openWho();
   if(t.dataset.gradeFor){const[id,k]=t.dataset.gradeFor.split('|'); GFOR[id]=k; render(); return;}
+  if(t.dataset.world) return isAdmin()?openWorld(t.dataset.world):null;
+  if(t.dataset.reveal) return isAdmin()?revealWorld(t.dataset.reveal):null;
   if(t.dataset.fix) return isAdmin()?openFix(t.dataset.fix):null;
   if(t.dataset.gradeSet!==undefined){const[id,g,k]=t.dataset.gradeSet.split('|'); if(k&&isAdmin()) return setGrade(id,g,k); return requireMe(()=>requireAuth(()=>setGrade(id,g)));}
   if(t.dataset.addq) return requireAuth(()=>openQuote(t.dataset.addq));
@@ -836,6 +921,9 @@ $('q').addEventListener('input',e=>{UI.q=e.target.value; renderRank(); saveUI();
 $('filterBtn').addEventListener('click',()=>{const o=$('filters').classList.toggle('open'); $('filterBtn').setAttribute('aria-expanded',o);});
 $('clearBtn').addEventListener('click',()=>{Object.assign(UI,{q:'',type:'',year:'',by:'',sort:'best'}); fillSelects(); render();});
 $('editSave').addEventListener('click',submitEdit);
+$('wHide').addEventListener('click',()=>saveWorld(false));
+$('wReveal').addEventListener('click',()=>saveWorld(true));
+$('wClear').addEventListener('click',clearWorld);
 $('deleteBtn').addEventListener('click',deleteCurrent);
 $('fixGradesBtn').addEventListener('click',()=>openFix($('eId').value));
 $('gradeRows').addEventListener('change',updateLive);
