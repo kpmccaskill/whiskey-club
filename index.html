@@ -195,6 +195,15 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
 .sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.7);display:none;align-items:flex-end;justify-content:center}
 .sheet-bg.open{display:flex}
 .sheet{background:var(--surface);border:1px solid var(--line2);border-top:2px solid var(--gold);border-radius:18px 18px 0 0;width:100%;max-width:520px;max-height:92dvh;overflow-y:auto;padding:10px 16px calc(20px + env(safe-area-inset-bottom))}
+.case h2{font-family:inherit;letter-spacing:.06em;text-transform:uppercase;color:var(--ox-hi);font-size:1.05rem;margin:4px 0 2px}
+.case .stamp{display:inline-block;border:2px solid var(--ox-hi);color:var(--ox-hi);font-weight:800;letter-spacing:.12em;padding:2px 8px;border-radius:4px;transform:rotate(-4deg);font-size:.75rem;margin:6px 0 10px}
+.case table{width:100%;border-collapse:collapse;font-size:.78rem;margin:8px 0 12px}
+.case th,.case td{border:1px solid var(--line2);padding:5px 6px;text-align:left}
+.case th{color:var(--dim);font-weight:600}
+.case td.blank{background:rgba(179,56,74,.28);outline:2px solid var(--ox-hi);outline-offset:-2px}
+.case p{font-size:.9rem;line-height:1.45;color:var(--mid);margin:0 0 10px}
+.case .verdict{color:var(--text);font-weight:600}
+.case .alt{opacity:.55}
 @media(min-width:640px){.sheet-bg{align-items:center}.sheet{border-radius:16px}}
 .grab{width:38px;height:4px;border-radius:2px;background:var(--line2);margin:0 auto 14px}
 .sheet h2{font-family:var(--slab);font-weight:700;font-size:1.3rem;color:var(--gold-hi)}
@@ -298,6 +307,23 @@ select{height:40px;padding:0 10px;border-radius:9px;border:1px solid var(--line2
   </div>
   <div class="who-grid" id="whoGrid"></div>
   <div class="actions"><button class="btn btn-wide" id="whoSkip">Just looking</button></div>
+</div></div>
+
+<!-- for Jonathan -->
+<div class="sheet-bg" id="caseSheet"><div class="sheet case" role="dialog" aria-modal="true" aria-labelledby="caseTitle">
+  <div class="grab"></div>
+  <h2 id="caseTitle">Incident Report: The Missing Spots</h2>
+  <div class="stamp">CASE CLOSED</div>
+  <p>Gold Spot and Blue Spot went missing from the app. Allegations were made. An investigation followed. Here is the original spreadsheet:</p>
+  <table><tr><th>Whiskey</th><th>Year</th><th>Qtr</th><th>Brought by</th></tr>
+  <tr><td>Blue Spot</td><td class="blank"></td><td class="blank"></td><td>Jonathan</td></tr>
+  <tr><td>Gold Spot</td><td class="blank"></td><td class="blank"></td><td>Jonathan</td></tr></table>
+  <p>The importer skipped both bottles because nobody filled in when they were tasted. Every other bottle in the club has a date. These two belong to one man.</p>
+  <p class="verdict">The data was never lost. It was never entered. Both Spots are restored. You're welcome.</p>
+  <div class="actions" style="flex-direction:column;gap:8px">
+    <button class="btn btn-gold btn-wide" id="caseOk">I was wrong, McK was right</button>
+    <button class="btn btn-wide alt" id="caseNo">Appeal the ruling</button>
+  </div>
 </div></div>
 
 <!-- add quote -->
@@ -677,10 +703,16 @@ function renderWho(){
     return `<button data-me="${m.key}" aria-pressed="${m.key===ME}"${ok?'':' disabled'}>${m.label}${m.key==='McK'&&!isAdmin()?'<small>Admin only</small>':''}</button>`;}).join('');
 }
 function openWho(fn){ afterWho=fn||null; renderWho(); open('whoSheet'); if(!key()){ $('pwInput').value=''; setTimeout(()=>$('pwInput').focus(),60);} }
+$('caseOk').onclick=()=>{ store.set('gfwc_case_closed','1'); close('caseSheet'); toast('Apology accepted.'); };
+let appeals=0;
+$('caseNo').onclick=()=>{ appeals++; const m=['Appeal denied.','Appeal denied again. The cells are still blank.','The court has stopped taking your calls.'];
+  toast(m[Math.min(appeals,m.length)-1]); if(appeals>=3) $('caseNo').disabled=true; };
 function setMe(k){
   if(k&&!canBe(k)) return;
   const changed=k!==ME; ME=k; k?store.set('gfwc_me_key',k):store.del('gfwc_me_key'); store.set('gfwc_asked','1');
-  if(changed) UI.rankBy=k; close('whoSheet'); render(); if(k) toast(`Hey ${member(k).label}.`);
+  if(changed) UI.rankBy=k; close('whoSheet'); render();
+  if(k==='Jon'&&!store.get('gfwc_case_closed')){ open('caseSheet'); return; }
+  if(k) toast(`Hey ${member(k).label}.`);
   const f=afterWho; afterWho=null; if(k&&f&&key()) f();
 }
 
